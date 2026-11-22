@@ -72,16 +72,17 @@ the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`. It is 
 engine with idle re-warm and early phrases ported to its worker, after the standalone makeover.
 There are no `ggml*`/`transcribe` DLLs. Windows added no download mark to the installed files.
 
-Rollback copies, newest first:
+Rollback copies, newest first, are in the local holding folder
+([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv` rows) until emptied:
 
-- `rollback-unversioned-20261027-094056/`: the same code built by CI before the release, with its
-  DLLs, resources and a settings copy.
-- `handy-before-standalone.exe`: old engine with re-warm and early chunks.
+- `rollback-unversioned-20261027-094056/`: the release's code from a pre-release CI build, with
+  DLLs, resources and settings.
+- `handy-before-standalone.exe`: old engine, re-warm and early chunks.
 - `handy-before-early-chunks.exe`: old engine, re-warm only.
 - `handy-before-rewarm.exe`: first tested build.
 
-Those three old-engine exes need `resources-before-standalone/` renamed back to
-`resources/`. Settings before the standalone change are in `Data/settings-before-standalone.json`.
+The three old exes need `resources-before-standalone/` restored as `resources/`. Settings before
+the standalone change are in `Data/settings-before-standalone.json`.
 
 Hardware is a Snapdragon X X126100 (8 Oryon cores, 15.6 GiB RAM, Adreno X1-45, unused). The exe's
 PE header is ARM64 and it is not marked as downloaded; Windows runs it without an
