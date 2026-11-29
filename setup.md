@@ -2,7 +2,7 @@
 
 Prepared runtimes, models, install steps and recovery per laptop. Project status lives in
 [CLAUDE.md](CLAUDE.md); measured timings and accuracy in [performance.md](performance.md); open
-setup work in [todo.md](todo.md).
+setup work in [todo.md](../voice-workspace-desktop/todo.md).
 
 ## Isolated desktop-app test runtime
 
@@ -159,7 +159,7 @@ Older multilingual Whisper inputs are retained for comparison, not the active la
   LFS metadata and Handy's catalog checksum; model ID `turbo`, same directory.
 
 Download/hash verification does not prove accuracy. The dormant Hindi converter is described in
-../voice-workspace-desktop/voice-workspace-features.md.
+../voice-workspace-desktop/features.md.
 
 ## Separate local cleanup experiment — not activated in Handy
 

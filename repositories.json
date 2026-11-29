@@ -11,7 +11,7 @@
       "sourceBranch": "main",
       "license": "MIT",
       "licenseFile": "LICENSE",
-      "boundary": "Accepted desktop base; Akshat's public repository, started from Handy. Model, asset and dependency terms require separate review."
+      "boundary": "The one Voice Workspace app (D1) and owner of the product docs (D2); Akshat's public repository, started from Handy. Model, asset and dependency terms require separate review."
     },
     {
       "name": "granola-alt",
@@ -21,7 +21,7 @@
       "sourceBranch": "main",
       "license": "Natively Personal Use License (restricted, noncommercial)",
       "licenseFile": "LICENSE",
-      "boundary": "Requirements/UX evidence only; do not copy into permissively licensed product. Sibling implementation remains planning-only."
+      "boundary": "Private, archived requirements reference (D3); its own spec carried over to ../voice-workspace-desktop/plans/meeting-notes.md. Never copy its code into the MIT app; its Deepgram path is replaced by local speech (D5)."
     }
   ],
   "repositories": [

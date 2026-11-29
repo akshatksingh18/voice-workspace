@@ -1,30 +1,26 @@
-# Voice Workspace
+# Voice Workspace lab
 
-Akshat's standalone local-first/self-hosted voice application project: dictation, explicit text
-editing, personal notes, and bot-free meeting notes. The desktop app is the accepted foundation.
-This repository owns the product requirements, cross-project research, evaluation, and future
-integration; the sibling `voice-workspace-desktop` (started from Handy) and Granola repositories
-keep their own implementation instructions.
+The test lab for Akshat's Voice Workspace app. The app, its product requirements, architecture,
+decisions and open work live in the sibling `../voice-workspace-desktop/` repository (decisions
+D1 and D2 in its `architecture.md`). This repository keeps how the app is tested and measured:
+per-laptop runtimes, test procedures and fixtures, measurements, test and benchmark scripts, and
+pinned reference sources.
 
-**Status:** English-only dictation evaluation: live speed and technical words pass on both laptops
-([performance.md](performance.md)); insertion/reliability gates remain open ([todo.md](todo.md)).
-Moves to integrated notes/capture after remaining dictation and component/license gates pass.
+**Status:** Active lab for English dictation acceptance (G1): live speed and technical words
+pass on both laptops ([performance.md](performance.md)); open gates are in the app's
+[todo.md](../voice-workspace-desktop/todo.md). Whether to archive it (D6) is decided once the G2
+capture spike passes.
 
 ## Files
 
-- `README.md` — entry point, current readiness, quick start, and recovery.
-- `product-framework.md` — Wispr capability framework, Akshat's explicit needs, priorities,
-  fine-grained acceptance requirements, and scope/decision boundaries; read before feature work.
-- `architecture.md` — accepted ownership boundaries, research conclusions, proposed modules,
-  license/privacy constraints, inference/storage interfaces, and implementation gates; read before
-  integration or dependency work. Its research claims are not physical runtime verification;
-  refresh external facts before relying on them.
+- `../voice-workspace-desktop/CLAUDE.md` — the app: product requirements, architecture,
+  decisions, features and open work; read before any feature, design or scope question.
+- `README.md` — lab entry point, quick start and recovery.
 - `testing-guide.md` — exact first-test settings, test order, pass/fail evidence, and limitations.
 - `setup.md` — each laptop's prepared runtimes/models/configuration, install steps and recovery;
   update whenever setup state changes.
 - `performance.md` — measured timings/accuracy, rejected options and the decisions they support;
   read before performance or model changes.
-- `todo.md` — open work and transition gates only; done items live in Git history.
 - `repositories.json` — immutable source revisions, remotes, license boundaries, and local paths.
 - `.gitmodules` — pinned reference checkouts, not merged application dependencies.
 - `.gitignore` — excludes runtimes, private audio/text, credentials, models, and build output.
@@ -56,8 +52,8 @@ Moves to integrated notes/capture after remaining dictation and component/licens
   recordings for recovery, but do not spend feature work on Hindi or claim Hindi acceptance.
   Reintroducing another language requires Akshat's explicit decision and new tests.
   Never silently fall back to cloud or start recording automatically.
-- Manual meeting start and no live coaching remain standing boundaries. Optional future calendar
-  behavior needs an explicit decision; do not change the sibling Granola implementation plan here.
+- Manual meeting start, local-only speech (D5) and no live coaching remain standing boundaries;
+  the app's `plans/meeting-notes.md` owns them. Calendar behavior needs an explicit decision.
 - Runtime/test data belongs in ignored `runtime/` and `private-tests/`, not reference source trees.
   Report only aggregate/non-sensitive results in tracked files. Local tests never confer permission
   to upload private text or to connect a cloud assistant/MCP client to recordings.
