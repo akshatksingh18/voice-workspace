@@ -22,7 +22,8 @@ normal user profile is touched. Generated files are ignored; never stage them wi
 History keeps the latest 20 entries, so older recordings drop out of `Data/recordings/`.
 `private-tests/archive/2026-10-02-first-live-tests/` holds the 7 recordings from the first live
 test (2 October, x64 laptop) that had survived only in an old vault copy, plus that day's history
-database. Like all of `private-tests/` it is ignored by Git and kept in the local-only vault.
+database. Like all of `private-tests/` and the runtime's history and recordings, it is ignored by
+Git and kept in the local-only vault.
 
 The build is locally built or CI-built and unsigned; do not bypass a Windows application-control
 block. Onboarding completion is not proof of language or delivery acceptance. The user-selected
@@ -45,8 +46,7 @@ supported downloader/cache layout or reproduce the pinned snapshot path in local
 do not place a duplicate file arbitrarily and assume registry detection. The template uses Auto
 GPU selection because hardware identities differ; this laptop's live profile must explicitly select
 the measured NVIDIA device. The launcher checks for the app's CLI features and rejects stock builds.
-These generated inputs are deliberately not
-in GitHub. Do not copy an existing user's settings/history into the repository.
+Do not copy an existing user's settings/history into the repository.
 
 ## Second laptop (Windows 11 ARM64, Snapdragon X) — current
 
@@ -105,7 +105,7 @@ NVIDIA Vulkan is the measured faster device; no concurrent LLM is configured. Ha
 alone is not proof of speed.
 
 Its runtime still holds the older Handy-era executable in `runtime/handy/`; that laptop needs the
-rebuild and folder rename in todo.md. Original runtime benchmark provenance SHA-256:
+rebuild and folder rename in the app's [todo.md](../voice-workspace-desktop/todo.md). Original runtime benchmark provenance SHA-256:
 `5b97789e07688cf713d7d0914053dbbd40a220e747ded22f2ad3a0f53c2ece32`.
 Current English quality runtime SHA-256: `d4a376bdba1c0a34c9b30e9c2369e1b2bb2bd8435dc3bbc1c341343f9ebc51c4`.
 
@@ -211,10 +211,7 @@ repositories or modifying global Git configuration. A full fresh-machine
 restore has not been run; no third-party application feature is validated by those checks.
 
 Project remote: `https://github.com/akshatksingh18/voice-workspace.git`, owned by Akshat and public.
-Review every push as public content. Runtimes/weights/private-tests are ignored.
 No runtime, model or private test file is tracked. This is source recovery, not a private-data backup.
-Private audio/text data has no backup destination configured; personal-project is excluded from
-the workspace OneDrive archive.
 
 ## Deliberately not configured
 
