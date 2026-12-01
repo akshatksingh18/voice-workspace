@@ -43,6 +43,20 @@ Settings → Custom Words, then repeat the same fixture separately. This Parakee
 post-ASR fuzzy matching, not acoustic prompting or automatic learning; check nearby ordinary
 words were not incorrectly replaced. Never execute a dictated command or auto-submit these tests.
 
+## Technical formatting and punctuation
+
+For builds with the technical formatter (v0.10.1 and later, on by default). The lab's
+`scripts/g1-runner.html` scores these and E01–E12; keep its copies in step with this file.
+
+- T01: "Let's go with option two, not option one." Prose: no "Option + 2".
+- T02: "Ten minus five is five." Prose: no "-five".
+- T03: "Use snake case for the column names." Prose: nothing is joined with underscores.
+- T04: "Press control shift P to open the command palette." Expected "Ctrl + Shift + P".
+- T05: "Run cargo build double dash release." Expected "--release".
+- T06: "Open schema dot json and rename it to camel case user id." Expected "schema.json", "userId".
+- T07: "Did the build pass? If not, check the logs, fix the test, and run it again."
+  Punctuation: question mark, two list commas and a final period. Scored apart from meaning.
+
 ## Spoken self-correction — proposed feature, not a current pass gate
 
 These specify requested future output; the current raw profile may retain both versions. Hold

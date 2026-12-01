@@ -103,7 +103,11 @@ but failed E03 accuracy; a smaller quant is not justified on speed alone.
 `--stats-only` (plugged in), three runs each: a 5.76 s clip 0.315–0.341 s (worker load 1.741 s) and a 7.20 s clip
 0.490–0.538 s (load 1.039 s), about 15–18x real time. GUI startup warm-up 72–121 ms.
 
-**Live combined retest (2026-10-30)**, Snapdragon X CPU, built-in mic, Notepad, Left Ctrl+S:
+**Live combined retest (2026-10-30)**, v0.10.0, Snapdragon X CPU, built-in mic, Notepad, Left
+Ctrl+S. It covered the idle start, two long holds and one later 3.3 s dictation (0.448 s), four
+pasted dictations in all. Not run: each fixture in its own hold twice, the repeated long hold,
+the 30 s free-speech hold and Escape (no cancel is in the log), and nothing has been recorded with
+the current Left Alt+Space shortcut:
 
 | Hold / Content | Audio | Re-warm | Early chunks | Tail audio / decode | Release ASR | Paste | Stop-to-paste |
 |---|---|---|---|---|---|---|---|
@@ -118,17 +122,22 @@ Findings:
   - On the 32.1 s hold, 3 early phrases (21.5 s of speech) were decoded in background during speech
     pauses; only the final 7.65 s tail was decoded after release (418 ms ASR), pasting in **671 ms**.
   - On the 22.5 s hold, all 18.14 s of speech was decoded during pauses before release (`tail_audio_ms=0`);
-    post-release ASR was **1 ms**, and total stop-to-paste was **254 ms** (purely Windows key release / paste delay).
+    post-release ASR was **1 ms**, and total stop-to-paste was **254 ms** (capture stop and paste).
     Perceived latency was near-instantaneous.
 - **Accuracy and phrasing across chunk boundaries:**
-  - Meaning-critical tokens preserved 100%: negation ("not Friday", "not 2.10", "do not deploy today"),
+  - Meaning-critical tokens preserved (E01, E03, E06–E09 and E12, spoken once or twice): negation ("not Friday", "not 2.10", "do not deploy today"),
     versioning ("version 2.1 not 2.10"), numbers and units ("15 milliseconds", "HTTP 429", "500 milliseconds"),
     and user name ("Akshat").
-  - Technical vocabulary: PostgreSQL, Kubernetes, and REST API all 3/3 capitalized and spelled correctly (custom words).
+  - Technical vocabulary: PostgreSQL, Kubernetes, and REST API all capitalized and spelled correctly (custom words).
     OAuth, JWT, and Redis recognized correctly without being in Custom Words.
   - No duplicated or dropped phrases at pause boundaries. Sentence boundaries inside continuous holds
     occasionally omit a trailing period (e.g. between E08 and E09) or comma, but semantic integrity is intact.
   - Decision: keep early phrase recognition enabled.
+
+**Evidence so far on the new engine is four timings** (254, 448, 525 and 671 ms), all under one
+second but too few for a p95. The previous engine's re-warm build gave nine, 504–1,457 ms (median
+676 ms). E02, E04, E05, E10 and E11 have no live result on this laptop. The sitting in
+testing-guide.md closes these.
 
 ## Rejected options
 
@@ -239,7 +248,8 @@ no persistent endpoint/service or cloud fallback was configured.
 - The target experience is near-immediate delivery for short speech; a proposed measurable target
   is warm release-to-paste under one second, with p95 and cold-start reported separately.
 - Measure total release-to-paste separately from audio duration. The release INFO metric
-  `dictation_latency` reports capture/ASR/output/paste/total milliseconds without content. Headless
+  `dictation_latency` reports capture/ASR/output/paste/total milliseconds without content, and
+  `scripts/measure-latency.ps1` summarizes it. Headless
   `--stats-only --json` reports load and inference only.
 - The standalone `../voice-workspace-desktop/src-tauri/examples/asr_latency.rs` diagnostic
   (`scripts/benchmark-asr.ps1`) warms with one second of discarded silence, then paces

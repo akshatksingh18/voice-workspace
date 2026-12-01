@@ -70,6 +70,7 @@ installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice
 VC++ runtime DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`. It is Handy's final
 engine with idle re-warm and early phrases ported to its worker, after the standalone makeover.
+Releases after v0.10.0 are not installed here.
 There are no `ggml*`/`transcribe` DLLs. Windows added no download mark to the installed files.
 
 Rollback copies, newest first, are in the local holding folder

@@ -4,26 +4,42 @@ Project status lives in [CLAUDE.md](CLAUDE.md). See setup.md for deployment evid
 performance.md for measured samples. Dedicated spoken self-correction is not implemented; its
 fixtures specify future behavior, not expected current output.
 
-## Snapdragon laptop — combined retest
+## Snapdragon laptop — G1 hands-on sitting
 
-Steps 0–4 passed (performance.md); step 5 stays optional (the app's todo.md). One sitting, built-in mic, blank Notepad, Left Alt+Space (was Left Ctrl+S). One sentence per hold unless a step says
-otherwise; 2–3 s between holds; normal pace. Early-chunk recognition is **on** for steps 1–4.
-This is the first live test of the Voice Workspace build from `main` (renamed app, new engine
-worker, re-warm and early phrases ported to it), so also check step 0.
+One sitting of about 25 minutes (plus 20 minutes idle first) covers every G1 item that needs
+Akshat's voice. It can stop after any step and resume while the browser tab stays open. Only dummy
+sentences; nothing is uploaded.
 
-0. **App check:** the tray shows the new microphone icon and the window says Voice Workspace;
-   the shortcut, microphone, custom words and earlier history are still there.
-1. **Idle start:** leave the app idle 20+ minutes, then say E01 once.
-2. **Short sentences:** E01, E07, E12 and E03, twice each.
-3. **Long holds (the new feature):** in one hold, read E06, E08 and E09 with a normal pause between
-   sentences. Repeat once. Then one ~30 s free-speech hold with natural pauses.
-4. **Cancel:** start a long hold, speak 5+ s, pause, speak again, press Escape before releasing.
-   Nothing may paste; the next dictation must work.
-5. **Comparison:** ask the agent to turn early chunks off and restart the app, then repeat step 3.
+**Before (agent):** the build to accept is installed (setup.md names the current one), and
+`verify-workspace.ps1 -CheckRuntime` passes.
 
-Paste the Notepad text. The agent reads `dictation_latency`, `early_chunks` and
-`dictation_rewarm_ms` from `Data/logs/voice-workspace.log` and records aggregate results only. Check meaning (negation,
-numbers, technical words), duplicated or missing phrases at pause points, and stray periods.
+1. **Start.** Plug the laptop in, quit other dictation apps, run `scripts/start-test.ps1`. Check the
+   tray shows the microphone icon and the window says Voice Workspace, then check the shortcut
+   (Left Alt+Space), microphone and custom words in Settings. Leave it alone for 20 minutes.
+2. **Open** `scripts/g1-runner.html` in Edge and a blank Notepad window. Press Start, click in the
+   box, and follow the page: one sentence per hold, normal pace, 2–3 s between holds. If
+   Left Alt+Space opens a window menu or moves the focus, note it and keep going.
+3. **The page's order:** idle start; E01–E12 twice in the page (browser box); E01–E12 once in
+   Notepad, pasted back for scoring; T01–T07; two long holds; 30 s of free speech; silence; room
+   noise; Escape; clipboard, twice; focus change.
+4. **Finish.** Paste the page's summary into the chat. It holds fixture IDs, counts and failed
+   check names, no transcript. The agent runs the `measure-latency.ps1` command on its first line
+   and records aggregate results in performance.md.
+
+| G1 item | Pass | Fail |
+|---|---|---|
+| E01–E12 meaning | no critical-word, number, unit or negation error in any of the 3 rounds | any error: repeat that fixture 3 more times, then record it as open |
+| Technical words and punctuation | T01–T06 clean; T07, spelling and missing commas or periods listed separately | T01–T03 changed, or T04–T06 not formatted |
+| Inserts | all 36 E01–E12 pastes arrive once, in order, in two editors; no stuck shortcut, no Enter | any lost, doubled or submitted paste |
+| Long holds and free speech | no phrase missing or repeated at a pause | any |
+| Silence, room noise, Escape | nothing appears; the next dictation works; the log counts one cancel | any text or a stuck recording (expected for Escape on v0.10.1 and earlier: skip it there, or set Cancel to Left Alt+Escape in Settings first) |
+| Clipboard | Ctrl+V gives the sentinel both times (text only; the app restores text or an image, no other format) | anything else |
+| Focus change | text lands once, where the focus was at release; nothing submitted | doubled or lost text |
+| Warm release-to-paste | at least 20 warm short dictations, plugged in; median and p95 recorded against the proposed 1 s | fewer samples |
+
+Whether 1 s at p95 becomes the gate, and whether a listed punctuation weakness is acceptable, is
+Akshat's call. Afterwards, one optional comparison: the agent turns early phrases off, restarts the
+app, and the two long holds are repeated.
 
 ## 1. Voice Workspace desktop first — no account, server or cleanup model
 
@@ -80,7 +96,7 @@ Hindi/Hinglish is deferred, superseding the old requirement; do not re-enable it
 and the dormant converter remain recoverable. The target is warm release-to-paste under one second,
 not a guarantee. A streaming partial can revise; first-partial time is not final insertion time.
 
-Then run cancellation, silence, clipboard and repeated-insertion tests from test-cases.md.
+Cancellation, silence, clipboard and repeated-insertion tests are part of the hands-on sitting above.
 After a quiet baseline, try a browser textarea and your usual harmless editor. Do not use a real
 chat send box/terminal/password field. If paste fails, inspect History and use Copy; don't repeatedly
 trigger recordings to recover the same text. An app that starts successfully can still fail ASR.
@@ -113,7 +129,7 @@ Do not read a load-only or best-of-two number as p95. Keep vocabulary tests sepa
 Do not load a large text model just because a discrete GPU exists: this machine has 8 GB RAM
 and about 2 GB discrete VRAM. Save aggregate conclusions, not private text, into tracked docs.
 
-Initial proposed gate: E01–E12 with the user's natural English accent, 20 inserts without loss,
+Proposed G1 gate (the sitting above measures it): E01–E12 with the user's natural English accent, 20 inserts without loss,
 duplication or auto-submit; all negation/number/date fixtures preserve meaning; cancel and failure
 leave recoverable text. Test quiet and ordinary room conditions. Keep the
 headless ASR-only and full GUI measurements separate. Speed is qualitatively accepted, not a new

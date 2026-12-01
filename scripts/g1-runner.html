@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>G1 dictation runner</title>
+<!-- Offline and local: no network, microphone or files. Dictated text stays in this tab (session
+     storage) and the summary holds fixture IDs, counts and failed check names only. Fixtures are
+     owned by ../test-cases.md; keep the copies below in step with it. -->
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 16px/1.5 system-ui, sans-serif; max-width: 820px; margin: 24px auto; padding: 0 16px; }
+  #say { font-size: 25px; line-height: 1.35; margin: 12px 0; white-space: pre-line; }
+  #how { opacity: .8; white-space: pre-line; }
+  textarea { width: 100%; box-sizing: border-box; font: 18px/1.4 system-ui, sans-serif; padding: 10px; }
+  #box { height: 130px; } #box2 { height: 60px; margin-top: 8px; } #summary { height: 260px; font: 13px/1.4 monospace; }
+  button { font: inherit; padding: 6px 14px; margin: 8px 6px 0 0; }
+  #result { min-height: 26px; font-weight: 600; } progress { width: 100%; }
+</style>
+</head>
+<body>
+<progress id="bar" value="0"></progress>
+<div id="where"></div>
+<div id="say"></div>
+<div id="how"></div>
+<textarea id="box" spellcheck="false" autocomplete="off"></textarea>
+<textarea id="box2" spellcheck="false" autocomplete="off" placeholder="Then click here and press Ctrl+V"></textarea>
+<div id="result"></div>
+<div id="buttons"></div>
+<hr>
+<button id="showSummary">Show summary</button> <button id="restart">Start over</button>
+<textarea id="summary" readonly hidden></textarea>
+<script>
+'use strict';
+// check: [name, meaning pattern, optional exact spelling]
+const F = {
+  E01: ['Please move the planning call to Thursday at three thirty, not Friday.',
+    [['Thursday', /thursday/i], ['3:30', /\b3[:.]30\b|three[ -]thirty/i], ['not Friday', /\bnot,? friday/i]]],
+  E02: ['The estimate is twelve point five percent, and the budget is two thousand rupees.',
+    [['12.5%', /(12\.5|twelve point five) ?(%|percent)/i], ['2000 rupees', /((2,?000|two thousand) ?rupees|(₹|rs\.?) ?2,?000)/i]]],
+  E03: ['We should review PostgreSQL, Kubernetes, and the REST API before release.',
+    [['PostgreSQL', /postgre ?sql/i, 'PostgreSQL'], ['Kubernetes', /kubernetes/i, 'Kubernetes'], ['REST API', /rest api/i, 'REST API'], ['before release', /before (the )?release/i]]],
+  E04: ["I think, um, we could use the smaller model, but let's not change it yet.",
+    [['could use', /could use the smaller model/i], ['not change yet', /(let'?s|let us) not change it yet/i]]],
+  E05: ['Can you send the draft? I am dictating a question, not asking this app to send anything.',
+    [['question', /can you send the draft/i], ['not asking', /not asking th(is|e) app to send/i]]],
+  E06: ['Please move the meeting to tomorrow, and do not deploy today. First test the API on staging.',
+    [['tomorrow', /tomorrow/i], ['not deploy', /(do not|don'?t) deploy today/i], ['API on staging', /first,? test the api on staging/i]]],
+  E07: ['Use version two point one, not two point ten. The timeout is fifteen milliseconds.',
+    [['2.1', /version (2\.1(?!\d)|two point one)/i], ['not 2.10', /\bnot (2\.10|two point ten)/i], ['15 ms', /(15|fifteen) ?(milliseconds|ms)\b/i]]],
+  E08: ['Akshat will review the pull request after the integration tests pass.',
+    [['Akshat', /akshat/i, 'Akshat'], ['pull request', /will review the pull request/i], ['after tests', /after the integration tests? pass/i]]],
+  E09: ['Use OAuth with a JWT, and store session data in Redis.',
+    [['OAuth', /\bo ?auth/i, 'OAuth'], ['JWT', /\bj\.? ?w\.? ?t\b/i, 'JWT'], ['Redis', /redis/i, 'Redis']]],
+  E10: ['Use Python, PyTorch, and NumPy, and run the FastAPI service in Docker.',
+    [['Python', /python/i, 'Python'], ['PyTorch', /py ?torch/i, 'PyTorch'], ['NumPy', /num ?py/i, 'NumPy'], ['FastAPI', /fast ?api/i, 'FastAPI'], ['Docker', /docker/i, 'Docker']]],
+  E11: ['Open a pull request on GitHub and check the CI/CD pipeline.',
+    [['pull request', /pull request/i], ['GitHub', /git ?hub/i, 'GitHub'], ['CI/CD', /\bci ?\/? ?cd\b/i, 'CI/CD']]],
+  E12: ['The API returned HTTP four twenty-nine. Set the retry timeout to five hundred milliseconds.',
+    [['API', /\bapi\b/i, 'API'], ['HTTP 429', /http (429|four twenty[ -]nine)/i], ['500 ms', /(500|five hundred) ?(milliseconds|ms)\b/i]]],
+  T01: ["Let's go with option two, not option one.",
+    [['option 2', /option (2|two),?/i], ['not option 1', /\bnot option (1|one)/i], ['no shortcut', /^[^+]*$/]]],
+  T02: ['Ten minus five is five.', [['minus kept', /(10|ten) (minus|-) (5|five) (is|equals) (5|five)/i]]],
+  T03: ['Use snake case for the column names.', [['kept as prose', /snake[ -]?case for the column names/i]]],
+  T04: ['Press control shift P to open the command palette.', [['shortcut', /ctrl ?\+ ?shift ?\+ ?p\b/i], ['command palette', /command palette/i]]],
+  T05: ['Run cargo build double dash release.', [['flag', /cargo build --release/i]]],
+  T06: ['Open schema dot json and rename it to camel case user id.', [['schema.json', /schema\.json/i], ['userId', /\buserId\b/]]],
+  T07: ['Did the build pass? If not, check the logs, fix the test, and run it again.',
+    [['not', /\bif not\b/i], ['question mark', /pass\?/i], ['two commas', /,[^,]*,/], ['final period', /\.\s*$/]]],
+};
+const E = Object.keys(F).filter(k => k[0] === 'E');
+const T = Object.keys(F).filter(k => k[0] === 'T');
+const one = (group, id, how) => ({ group, ids: [id], how, auto: true });
+const LONG = ['E06', 'E08', 'E09'];
+const STEPS = [
+  { group: 'start', say: 'Check before you begin', how: 'Laptop plugged in. Voice Workspace running and idle for at least 5 minutes (20+ is better).\nNo other dictation app running. Quiet room, the microphone you use every day.\nClick in the box. Hold the shortcut, speak one sentence per hold, release. After each paste this page moves on by itself.', ask: ['Start'] },
+  one('idle start', 'E01', 'First dictation after the idle time.'),
+  ...[1, 2].flatMap(r => E.map(id => one('round ' + r, id))),
+  { group: 'Notepad round', ids: E, lines: true, how: 'Dictate these 12 lines into a blank Notepad, one hold each, pressing Enter between them.\nThen select all, copy, paste here, and press Check.' },
+  ...T.map(id => one('technical', id)),
+  ...[1, 2].map(() => ({ group: 'long hold', ids: LONG, how: 'All three sentences in ONE hold, with a normal pause between them.', auto: true })),
+  { group: 'free speech', say: 'Talk about anything harmless for about 30 seconds, in one hold.', how: 'Read the result. Is the meaning right, with nothing missing or repeated?', ask: ['Meaning right', 'Meaning wrong'], needText: true },
+  { group: 'silence', say: 'Hold the shortcut for 5 seconds and say nothing. Release, wait 3 seconds, press Check.', how: 'Nothing may appear.', empty: true },
+  { group: 'room noise', say: 'Hold for 5 seconds while you type or move papers, without speaking. Release, wait 3 seconds, press Check.', how: 'Nothing may appear.', empty: true },
+  { group: 'Escape', say: 'Hold, say E01, pause, say a few more words, press Escape while still holding, then release. Wait 3 seconds, press Check.', how: 'Nothing may appear.', empty: true },
+  one('after Escape', 'E01', 'The next dictation must work.'),
+  { group: 'clipboard', ids: ['E02'], how: 'Press Copy sentinel, then dictate this in the first box. Then click the second box and press Ctrl+V.', copy: 'clipboard-sentinel' },
+  { group: 'clipboard while speaking', ids: ['E02'], how: 'Hold and dictate this. While still holding, press Copy sentinel with the mouse. Release.\nThen click the second box and press Ctrl+V.', copy: 'second-sentinel' },
+  { group: 'focus change', say: 'Hold here, say E01, click into Notepad while still holding, release. Where did the text land?', how: 'Records what the app does today. Doubled text is a failure; nothing may be submitted.', ask: ['Notepad', 'This page', 'Nowhere', 'Both'] },
+  { group: 'whole sitting', say: 'Did anything else go wrong: a shortcut that stuck, a menu that opened, an Enter you did not press?', how: 'Left Alt+Space may open a window menu; say so if it did.', ask: ['All fine', 'Something went wrong'] },
+];
+const $ = id => document.getElementById(id);
+const words = t => (t.match(/[\p{L}\p{N}']+/gu) || []).length;
+
+function score(ids, text) {
+  const checks = ids.flatMap(id => F[id][1]);
+  const spoken = ids.map(id => F[id][0]).join(' ');
+  const ratio = words(text) / words(spoken);
+  return {
+    lost: !text.trim(), doubled: ratio > 1.6, short: text.trim() !== '' && ratio < 0.6,
+    failed: text.trim() ? checks.filter(c => !c[1].test(text)).map(c => c[0]) : [],
+    spelling: checks.filter(c => c[2] && c[1].test(text) && !text.includes(c[2])).map(c => c[0]),
+    period: /[.?!]\s*$/.test(text), checks: checks.length,
+  };
+}
+// One result per fixture; a wrong line count shows up as lost or extra lines.
+function scoreLines(ids, text) {
+  const lines = text.split(/\r?\n/).filter(l => l.trim());
+  return { lines: lines.length, results: ids.map((id, i) => score([id], lines[i] || '')) };
+}
+
+const KEY = 'g1-runner';
+let state = { at: 0, started: null, results: [] };
+try { state = JSON.parse(sessionStorage.getItem(KEY)) || state; } catch (e) { /* private window */ }
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignore */ } };
+let timer = null;
+
+function button(label, action) {
+  const b = document.createElement('button');
+  b.textContent = label; b.onclick = action; $('buttons').append(b); return b;
+}
+function show() {
+  clearTimeout(timer);
+  const s = STEPS[state.at];
+  $('bar').max = STEPS.length; $('bar').value = state.at;
+  $('buttons').replaceChildren(); $('box').value = ''; $('box2').value = ''; $('result').textContent = '';
+  const done = !s;
+  for (const id of ['box', 'box2']) $(id).hidden = done;
+  if (done) { $('where').textContent = 'Done'; $('say').textContent = 'Finished. Copy the summary below into the chat.'; $('how').textContent = ''; summary(); return; }
+  $('where').textContent = `${state.at + 1} / ${STEPS.length} · ${s.group}${s.ids && s.ids.length === 1 ? ' · ' + s.ids[0] : ''}`;
+  $('say').textContent = s.say || s.ids.map(id => F[id][0]).join(s.lines ? '\n' : ' ');
+  $('how').textContent = s.how || '';
+  $('box').hidden = s.group === 'start' || s.group === 'whole sitting';
+  $('box2').hidden = !s.copy;
+  if (s.copy) button('Copy sentinel', () => copy(s.copy)).onmousedown = e => e.preventDefault();
+  if (s.ask) s.ask.forEach(a => button(a, () => record({ answer: a, words: s.needText ? words($('box').value) : undefined })));
+  else button(s.auto ? 'Next' : 'Check', finish);
+  button('Redo this step', show);
+  button('Skip', () => record({ skipped: true }));
+  button('Back', () => { if (state.at) { state.at--; state.results.length = state.at; save(); show(); } });
+  $('box').focus();
+}
+function copy(text) {
+  const set = e => { e.clipboardData.setData('text/plain', text); e.preventDefault(); };
+  document.addEventListener('copy', set); document.execCommand('copy'); document.removeEventListener('copy', set);
+  $('result').textContent = 'Sentinel copied.';
+}
+function finish() {
+  const s = STEPS[state.at], text = $('box').value;
+  if (s.empty) return record({ leaked: text.trim() !== '' });
+  if (s.lines) return record(scoreLines(s.ids, text));
+  const r = score(s.ids, text);
+  if (s.copy) r.clipboard = $('box2').value === s.copy;
+  record(r);
+}
+function record(r) {
+  if (!state.started) state.started = new Date().toISOString();
+  state.results[state.at] = r; state.at++; state.ended = new Date().toISOString(); save(); show();
+}
+$('box').addEventListener('input', () => {
+  clearTimeout(timer);
+  const s = STEPS[state.at];
+  if (!s || !s.auto || !$('box').value.trim()) return;
+  const r = score(s.ids, $('box').value);
+  $('result').textContent = r.doubled ? 'Pasted twice?' : r.failed.length ? 'Check: ' + r.failed.join(', ') : 'OK';
+  timer = setTimeout(finish, r.failed.length || r.doubled ? 4000 : 1500);
+});
+function local(iso) { const d = new Date(iso); return new Date(d - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 16).replace('T', ' '); }
+function summaryText() {
+  const groups = new Map();
+  STEPS.forEach((s, i) => {
+    const r = state.results[i];
+    if (!r || s.group === 'start') return;
+    const g = groups.get(s.group) || { n: 0, ok: 0, notes: [], skipped: 0 };
+    groups.set(s.group, g);
+    if (r.skipped) { g.skipped++; return; }
+    const list = r.results || [r];
+    list.forEach((x, j) => {
+      const id = s.ids ? (r.results ? s.ids[j] : s.ids.join('+')) : '';
+      const bad = [];
+      if (x.answer && ['Meaning wrong', 'Something went wrong', 'Nowhere', 'Both'].includes(x.answer)) bad.push('answer: ' + x.answer);
+      if (x.lost) bad.push('LOST'); if (x.doubled) bad.push('DOUBLED'); if (x.short) bad.push('SHORT');
+      if (x.leaked) bad.push('TEXT APPEARED'); if (x.clipboard === false) bad.push('CLIPBOARD CHANGED');
+      if (x.failed && x.failed.length) bad.push('meaning: ' + x.failed.join(', '));
+      const soft = s.group === 'focus change' && !bad.length ? ['text landed in: ' + x.answer] : [];
+      if (x.spelling && x.spelling.length) soft.push('spelling: ' + x.spelling.join(', '));
+      if (x.period === false && !x.lost) soft.push('no end punctuation');
+      g.n++; if (!bad.length) g.ok++;
+      if (bad.length || soft.length) g.notes.push(`  ${id} ${[...bad, ...soft].join('; ')}`.trimEnd());
+    });
+    if (r.lines !== undefined && r.lines !== s.ids.length) g.notes.push(`  ${r.lines} lines instead of ${s.ids.length}`);
+  });
+  const out = [`G1 runner: ${state.results.filter(Boolean).length}/${STEPS.length} steps; measure-latency.ps1 -Since '${state.started ? local(state.started) : ''}' -Until '${state.ended ? local(new Date(+new Date(state.ended) + 6e4).toISOString()) : ''}'`];
+  for (const [name, g] of groups) out.push(`${name}: ${g.ok}/${g.n} clean${g.skipped ? `, ${g.skipped} skipped` : ''}`, ...g.notes);
+  return out.join('\n');
+}
+function summary() { $('summary').hidden = false; $('summary').value = summaryText(); }
+$('showSummary').onclick = summary;
+$('restart').onclick = () => { if (confirm('Discard these results and start over?')) { state = { at: 0, started: null, results: [] }; save(); $('summary').hidden = true; show(); } };
+show();
+</script>
+</body>
+</html>

@@ -25,6 +25,12 @@ fresh-machine restoration remain open.
   the launcher and runtime verifier; no automatic download or redistribution authorization.
 - `model-input.ps1` — read-only model path/size/hash resolver for the isolated Data directory,
   including pinned Hugging Face cache files; dot-sourced by launch and verification tools.
+- `measure-latency.ps1` — read-only summary of release-to-paste timing (median, p95 from 20 samples,
+  first/idle/short/long groups, cancels, paste failures) from the app's content-free log; `-Since`
+  takes local time, `-Each` lists every dictation.
+- `g1-runner.html` — offline page for the hands-on G1 sitting in testing-guide.md: shows each
+  fixture, scores the pasted text in the tab and prints a summary without transcript text. Its
+  fixtures are copies of `../test-cases.md`; change both together.
 - `benchmark-asr.ps1` — run the fork's standalone local timing/error/punctuation diagnostic with
   optional local gold and vocabulary files and explicit
   device selection; no mic/paste/upload. Read performance.md for interpretation and compile prerequisites.
