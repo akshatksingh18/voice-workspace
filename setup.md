@@ -63,18 +63,18 @@ The extracted llama.cpp folder is the x64 Vulkan build and its launcher hash mat
 laptop's Snapdragon has no use for it, and the cleanup experiment stays off.
 `runtime/cleanup/` and the zip are parked in `%LOCALAPPDATA%\ai-cleanup\phase3-holding\`.
 
-`runtime/desktop/` holds GitHub Release **v0.10.0** (`voice-workspace-desktop` commit
-`3c57e35c`, [release run 40520112353](https://github.com/akshatksingh18/voice-workspace-desktop/actions/runs/40520112353)),
+`runtime/desktop/` holds GitHub Release **v0.11.0** (`voice-workspace-desktop` commit
+`1d441f31`, [release run 46961312345](https://github.com/akshatksingh18/voice-workspace-desktop/actions/runs/46961312345)),
 installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice-workspace.exe`
-(SHA-256 `b8421972d307c859b952ba2b020563b0758c2a74fdf171857bc662995addb055`), its eight ARM64
+(SHA-256 `91980720771d08e1170ca04497a26767b51039b40a9b292a0fcb369b2467f99a`), its eight ARM64
 VC++ runtime DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
-the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`. It is Handy's final
-engine with idle re-warm and early phrases ported to its worker, after the standalone makeover.
-Releases after v0.10.0 are not installed here.
-There are no `ggml*`/`transcribe` DLLs. Windows added no download mark to the installed files.
+the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`: Handy's final engine
+with idle re-warm and early phrases, the standalone makeover, 0.10.2's fixes and Notes. It starts
+cleanly; nothing dictated on it yet. No `ggml*`/`transcribe` DLLs; no download mark on the files.
 
-Rollback copies, newest first, are in the local holding folder
-([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv` rows) until emptied:
+Rollbacks, newest first: v0.10.0 and settings in `runtime/desktop/rollback-0.10.0-*/`, then the
+local holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
+rows) until emptied:
 
 - `rollback-unversioned-20261027-094056/`: the release's code from a pre-release CI build, with
   DLLs, resources and settings.

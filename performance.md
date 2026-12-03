@@ -139,6 +139,21 @@ second but too few for a p95. The previous engine's re-warm build gave nine, 504
 676 ms). E02, E04, E05, E10 and E11 have no live result on this laptop. The sitting in
 testing-guide.md closes these.
 
+**Synthetic-speech run of v0.10.2 (2026-12-01)**, Snapdragon X CPU, on battery, in a separate copy of
+the app: 28 sentences (E01–E12, T01–T07, prose, one 37 s text) in two Windows voices plus three
+silence/noise clips, through the headless whole-recording path (no microphone, paste, early phrases or GUI).
+It is not G1 evidence:
+
+- Every E01–E12 meaning held (negations, versions, numbers, times); prose was not rewritten; the
+  37 s clip was complete; silence and noise gave no text.
+- One formatter defect: shortcuts the recognizer joins itself ("Ctrl-Shift-P") were left as they
+  were. Fixed in v0.11.0: the CI build of `9b0bb614` gave the same text for
+  57 of the 59 clips, and the other two are that shortcut, now right.
+- The final period was missing in 16 of 56 spoken clips. Trailing silence is not the fix (Rejected
+  options).
+- Misspelled names are artifacts of the voices. Timings (0.9–1.4 s for 5–7 s clips) overlapped other
+  work and are not comparable.
+
 ## Rejected options
 
 All measured 2026-10-02 on the first laptop (x64, NVIDIA MX450) unless noted. Full samples are in
@@ -153,6 +168,7 @@ Git history (commit `e6e7a44`).
 | Parakeet Q8 streaming | Live E03: PostgreSQL became split phonetic words, an extra article, no list commas or final period. Saved E03: 4 lexical errors, critical-term check failed each run | Replaced by full-recording mode (next section) |
 | Moonshine Streaming Small/Medium Q8 | Batch fast, but default streaming release on E06 was 1.621–7.117 s; Medium failed E03 critical terms | Not adopted; decode interval/CPU path remain possible later experiments |
 | Smaller Parakeet quant | Not tested | Not justified by advertised speed alone |
+| Silence after the recording, for a missing final period (2026-12-01, ARM64, synthetic clips) | 500 ms on all 56: missing periods rose from 16 to 21 (12 fixed, 17 lost) and "option 2" became "option two". On the 16 only: 250 ms fixed 5, 800 ms fixed 1 | Not adopted; endings flip with the padding length |
 | Qwen3-0.6B Q8 cleanup | 3/8 dummy fixtures; kept superseded times and dropped clauses | Not adopted (see below) |
 
 ## Same-recording technical/punctuation comparison
