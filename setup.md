@@ -69,8 +69,9 @@ installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice
 (SHA-256 `3987918bd6bbb1be5cb4b77bbb356811f6ed0cba4b3024dd71147d63a2fa2ff9`), its eight ARM64
 VC++ runtime DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`: Handy's final engine
-with idle re-warm and early phrases, the makeover, 0.10.2's fixes, Notes, the final period and
-0.12.0's additions. Starts with no warnings (warm-up 91 ms); Notes passed Akshat's live test on v0.11.0. No `ggml*`/`transcribe` DLLs.
+with idle re-warm and early phrases, the makeover, 0.10.2's fixes, Notes, the final period
+and 0.12.0's additions. Starts cleanly; Notes passed Akshat's live test on v0.11.0. No
+`ggml*`/`transcribe` DLLs.
 
 Rollbacks, newest first: v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
 the holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
