@@ -70,7 +70,7 @@ installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice
 VC++ runtime DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`: Handy's final engine
 with idle re-warm and early phrases, the standalone makeover, 0.10.2's fixes and Notes. It starts
-cleanly; nothing dictated on it yet. No `ggml*`/`transcribe` DLLs; no download mark on the files.
+cleanly; Akshat's live Notes test passed on it. No `ggml*`/`transcribe` DLLs; no download mark on the files.
 
 Rollbacks, newest first: v0.10.0 and settings in `runtime/desktop/rollback-0.10.0-*/`, then the
 local holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
