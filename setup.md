@@ -19,7 +19,8 @@ the app still requires; it activates `runtime/desktop/Data/` for settings, model
 recordings and logs (`Data/logs/voice-workspace.log`; older runs logged to `handy.log`). No
 normal user profile is touched. Generated files are ignored; never stage them with force.
 
-History keeps the latest 100 entries, then drops old recordings (was 20; rollback `settings-before-history-100.json`).
+History keeps the latest 100 entries, then drops old recordings (was 20; rollback
+`settings-before-history-100.json`).
 `private-tests/archive/2026-10-02-first-live-tests/` holds the 7 recordings from the first live
 test (2 October, x64 laptop) that had survived only in an old vault copy, plus that day's history
 database. Like all of `private-tests/` and the runtime's history and recordings, it is ignored by
@@ -70,7 +71,7 @@ installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice
 VC++ runtime DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`: Handy's final engine
 with idle re-warm and early phrases, the makeover, 0.10.2's fixes, Notes, the final period
-and 0.12.0's additions. Starts cleanly; Notes passed Akshat's live test on v0.11.0. No
+and 0.12.0's additions. Starts cleanly. No
 `ggml*`/`transcribe` DLLs.
 
 Rollbacks, newest first: v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
