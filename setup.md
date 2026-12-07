@@ -63,17 +63,17 @@ The extracted llama.cpp folder is the x64 Vulkan build and its launcher hash mat
 laptop's Snapdragon has no use for it, and the cleanup experiment stays off.
 `runtime/cleanup/` and the zip are parked in `%LOCALAPPDATA%\ai-cleanup\phase3-holding\`.
 
-`runtime/desktop/` holds GitHub Release **v0.11.0** (`voice-workspace-desktop` commit
-`1d441f31`, [release run 46961312345](https://github.com/akshatksingh18/voice-workspace-desktop/actions/runs/46961312345)),
+`runtime/desktop/` holds GitHub Release **v0.11.1** (`voice-workspace-desktop` commit
+`c5451dcb`, [release run 47852589178](https://github.com/akshatksingh18/voice-workspace-desktop/actions/runs/47852589178)),
 installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice-workspace.exe`
-(SHA-256 `91980720771d08e1170ca04497a26767b51039b40a9b292a0fcb369b2467f99a`), its eight ARM64
+(SHA-256 `5c2950c33ab09d8f3e49e0b59531682c353c394dffae2c0d15566fdd0ff32e1f`), its eight ARM64
 VC++ runtime DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`: Handy's final engine
-with idle re-warm and early phrases, the standalone makeover, 0.10.2's fixes and Notes. It starts
-cleanly; Akshat's live Notes test passed on it. No `ggml*`/`transcribe` DLLs; no download mark on the files.
+with idle re-warm and early phrases, the makeover, 0.10.2's fixes, Notes and the final period.
+Starts with no warnings; Notes passed Akshat's live test on v0.11.0. No `ggml*`/`transcribe` DLLs.
 
-Rollbacks, newest first: v0.10.0 and settings in `runtime/desktop/rollback-0.10.0-*/`, then the
-local holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
+Rollbacks, newest first: v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
+the holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
 rows) until emptied:
 
 - `rollback-unversioned-20261027-094056/`: the release's code from a pre-release CI build, with
