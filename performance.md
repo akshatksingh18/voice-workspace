@@ -151,7 +151,7 @@ It is not G1 evidence:
   and the other two are that shortcut, now right. The installed v0.11.0 matches that build on all
   59 (2026-12-06), so Notes changed no dictation text.
 - The final period was missing in 16 of 56 spoken clips. Trailing silence is not the fix (Rejected
-  options); a rule in the app's source (not released) closes 14, leaving two that end in a flag.
+  options); a rule in v0.11.1 closes 14, leaving two that end in a flag.
 - Misspelled names are artifacts of the voices. Timings (0.9–1.4 s for 5–7 s clips) overlapped other
   work and are not comparable.
 
