@@ -147,8 +147,9 @@ It is not G1 evidence:
 - Every E01–E12 meaning held (negations, versions, numbers, times); prose was not rewritten; the
   37 s clip was complete; silence and noise gave no text.
 - One formatter defect: shortcuts the recognizer joins itself ("Ctrl-Shift-P") were left as they
-  were. Fixed in v0.11.0: the CI build of `9b0bb614` gave the same text for
-  57 of the 59 clips, and the other two are that shortcut, now right.
+  were. Fixed in v0.11.0: the CI build of `9b0bb614` gave the same text for 57 of the 59 clips,
+  and the other two are that shortcut, now right. The installed v0.11.0 matches that build on all
+  59 (2026-12-06), so Notes changed no dictation text.
 - The final period was missing in 16 of 56 spoken clips. Trailing silence is not the fix (Rejected
   options).
 - Misspelled names are artifacts of the voices. Timings (0.9–1.4 s for 5–7 s clips) overlapped other
