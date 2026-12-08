@@ -15,13 +15,13 @@
     },
     {
       "name": "granola-alt",
-      "localPath": "../granola-alt",
+      "localPath": null,
       "url": "https://github.com/akshatksingh18/granola-alt.git",
       "upstream": "https://github.com/Natively-AI-assistant/natively-cluely-ai-assistant.git",
       "sourceBranch": "main",
       "license": "Natively Personal Use License (restricted, noncommercial)",
       "licenseFile": "LICENSE",
-      "boundary": "Private, archived requirements reference (D3); its own spec carried over to ../voice-workspace-desktop/plans/meeting-notes.md. Never copy its code into the MIT app; its Deepgram path is replaced by local speech (D5)."
+      "boundary": "Private, archived requirements reference (D3), on GitHub only (local copy removed); its own spec carried over to ../voice-workspace-desktop/plans/meeting-notes.md. Never copy its code into the MIT app; its Deepgram path is replaced by local speech (D5)."
     }
   ],
   "repositories": [

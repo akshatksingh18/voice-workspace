@@ -52,8 +52,8 @@ Requirements, architecture, decisions and open work are in the app repository
 ## Local copies and recovery
 
 `references/` contains seven real source checkouts: OpenWhispr, Anarlog, Minutes, Open Granola,
-Omascribe, Meetily, and Steno. The app and Akshat's archived, private Granola alternative (a requirements reference) are sibling
-projects (`../voice-workspace-desktop/`, `../granola-alt/`); repositories.json keeps their
+Omascribe, Meetily, and Steno. The app (`../voice-workspace-desktop/`) and Akshat's Granola alternative (a requirements reference,
+now only on GitHub in the private, archived `akshatksingh18/granola-alt` repository) are sibling projects; repositories.json keeps their
 upstream and license boundaries under `siblingProjects`. The references are pinned Git
 submodules, not merged dependencies. Their history and licenses stay separate. Push is disabled
 in the local reference copies. Read the manifest before considering code reuse.

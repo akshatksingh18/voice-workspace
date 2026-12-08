@@ -3,8 +3,8 @@
 Pristine Git submodules used for comparison and component provenance, not a combined application.
 All reference push URLs are disabled locally. `../repositories.json` owns exact revisions and
 license qualifications; the gitlinks own recoverable pins. Fetching newer upstream versions is
-an explicit update, not an automatic part of normal testing. The desktop app and the Granola
-alternative are sibling projects (`../../voice-workspace-desktop/`, `../../granola-alt/`), not
+an explicit update, not an automatic part of normal testing. The desktop app
+(`../../voice-workspace-desktop/`) and the Granola alternative (GitHub only) are sibling projects, not
 references; their license boundaries are under `siblingProjects` in the manifest.
 
 **Status:** Reference-only — these source copies become development inputs only after relevant
