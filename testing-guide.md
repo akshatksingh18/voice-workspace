@@ -22,7 +22,12 @@ sentences; nothing is uploaded.
 3. **The page's order:** idle start; E01–E12 twice in the page (browser box); E01–E12 once in
    Notepad, pasted back for scoring; T01–T07; two long holds; 30 s of free speech; silence; room
    noise; Escape; clipboard, twice; focus change.
-4. **Finish.** Paste the page's summary into the chat. It holds fixture IDs, counts and failed
+4. **Everyday features (v0.12.0+, about 5 min, Notepad):** on General, check the Status panel
+   names the microphone and shows the last dictation (and, from the build after v0.12.0, press
+   Test microphone and speak). Dictate a sentence, click elsewhere in Notepad, press Alt+Shift+Z.
+   Add a Word Replacement for a word the app gets wrong (your name), then say it. Search History
+   for a word just dictated. Note the result of each in the chat.
+5. **Finish.** Paste the page's summary into the chat. It holds fixture IDs, counts and failed
    check names, no transcript. The agent runs the `measure-latency.ps1` command on its first line
    and records aggregate results in performance.md.
 
@@ -35,6 +40,7 @@ sentences; nothing is uploaded.
 | Silence, room noise, Escape | nothing appears; the next dictation works; the log counts one cancel | any text or a stuck recording (expected for Escape on v0.10.1 and earlier: skip it there, or set Cancel to Left Alt+Escape in Settings first) |
 | Clipboard | Ctrl+V gives the sentinel both times (text only; the app restores text or an image, no other format) | anything else |
 | Focus change | text lands once, where the focus was at release; nothing submitted | doubled or lost text |
+| Everyday features | the period ends dictated sentences; Alt+Shift+Z pastes the last dictation once, with no stray Alt/Shift effect; the replacement applies; search finds it; the panel names the real microphone | any of these wrong |
 | Warm release-to-paste | at least 20 warm short dictations, plugged in; median and p95 recorded against the proposed 1 s | fewer samples |
 
 Whether 1 s at p95 becomes the gate, and whether a listed punctuation weakness is acceptable, is
