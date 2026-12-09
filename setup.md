@@ -64,17 +64,17 @@ The extracted llama.cpp folder is the x64 Vulkan build and its launcher hash mat
 laptop's Snapdragon has no use for it, and the cleanup experiment stays off.
 `runtime/cleanup/` and the zip are parked in `%LOCALAPPDATA%\ai-cleanup\phase3-holding\`.
 
-`runtime/desktop/` holds GitHub Release **v0.12.0** (`voice-workspace-desktop` commit
-`d19b661e`, [release run 47912486418](https://github.com/akshatksingh18/voice-workspace-desktop/actions/runs/47912486418)),
+`runtime/desktop/` holds GitHub Release **v0.12.2** (`voice-workspace-desktop` commit
+`a4af4466`, [release run 48270940463](https://github.com/akshatksingh18/voice-workspace-desktop/actions/runs/48270940463)),
 installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice-workspace.exe`
-(SHA-256 `3987918bd6bbb1be5cb4b77bbb356811f6ed0cba4b3024dd71147d63a2fa2ff9`), its eight ARM64
+(SHA-256 `4ee3e1a03ab829669874f288e3aab1acc53435c2b58f3e6ee8c987f8274d0ee4`), its eight ARM64
 VC++ runtime DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`: Handy's final engine
 with idle re-warm and early phrases, the makeover, 0.10.2's fixes, Notes, the final period
-and 0.12.0's additions. Starts cleanly. No
+and the 0.12.x additions. Starts cleanly. No
 `ggml*`/`transcribe` DLLs.
 
-Rollbacks, newest first: v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
+Rollbacks, newest first: v0.12.0, v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
 the holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
 rows) until emptied:
 
