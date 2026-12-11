@@ -57,9 +57,10 @@ For builds with the technical formatter (v0.10.1 and later, on by default). The 
 - T07: "Did the build pass? If not, check the logs, fix the test, and run it again."
   Punctuation: question mark, two list commas and a final period. Scored apart from meaning.
 
-## Spoken self-correction — proposed feature, not a current pass gate
+## Spoken self-correction — opt-in, not a current pass gate
 
-These specify requested future output; the current raw profile may retain both versions. Hold
+These specify the desired output. The desktop app's opt-in Spoken Corrections (its features.md)
+targets them; with it off, the raw profile keeps both versions. Hold
 the Transcribe shortcut for the entire utterance (including the correction), then release once. Do not assume
 it edits an earlier paste. First implement/test narrow full restatements; elliptical, chained and
 meaning-critical repairs are separate coverage, not guaranteed by that first case.
