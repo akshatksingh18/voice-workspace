@@ -69,10 +69,8 @@ laptop's Snapdragon has no use for it, and the cleanup experiment stays off.
 installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice-workspace.exe`
 (SHA-256 `e2977be3a4fb937d50671e18d4be249f15ae0758b9e73fd9e679e4eec34b691d`), eight ARM64
 VC++ DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
-the new engine needs), with `VERSION.txt` and the zip's `SHA256SUMS.txt`: the app's
-features.md as of v0.12.4 (Spoken Corrections off). Starts cleanly; its first start added the
-History `uncorrected_text` column. No
-`ggml*`/`transcribe` DLLs.
+the new engine needs), with `VERSION.txt` and `SHA256SUMS.txt`. Starts cleanly; the first
+start added History's `uncorrected_text` column. No `ggml*`/`transcribe` DLLs.
 
 Rollbacks, newest first: v0.12.3, v0.12.2, v0.12.0, v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
 the holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
@@ -94,10 +92,11 @@ shows only the Oryon CPU and portable mode resolves to this `Data/`. The release
 Parakeet in its worker process and warms it. Saved profile on this laptop:
 `transcribe_accelerator` `cpu` with no GPU device (rollback `Data/settings-before-arm64-cpu.json`),
 microphone **Default** (the built-in Microphone Array; the first laptop's C922 is absent),
-Transcribe shortcut **Left Alt+Space** (push-to-talk; rollback `Data/settings-before-alt-space.json`; was Left Ctrl+S), paste pre-delay **20 ms** (was 60; rollback
+Transcribe shortcut **Left Alt+Space** (push-to-talk, was Left Ctrl+S; rollback `Data/settings-before-alt-space.json`), paste pre-delay **20 ms** (was 60; rollback
 `Data/settings-before-paste-delay.json`) with the 60 ms after-paste delay kept for clipboard
 restore, and `early_chunk_recognition` **true** (no UI toggle; edit with the app closed; rollback
-`Data/settings-before-early-chunks.json`). Idle re-warm and early phrases are verified live on
+`Data/settings-before-early-chunks.json`), and Spoken Corrections **on** (rollback
+`Data/settings-before-corrections.json`). Idle re-warm and early phrases are verified live on
 this engine (performance.md). `asr_latency.exe` from the first laptop is not recreated.
 
 ## First laptop (x64, NVIDIA)
