@@ -211,6 +211,11 @@ names and numbers.
   Akshat's own gold clips first.
 - Spoken corrections (on in Akshat's settings) handled C01, C03 and C05 in the app; raw
   recognizers keep both versions, as expected.
+- Desktop main `93eb3f4e` (Iterations 20–22, cloud ARM64 build) on the same clips and settings:
+  only clock times changed ("3.30" → "3:30" in E01, e01 and D15), so WER fell to 1.9% synthetic
+  and 5.0% on Akshat's three; questions, commas and critical terms unchanged, no new errors;
+  medians 1158 / 1426 / 1240 ms, within run-to-run noise of v0.12.4. The later Custom Words and
+  formatter fixes (`d3a75655`, `ad7f67a0`) are covered by Rust tests, not yet by a build here.
 
 ## Same-recording technical/punctuation comparison
 
