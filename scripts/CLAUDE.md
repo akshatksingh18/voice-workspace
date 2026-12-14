@@ -38,7 +38,8 @@ fresh-machine restoration remain open.
   `make-tts.ps1` voices `fixtures.txt` with Windows voices, `fetch_models.py` downloads onnx-asr
   models, `run_onnx.py` and `run_app.sh` transcribe every clip, `punct.py` runs the punctuation
   model, `score.py` prints aggregates only. Clips, models, a Python venv and results stay in
-  ignored `runtime/asr-compare/`; Akshat's saved dictations are used for timing only.
+  ignored `runtime/asr-compare/`, app copies for `run_app.sh` in ignored `runtime/bench-*/`
+  (a copied `settings_store.json` and hard-linked models, never the installed app's `Data/`); Akshat's saved dictations are used for timing only.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;
   verifies pinned model/package/extracted binaries, owns an authenticated loopback-only offline
   helper with tools/MCP disabled, compares CPU/NVIDIA, emits aggregate checks and stops its own PID.
