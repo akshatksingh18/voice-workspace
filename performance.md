@@ -197,6 +197,9 @@ names and numbers.
 | Parakeet TDT 0.6B v3              | 2.8%          | 0.97     | 0.95               | 18/18     | 5.0%       | 58/70          | 786 / 999 / 864                   | 3.8 s         |
 | Canary 1B v2                      | 2.2%          | 0.98     | 1.0                | 18/18     | 0.0%       | 57/70          | 1760 / 1932 / 2076                | 14.1 s        |
 
+- Ready to send (after Voice Arena's Dictation Bench: no word errors, no missing or extra
+  comma or sentence break, serial comma optional, same final mark), synthetic / Akshat's:
+  app v0.12.4 56/70 and 1/3, TDT v2 55/70 and 1/3, TDT v3 53/70 and 2/3, Canary 53/70 and 3/3.
 - All four put a correct final mark on 69–70 of 70 synthetic clips. Punctuation is already
   good from the recognizers plus the app's rules, which is why the punctuation model lost.
 - The same terms fail in every recognizer: Kubernetes ("Cuba Ernets"), Redis ("readies"), NumPy
@@ -214,7 +217,8 @@ names and numbers.
 - Desktop main `93eb3f4e` (Iterations 20–22, cloud ARM64 build) on the same clips and settings:
   only clock times changed ("3.30" → "3:30" in E01, e01 and D15), so WER fell to 1.9% synthetic
   and 5.0% on Akshat's three; questions, commas and critical terms unchanged, no new errors;
-  medians 1158 / 1426 / 1240 ms, within run-to-run noise of v0.12.4. The later Custom Words and
+  medians 1158 / 1426 / 1240 ms, within run-to-run noise of v0.12.4. Ready to send: 60/70
+  and 2/3. The later Custom Words and
   formatter fixes (`d3a75655`, `ad7f67a0`) are covered by Rust tests, not yet by a build here.
 
 ## Same-recording technical/punctuation comparison

@@ -109,9 +109,14 @@ def score(rows, transform=None, label=""):
     out = {}
     for g, items in groups.items():
         e = n = 0; tot = dict(ctp=0, cfn=0, cfp=0, etp=0, efn=0, efp=0, q_ok=0, q_ref=0); tot2 = dict(tot)
-        fin = 0
+        fin = ready = 0
         for fx, hyp in items:
             a, b = wer(GOLD[fx], hyp); e += a; n += b
+            # Ready to send (Wispr's Dictation Bench idea): no word errors, no missing or extra
+            # comma or sentence break (serial comma optional), same final mark.
+            pc = punct_counts(GOLD[fx], hyp, serial=False)
+            ready += (a == 0 and not (pc["cfn"] or pc["cfp"] or pc["efn"] or pc["efp"])
+                      and pc["q_ok"] == pc["q_ref"] and hyp.rstrip()[-1:] == GOLD[fx][-1])
             for k, v in punct_counts(GOLD[fx], hyp).items(): tot[k] += v
             for k, v in punct_counts(GOLD[fx], hyp, serial=False).items(): tot2[k] += v
             fin += hyp.rstrip()[-1:] == GOLD[fx][-1]
@@ -120,7 +125,8 @@ def score(rows, transform=None, label=""):
                       comma_f1=round(f1(tot["ctp"], tot["cfn"], tot["cfp"]), 2),
                       comma_f1_no_serial=round(f1(tot2["ctp"], tot2["cfn"], tot2["cfp"]), 2),
                       inner_end_f1=round(f1(tot["etp"], tot["efn"], tot["efp"]), 2),
-                      q=f'{tot["q_ok"]}/{tot["q_ref"]}', final_ok=f"{fin}/{len(items)}")
+                      q=f'{tot["q_ok"]}/{tot["q_ref"]}', final_ok=f"{fin}/{len(items)}",
+                      ready=f"{ready}/{len(items)}")
     out["critical"] = f"{crit_ok}/{crit_n}"
     return out
 
