@@ -218,8 +218,12 @@ names and numbers.
   only clock times changed ("3.30" → "3:30" in E01, e01 and D15), so WER fell to 1.9% synthetic
   and 5.0% on Akshat's three; questions, commas and critical terms unchanged, no new errors;
   medians 1158 / 1426 / 1240 ms, within run-to-run noise of v0.12.4. Ready to send: 60/70
-  and 2/3. The later Custom Words and
-  formatter fixes (`d3a75655`, `ad7f67a0`) are covered by Rust tests, not yet by a build here.
+  and 2/3.
+- Desktop main `6e0c67d9` (adds the Custom Words sound match and the formatter's library
+  names): "Cuba Ernets" → Kubernetes (E03 Zira, e03), NumPy and FastAPI (E10 both voices), CI/CD
+  (E11 Zira); nothing else changed. WER 0.9% synthetic and 0.0% on Akshat's three, critical
+  terms 66/70, ready to send 64/70 and 3/3; medians 1058 / 1190 / 1330 ms. Left: Akshat's name
+  (not a Custom Word in the copied settings) and Redis heard as "readies".
 
 ## Same-recording technical/punctuation comparison
 
