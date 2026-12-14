@@ -34,6 +34,11 @@ fresh-machine restoration remain open.
 - `benchmark-asr.ps1` — run the fork's standalone local timing/error/punctuation diagnostic with
   optional local gold and vocabulary files and explicit
   device selection; no mic/paste/upload. Read performance.md for interpretation and compile prerequisites.
+- `asr-compare/` — offline recognizer and punctuation comparison (results in performance.md):
+  `make-tts.ps1` voices `fixtures.txt` with Windows voices, `fetch_models.py` downloads onnx-asr
+  models, `run_onnx.py` and `run_app.sh` transcribe every clip, `punct.py` runs the punctuation
+  model, `score.py` prints aggregates only. Clips, models, a Python venv and results stay in
+  ignored `runtime/asr-compare/`; Akshat's saved dictations are used for timing only.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;
   verifies pinned model/package/extracted binaries, owns an authenticated loopback-only offline
   helper with tools/MCP disabled, compares CPU/NVIDIA, emits aggregate checks and stops its own PID.

@@ -37,12 +37,12 @@ Headless full-recording path (`--stats-only`), Parakeet Q8 bound to the Oryon CP
 GUI startup: model loaded and warmed about 1 s after launch (warm-up 72 ms); working set ~1.1 GB.
 Live Notepad run, built-in Microphone Array, INFO `dictation_latency` (stop-to-paste):
 
-| Hold | Audio | ASR | Paste | Stop-to-paste |
-|---|---|---|---|---|
-| E01, first dictation ~85 min after startup | 4.80 s | 2.861 s | 0.228 s | **3.192 s** |
-| E03 ×3 in one hold | 23.16 s | 1.350 s | 0.225 s | 1.673 s |
-| E07 | 6.57 s | 0.432 s | 0.226 s | **0.723 s** |
-| ~17 s free speech | 16.74 s | 0.976 s | 0.225 s | 1.268 s |
+| Hold                                       | Audio   | ASR     | Paste   | Stop-to-paste |
+| ------------------------------------------ | ------- | ------- | ------- | ------------- |
+| E01, first dictation ~85 min after startup | 4.80 s  | 2.861 s | 0.228 s | **3.192 s**   |
+| E03 ×3 in one hold                         | 23.16 s | 1.350 s | 0.225 s | 1.673 s       |
+| E07                                        | 6.57 s  | 0.432 s | 0.226 s | **0.723 s**   |
+| ~17 s free speech                          | 16.74 s | 0.976 s | 0.225 s | 1.268 s       |
 
 Capture was 55–87 ms; output processing 0 ms. Akshat called the delay "good enough" but asked for
 closer to instant. Findings:
@@ -65,10 +65,10 @@ a general punctuation guarantee.
 **Retest with the re-warm build** (re-warm on shortcut press after 15 s idle, 20 ms paste
 pre-delay; setup.md), same mic, on battery:
 
-| Hold | Audio | Re-warm | ASR | Paste | Stop-to-paste |
-|---|---|---|---|---|---|
-| E01 after 26.8 min idle | 4.35 s | 183 ms, during speech | 0.488 s | 0.187 s | **0.743 s** (was 3.192 s) |
-| E07 ×3 in one hold | 16.74 s | not needed (6 s idle) | 1.207 s | 0.187 s | 1.457 s |
+| Hold                    | Audio   | Re-warm               | ASR     | Paste   | Stop-to-paste             |
+| ----------------------- | ------- | --------------------- | ------- | ------- | ------------------------- |
+| E01 after 26.8 min idle | 4.35 s  | 183 ms, during speech | 0.488 s | 0.187 s | **0.743 s** (was 3.192 s) |
+| E07 ×3 in one hold      | 16.74 s | not needed (6 s idle) | 1.207 s | 0.187 s | 1.457 s                   |
 
 The re-warm removes the idle first-use spike: the first dictation after a long idle now matches
 warm speed. Paste fell by the expected ~40 ms. Keep both. E01 was fully correct ("three thirty"
@@ -109,13 +109,14 @@ pasted dictations in all. Not run: each fixture in its own hold twice, the repea
 the 30 s free-speech hold and Escape (no cancel is in the log), and nothing has been recorded with
 the current Left Alt+Space shortcut:
 
-| Hold / Content | Audio | Re-warm | Early chunks | Tail audio / decode | Release ASR | Paste | Stop-to-paste |
-|---|---|---|---|---|---|---|---|
-| E01 after 108.9 min idle | 4.38 s | 1,839 ms | 0 (none) | 4.38 s / 255 ms | 0.260 s | 0.193 s | **0.525 s** (was 3.192 s cold) |
-| E01 + E07 + E12 + E03 (32.1 s hold) | 29.12 s | 101 ms (66 s idle) | 3 chunks (21.47 s / 1,350 ms) | 7.65 s / 414 ms | 0.418 s | 0.187 s | **0.671 s** (was 1.67 s on 23 s) |
-| E06 + E08 + E09 (22.5 s hold) | 18.14 s | 93 ms (38 s idle) | 3 chunks (18.14 s / 1,016 ms) | 0.00 s / 0 ms | **0.001 s** | 0.192 s | **0.254 s** |
+| Hold / Content                      | Audio   | Re-warm            | Early chunks                  | Tail audio / decode | Release ASR | Paste   | Stop-to-paste                    |
+| ----------------------------------- | ------- | ------------------ | ----------------------------- | ------------------- | ----------- | ------- | -------------------------------- |
+| E01 after 108.9 min idle            | 4.38 s  | 1,839 ms           | 0 (none)                      | 4.38 s / 255 ms     | 0.260 s     | 0.193 s | **0.525 s** (was 3.192 s cold)   |
+| E01 + E07 + E12 + E03 (32.1 s hold) | 29.12 s | 101 ms (66 s idle) | 3 chunks (21.47 s / 1,350 ms) | 7.65 s / 414 ms     | 0.418 s     | 0.187 s | **0.671 s** (was 1.67 s on 23 s) |
+| E06 + E08 + E09 (22.5 s hold)       | 18.14 s | 93 ms (38 s idle)  | 3 chunks (18.14 s / 1,016 ms) | 0.00 s / 0 ms       | **0.001 s** | 0.192 s | **0.254 s**                      |
 
 Findings:
+
 - **Idle re-warm verified on new engine:** after 108.9 min idle, re-warm executed during speech;
   first dictation pasted in **525 ms** (ASR 260 ms), eliminating the cold-idle spike (down from 3.192 s).
 - **Early phrase recognition eliminates long-hold release delay:**
@@ -160,17 +161,56 @@ It is not G1 evidence:
 All measured 2026-10-02 on the first laptop (x64, NVIDIA MX450) unless noted. Full samples are in
 Git history (commit `e6e7a44`).
 
-| Option | Key evidence | Decision |
-|---|---|---|
-| Whisper Small (multilingual) on CPU or Intel Iris Xe | Same 7.14 s clip, second run: CPU 34.742 s, Intel 42.623 s, NVIDIA MX450 7.539 s | Rejected for excessive delay; NVIDIA Vulkan chosen on that laptop |
-| Hindi/Hinglish dictation (first live test, then updated Turbo) | First live test: over 10 s, Devanagari output, acronym rendered phonetically. Turbo live: 4.029–4.527 s release-to-paste (ASR 3.585–4.007 s); Hindi delivered in English | English-only scope; Hindi/Hinglish removed |
-| Hindi script converter | About 5 microseconds per short fixture; synthetic tests pass and fail closed; does not fix acoustic errors | Dormant and off; code and fixtures stay recoverable |
-| Whisper Turbo as the English default | Saved E03: 0 lexical errors with both list commas, but 3.220–3.358 s recognition and 23.988 s load | Manual accuracy comparison/fallback only; never invoked automatically |
-| Parakeet Q8 streaming | Live E03: PostgreSQL became split phonetic words, an extra article, no list commas or final period. Saved E03: 4 lexical errors, critical-term check failed each run | Replaced by full-recording mode (next section) |
-| Moonshine Streaming Small/Medium Q8 | Batch fast, but default streaming release on E06 was 1.621–7.117 s; Medium failed E03 critical terms | Not adopted; decode interval/CPU path remain possible later experiments |
-| Smaller Parakeet quant | Not tested | Not justified by advertised speed alone |
-| Silence after the recording, for a missing final period (2026-12-01, ARM64, synthetic clips) | 500 ms on all 56: missing periods rose from 16 to 21 (12 fixed, 17 lost) and "option 2" became "option two". On the 16 only: 250 ms fixed 5, 800 ms fixed 1 | Not adopted; endings flip with the padding length |
-| Qwen3-0.6B Q8 cleanup | 3/8 dummy fixtures; kept superseded times and dropped clauses | Not adopted (see below) |
+| Option                                                                                          | Key evidence                                                                                                                                                             | Decision                                                                |
+| ----------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ----------------------------------------------------------------------- |
+| Whisper Small (multilingual) on CPU or Intel Iris Xe                                            | Same 7.14 s clip, second run: CPU 34.742 s, Intel 42.623 s, NVIDIA MX450 7.539 s                                                                                         | Rejected for excessive delay; NVIDIA Vulkan chosen on that laptop       |
+| Hindi/Hinglish dictation (first live test, then updated Turbo)                                  | First live test: over 10 s, Devanagari output, acronym rendered phonetically. Turbo live: 4.029–4.527 s release-to-paste (ASR 3.585–4.007 s); Hindi delivered in English | English-only scope; Hindi/Hinglish removed                              |
+| Hindi script converter                                                                          | About 5 microseconds per short fixture; synthetic tests pass and fail closed; does not fix acoustic errors                                                               | Dormant and off; code and fixtures stay recoverable                     |
+| Whisper Turbo as the English default                                                            | Saved E03: 0 lexical errors with both list commas, but 3.220–3.358 s recognition and 23.988 s load                                                                       | Manual accuracy comparison/fallback only; never invoked automatically   |
+| Parakeet Q8 streaming                                                                           | Live E03: PostgreSQL became split phonetic words, an extra article, no list commas or final period. Saved E03: 4 lexical errors, critical-term check failed each run     | Replaced by full-recording mode (next section)                          |
+| Moonshine Streaming Small/Medium Q8                                                             | Batch fast, but default streaming release on E06 was 1.621–7.117 s; Medium failed E03 critical terms                                                                     | Not adopted; decode interval/CPU path remain possible later experiments |
+| Smaller Parakeet quant                                                                          | Not tested                                                                                                                                                               | Not justified by advertised speed alone                                 |
+| Silence after the recording, for a missing final period (2026-12-01, ARM64, synthetic clips)    | 500 ms on all 56: missing periods rose from 16 to 21 (12 fixed, 17 lost) and "option 2" became "option two". On the 16 only: 250 ms fixed 5, 800 ms fixed 1              | Not adopted; endings flip with the padding length                       |
+| Qwen3-0.6B Q8 cleanup                                                                           | 3/8 dummy fixtures; kept superseded times and dropped clauses                                                                                                            | Not adopted (see below)                                                 |
+| Punctuation model `punctuation_fullstop_truecase_english` after recognition (2026-12-14, ARM64) | Every recognizer got worse: synthetic comma F1 0.97–0.99 → 0.66–0.67, sentence breaks 0.95–1.0 → 0.75–0.8, questions 18/18 → 16/18; its capitals were unreliable         | Not adopted (next section)                                              |
+
+## Recognizer and punctuation-model comparison (ARM64, 2026-12-14)
+
+Snapdragon X CPU, offline. Tools and method: `scripts/asr-compare/` (its `fixtures.txt` holds
+E01–E12, T01, T02, T07, C01, C03, C05, C06 and 20 everyday D sentences). Clip sets:
+
+- Synthetic: each fixture read by the Windows voices David and Zira, 16 kHz mono. The C
+  (spoken correction) fixtures are left out of scoring, leaving 70 clips.
+- Akshat's e01, e03 and e06 with their gold text. Three clips only, so weak evidence.
+- Akshat's 20 saved dictations (median 5.9 s), for timing only; their text is not read.
+
+Candidates are int8 ONNX through onnx-asr 0.13 / onnxruntime 1.32; their time is recognition only.
+The app (v0.12.4, Parakeet Unified EN 0.6B Q8_0 GGUF, Akshat's settings copied to a bench folder)
+is the headless `--transcribe-file` time with all text processing. Word error rate reads digits
+as spoken words, so "3.30" for "three thirty" counts one error; critical terms are the E-fixture
+names and numbers.
+
+| Recognizer                        | Synthetic WER | Comma F1 | Sentence breaks F1 | Questions | Akshat WER | Critical terms | Median ms synthetic / saved / e0x | Slowest saved |
+| --------------------------------- | ------------- | -------- | ------------------ | --------- | ---------- | -------------- | --------------------------------- | ------------- |
+| App v0.12.4 (Parakeet Unified Q8) | 2.3%          | 0.98     | 1.0                | 18/18     | 7.5%       | 59/70          | 1077 / 1383 / 1195                | 5.7 s         |
+| Parakeet TDT 0.6B v2              | 2.7%          | 0.99     | 1.0                | 18/18     | 7.5%       | 58/70          | 711 / 823 / 833                   | 3.8 s         |
+| Parakeet TDT 0.6B v3              | 2.8%          | 0.97     | 0.95               | 18/18     | 5.0%       | 58/70          | 786 / 999 / 864                   | 3.8 s         |
+| Canary 1B v2                      | 2.2%          | 0.98     | 1.0                | 18/18     | 0.0%       | 57/70          | 1760 / 1932 / 2076                | 14.1 s        |
+
+- All four put a correct final mark on 69–70 of 70 synthetic clips. Punctuation is already
+  good from the recognizers plus the app's rules, which is why the punctuation model lost.
+- The same terms fail in every recognizer: Kubernetes ("Cuba Ernets"), Redis ("readies"), NumPy
+  ("NumberPy"), FastAPI ("Fast API"), CI/CD ("CI slash CD"), Akshat, and OAuth on one voice.
+  A different recognizer does not fix them; Custom Words, Word Replacements and the technical
+  formatter do. The app's 59 already includes its three seeded Custom Words, yet Kubernetes
+  failed because Soundex keeps the written first letter; desktop `d3a75655` makes sound-alike
+  first letters (C/K/Q, S/Z, G/J) match, so "Cuba Ernets" now becomes Kubernetes.
+- Canary 1B v2 was most accurate on Akshat's three clips but 1.6–1.8× slower than the app with
+  a 14 s worst case; Parakeet TDT v2 was 35–40% faster at similar accuracy. Either would need a
+  new engine path in the app (ONNX), so neither is adopted now; an engine choice needs more of
+  Akshat's own gold clips first.
+- Spoken corrections (on in Akshat's settings) handled C01, C03 and C05 in the app; raw
+  recognizers keep both versions, as expected.
 
 ## Same-recording technical/punctuation comparison
 
