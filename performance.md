@@ -224,6 +224,12 @@ names and numbers.
   (E11 Zira); nothing else changed. WER 0.9% synthetic and 0.0% on Akshat's three, critical
   terms 66/70, ready to send 64/70 and 3/3; medians 1058 / 1190 / 1330 ms. Left: Akshat's name
   (not a Custom Word in the copied settings) and Redis heard as "readies".
+- Desktop main `3bef962a` (adds spoken punctuation and numbered lists): all 101 outputs identical
+  to `6e0c67d9`, so no rule fired on ordinary dictation, Akshat's saved recordings included;
+  medians 1080 / 1192 / 1152 ms. On the 40 spoken-formatting clips (`formatting.txt`,
+  `check_formatting.py`) 34 came out as expected (`6e0c67d9`: 14): every list and every sentence
+  that must keep its words; misses were "comma" heard as "Kama" (3; desktop `4e80546d` now
+  counts it beside another spoken mark), "semicol and", "the first am" and a lowercase name.
 
 ## Same-recording technical/punctuation comparison
 

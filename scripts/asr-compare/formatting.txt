@@ -1,0 +1,20 @@
+F01	Hi Sam comma can you send the report period	Hi Sam, can you send the report.
+F02	Did the build pass question mark	Did the build pass?
+F03	Great news exclamation point we shipped it	Great news! We shipped it.
+F04	Three things colon milk comma eggs comma and bread full stop	Three things: milk, eggs, and bread.
+F05	It works semicolon the tests are green period	It works; the tests are green.
+F06	Please remove the comma after the name.	Please remove the comma after the name.
+F07	Type a period at the end of the line.	Type a period at the end of the line.
+F08	The trial period ends on Friday.	The trial period ends on Friday.
+F09	Thanks comma Priya exclamation mark	Thanks, Priya!
+F10	Can you call me back question mark I am free after five period	Can you call me back? I am free after 5.
+F11	Shopping list number one milk number two eggs number three bread	Shopping list:\n1. Milk\n2. Eggs\n3. Bread
+F12	Agenda for tomorrow one review the budget two plan the launch three hire a designer	Agenda for tomorrow:\n1. Review the budget\n2. Plan the launch\n3. Hire a designer
+F13	Here are the steps first install the app second sign in third start dictating	Here are the steps:\n1. Install the app\n2. Sign in\n3. Start dictating || Here are the steps.\n1. Install the app\n2. Sign in\n3. Start dictating
+F14	Three things to remember number one be early number two bring the badge and number three smile	Three things to remember:\n1. Be early\n2. Bring the badge\n3. Smile || 3 things to remember:\n1. Be early\n2. Bring the badge\n3. Smile
+F15	We finished number one in the rankings.	We finished number one in the rankings.
+F16	First we need to talk, then we can decide.	First we need to talk, then we can decide.
+F17	I have two dogs and one cat.	I have two dogs and one cat.
+F18	My priorities are first the launch second the hiring and third the budget	My priorities are:\n1. The launch\n2. The hiring\n3. The budget
+F19	He came in first and she came in second.	He came in first and she came in second.
+F20	Steps number one, open settings. Number two, turn on sync. Number three, restart.	Steps:\n1. Open settings\n2. Turn on sync\n3. Restart
