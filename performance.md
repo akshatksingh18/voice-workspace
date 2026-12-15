@@ -415,8 +415,9 @@ legitimate edit, so the guard alone cannot tell good rewrites from bad.
   terms unchanged, but `ready` fell 64/70 → 60/70 and comma F1 0.98 → 0.95, from house-style edits
   ("6 pm" → "6pm", "ten minutes" → "10 minutes", "2000" → "2,000", an added comma). One removed
   filler was an improvement.
-- The app-alone baseline keeps fillers because filler removal is off in the bench settings; the
-  rule-based false-start repair also leaves a stray capital ("Let's Meet in the lobby").
+- The app-alone baseline keeps fillers because filler removal is off in the bench settings. Its
+  false-start repair left a stray capital ("Let's Meet in the lobby"); fixed in `97deb434`, which
+  makes the app alone 7/28 (101 lab outputs unchanged, formatting 244/254).
 
 Decision: S1-mini is the cleanup candidate; integration needs a gate (run only on messy text, or
 only for email) or a guard that restores the app's number and time formats, an opt-in setting
