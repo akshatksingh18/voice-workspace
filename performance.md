@@ -449,6 +449,21 @@ LICENSE/NOTICE terms). Model, binaries and outputs stay in ignored `runtime/clea
 and guard are ported to the app as `audio_toolkit/cleanup_gate.rs` (desktop `dbd67eb3`) with these
 cases as unit tests; nothing calls them until the provider step.
 
+**Quill against S1-mini (2026-12-15, same app outputs and gate).** Quill (Quobi, Qwen3.5
+fine-tunes, Apache-2.0) was sent its documented raw prompt (ChatML with an empty think block,
+`/completion`, no `--jinja`, temperature 0) through the same 12-word gate and guard:
+
+| Model (Q4_K_M) | Messy exact (gate and guard) | Clean changed | Model time when gated (median / max) |
+| -------------- | ---------------------------- | ------------- | ------------------------------------ |
+| S1-mini        | 17/28                        | 2/78          | ~0.55 s                              |
+| Quill 2B       | 14/28                        | 2/78          | 1.06 s / 1.47 s                      |
+| Quill 0.8B     | 11/28                        | 0/78          | 0.86 s / 1.19 s                      |
+
+Quill 0.8B is "verbatim" by design: it kept "Um", "no actually Tuesday", "basically" and
+"gonna" and dropped M06's question. Quill 2B resolved M01's correction and laid out the email
+but still kept "You know," and "gonna". Both are slower than S1-mini on the Snapdragon CPU, so
+S1-mini stays the choice; Quill's 4B tier (2.6 GB) was not tried.
+
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 
 Measured 2026-10-02 with official Qwen3-0.6B Q8 and llama.cpp b11146, pinned download/integrity

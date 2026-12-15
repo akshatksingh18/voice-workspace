@@ -1,4 +1,4 @@
-"""Gate and format guard for a local cleanup model (S1-mini), measured on the app's output.
+"""Gate and format guard for a local cleanup model (S1-mini or Quill), measured on the app's output.
 
 Usage: cleanup_gate.py <llama-server.exe> <model.gguf> <app-messy.jsonl> <app-run.jsonl> <out-dir>
                        [run-on words, default 12]
@@ -11,10 +11,12 @@ then keeps the app's own number and time style ("6 pm", "ten minutes", "2000") a
 back to the app's text when the model added words the speaker never said.
 
 <app-messy.jsonl> holds the app's output for the messy.txt clips; <app-run.jsonl> is a
-run_app.sh result, of which only the synthetic clips (-David / -Zira) are sent. Model
-answers are cached in <out-dir>/s1-raw.json, so changing the gate or guard needs no new
-model run. Writes <run>-s1gate.jsonl beside <app-run.jsonl> (synthetic texts replaced) for score.py and
-prints the messy exact count and how many clean clips changed for each variant.
+run_app.sh result, of which only the synthetic clips (-David / -Zira) are sent. A model
+whose file name starts with "quill" gets Quill's raw prompt (cleanup_bench.py). Model
+answers are cached in <out-dir>/s1-raw.json (Quill: <model-stem>-raw.json), so changing the
+gate or guard needs no new model run. Writes <run>-s1gate.jsonl (Quill: <run>-<model-stem>.jsonl)
+beside <app-run.jsonl> (synthetic texts replaced) for score.py and prints the messy exact count,
+how many clean clips changed for each variant and the median model time.
 """
 
 import json
@@ -111,15 +113,26 @@ def main():
     clean = [r for r in run if "-David" in r["file"] or "-Zira" in r["file"]]
     texts = {text_of(r) for r in messy + clean if text_of(r)}
 
-    cache_path = out_dir / "s1-raw.json"
+    stem = Path(model).stem
+    kind = "quill" if stem.lower().startswith("quill") else "s1"
+    cache_path = out_dir / ("s1-raw.json" if kind == "s1" else f"{stem}-raw.json")
+    timings = []
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
     # Answers to email-context requests are only valid while is_email still holds.
     cache = {t: v for t, v in cache.items() if not GREETING.match(t) or is_email(t)}
     missing = [t for t in texts if t not in cache]
     if missing:
-        cb.start_and_run(server, model, lambda: [
-            cache.__setitem__(t, cb.request("s1", t, is_email(t))[0]) for t in missing
-        ])
+        def ask(t):
+            out, ms = cb.request(kind, t, is_email(t))
+            cache[t] = out
+            if gate_reasons(t):
+                timings.append(ms)
+
+        cb.start_and_run(server, model, lambda: [ask(t) for t in missing], kind)
+        if timings:
+            timings.sort()
+            print(f"model time on gated texts: median {timings[len(timings) // 2]:.0f} ms, "
+                  f"max {timings[-1]:.0f} ms ({len(timings)} texts)")
         cache_path.write_text(json.dumps(cache, ensure_ascii=False, indent=0), encoding="utf-8")
 
     def final(text, use_gate, use_guard):
@@ -146,7 +159,8 @@ def main():
         if result != text or (r in messy and result not in expected[r["file"].split("-")[0]]):
             print(f"{r['file']} {gate_reasons(text)}: {text!r} -> {result!r}")
 
-    out = Path(run_path).with_name(Path(run_path).stem + "-s1gate.jsonl")
+    suffix = "-s1gate" if kind == "s1" else f"-{stem}"
+    out = Path(run_path).with_name(Path(run_path).stem + suffix + ".jsonl")
     with out.open("w", encoding="utf-8") as f:
         for row in run:
             if row in clean and text_of(row):

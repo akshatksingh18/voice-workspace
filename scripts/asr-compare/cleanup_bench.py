@@ -1,10 +1,12 @@
 """Bake-off of local cleanup models on the app's output for the messy-speech clips.
 
-Usage: cleanup_bench.py <llama-server.exe> <model.gguf> <s1|generic> <app-messy.jsonl> <out.jsonl>
+Usage: cleanup_bench.py <llama-server.exe> <model.gguf> <s1|quill|generic> <app-messy.jsonl> <out.jsonl>
 
 Starts llama-server on 127.0.0.1 with thinking off and temperature 0, sends each app
 output (messy.txt clips, synthetic speech only, so texts are printed) and records the
-cleaned text and the request time. M07 is sent with email context. Scores each output
+cleaned text and the request time. M07 is sent with email context (S1-mini's control line
+or the generic prompt's note; Quill has no context setting). Quill is sent its documented raw
+ChatML prompt with an empty think block on the /completion endpoint, without --jinja. Scores each output
 against messy.txt and reports the guard: words the model added that the input did not
 have, and how many input words it dropped.
 """
@@ -28,6 +30,10 @@ GENERIC_SYSTEM = (
     "abandoned or corrected (keep only the corrected version), and change nothing else: "
     "do not add, reword or summarize. Output only the cleaned text."
 )
+QUILL_PROMPT = (
+    "<|im_start|>system\nYou clean up dictated text.<|im_end|>\n"
+    "<|im_start|>user\n{text}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+)
 EMAIL_NOTE = (
     " The text is an email: put the greeting on its own line, then a blank line, the "
     "body, a blank line, and the sign-off with the name on the line below it."
@@ -47,6 +53,8 @@ def text_of(row):
 
 
 def request(kind, text, email):
+    if kind == "quill":
+        return completion(QUILL_PROMPT.format(text=text))
     if kind == "s1":
         context = "email" if email else "general"
         messages = [
@@ -76,11 +84,30 @@ def request(kind, text, email):
     return out, ms
 
 
-def start_and_run(server, model, work):
+def completion(prompt):
+    """A raw-prompt request on /completion; returns the stripped text and the time."""
+    body = json.dumps({"prompt": prompt, "temperature": 0, "n_predict": 256,
+                       "stop": ["<|im_end|>"]}).encode()
+    req = urllib.request.Request(
+        f"http://127.0.0.1:{PORT}/completion",
+        data=body,
+        headers={"Content-Type": "application/json"},
+    )
+    started = time.perf_counter()
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        answer = json.load(resp)
+    ms = (time.perf_counter() - started) * 1000
+    out = re.sub(r"<think>.*?</think>", "", answer["content"], flags=re.S).strip()
+    return out, ms
+
+
+def start_and_run(server, model, work, kind="s1"):
     """Start llama-server on loopback, wait until healthy, warm up, run work(), stop it."""
+    template = [] if kind == "quill" else [
+        "--jinja", "--chat-template-kwargs", '{"enable_thinking":false}']
     proc = subprocess.Popen(
         [server, "-m", model, "--host", "127.0.0.1", "--port", str(PORT), "-c", "2048",
-         "--jinja", "--chat-template-kwargs", '{"enable_thinking":false}', "--temp", "0"],
+         *template, "--temp", "0"],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
     )
@@ -92,7 +119,7 @@ def start_and_run(server, model, work):
                         break
             except OSError:
                 time.sleep(1)
-        request("s1", "Warm up the model.", False)
+        request(kind, "Warm up the model.", False)
         return work()
     finally:
         proc.terminate()
@@ -135,7 +162,7 @@ def main():
                   + (f" added={r['added']}" if r["added"] else "")
                   + (f" dropped={r['dropped_non_filler']}" if r["dropped_non_filler"] else ""))
 
-    start_and_run(server, model, work)
+    start_and_run(server, model, work, kind)
 
 
 if __name__ == "__main__":

@@ -178,6 +178,11 @@ Akshat authorized model downloads and local testing (2026-12-14). In ignored `ru
   and its LICENSE and NOTICE, kept in `s1-meta/`. A Qwen3-0.6B fine-tune.
 - `models/Qwen3-1.7B-Q8_0.gguf` — [Qwen/Qwen3-1.7B-GGUF](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF),
   SHA-256 `061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a` (matches Hugging Face).
+- `quill-dl/quill-0.8b-Q4_K_M.gguf` and `quill-dl/quill-2b-Q4_K_M.gguf` —
+  [Quobi/Quill](https://huggingface.co/Quobi/Quill) at revision `4cc2cc3c`, Apache-2.0; SHA-256
+  `aa54d6f6108d66e4b60a57bdc04ecca6e84e073504918a64b41ac4a0f816f16d` and
+  `b877a22b773d2aac40b3c642c24f1cbbb0b3f1d42cbd3c6eb936533719317196` (match Hugging Face). Measured
+  and not chosen; delete when space is needed.
 
 Nothing here is wired into the app or its installed `Data/`; `scripts/asr-compare/cleanup_bench.py`
 starts and stops its own loopback server. Results: performance.md.
