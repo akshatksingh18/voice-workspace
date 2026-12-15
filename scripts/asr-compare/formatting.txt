@@ -82,3 +82,10 @@ F82	It is a known issue m dash we fixed it period	It is a known issue—we fixed
 F84	I was thinking ellipsis maybe not period	I was thinking... maybe not. || I was thinking… maybe not.
 F85	The essay used an ellipsis to cut the quote.	The essay used an ellipsis to cut the quote.
 F87	Use a well hyphen known name period	Use a well-known name.
+F88	Hi Sam comma new line thanks for the update period	Hi Sam,\nThanks for the update.
+F89	The first part is done period new paragraph the second part starts tomorrow period	The first part is done.\n\nThe second part starts tomorrow.
+F90	Groceries colon bullet point milk bullet point eggs bullet point bread	Groceries:\n- Milk\n- Eggs\n- Bread
+F91	Dear team new line the release is ready new line thanks	Dear team\nThe release is ready\nThanks || Dear team\nThe release is ready\nThanks.
+F92	Start a new line of products next year.	Start a new line of products next year.
+F93	The first bullet point is the most important.	The first bullet point is the most important.
+F94	Notes new paragraph we agreed on the plan new paragraph next steps are clear	Notes\n\nWe agreed on the plan\n\nNext steps are clear. || Notes.\n\nWe agreed on the plan.\n\nNext steps are clear.

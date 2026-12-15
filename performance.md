@@ -296,6 +296,11 @@ names and numbers.
   M-clauses") were dropped as recognizer errors. 10/10 new clips, formatting 160/168 (the same
   eight misses); all 101 lab outputs identical to `1d6196a5`, scores unchanged; medians 1137 /
   1249 / 1257 ms.
+- Desktop main `38223d5a` (spoken layout): F88–F94 added to `formatting.txt` (greeting, paragraphs,
+  bullets, three lines, two prose controls; now 182 clips). `e0e59e20` gave 10/14: "Hi Sam
+  comma new line" lost its comma and "done period new paragraph … tomorrow period" kept both
+  "period"s as words. `38223d5a` 14/14, formatting 174/182 (the same eight misses); all 101 lab
+  outputs identical to `e0e59e20`, scores unchanged; medians 1097 / 1281 / 1282 ms.
 
 ## Same-recording technical/punctuation comparison
 
