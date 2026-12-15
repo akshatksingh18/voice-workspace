@@ -254,6 +254,9 @@ names and numbers.
   acceptably ("5:30pm" was the only miss); after it all 24, and 72/80 overall (the other 56
   unchanged). Of the 101 lab outputs 99 are identical to `aceafb57` and two of Akshat's saved
   recordings gained only that space; scores unchanged; medians 1049 / 1170 / 1086 ms.
+- Desktop main `1117e393` ("Kamma" and "semicol and" read as spoken marks): formatting clips
+  74/80 (was 72: F05-David and F09-David now right); all 101 lab outputs identical to
+  `62b0972e`.
 
 ## Same-recording technical/punctuation comparison
 
