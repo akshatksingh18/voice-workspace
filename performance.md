@@ -445,7 +445,9 @@ and "You know," (M02, M10), the list commas (M08), one comma splice (M06) and re
 
 Decision: S1-mini with the 12-word gate and the guard is the cleanup design; the app's ROADMAP
 owns the integration steps (an opt-in setting that stays off in the test profile, S1-mini's
-LICENSE/NOTICE terms). Model, binaries and outputs stay in ignored `runtime/cleanup/`.
+LICENSE/NOTICE terms). Model, binaries and outputs stay in ignored `runtime/cleanup/`. The gate
+and guard are ported to the app as `audio_toolkit/cleanup_gate.rs` (desktop `dbd67eb3`) with these
+cases as unit tests; nothing calls them until the provider step.
 
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 
