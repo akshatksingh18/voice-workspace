@@ -240,6 +240,10 @@ names and numbers.
   with 0/12 changed; boost and fuzzy matching 29/36 with 6/12 changed, outputs identical to
   `3bef962a`. The controls that change: "queen" → Qwen, "whisper" → Wispr, "Nickel" → Nikhil;
   the boost alone also wrote "Ping Nikhil" where fuzzy matching kept "Nickel".
+- Desktop main `acd979c3` (fuzzy Custom Words leave a single common English word alone): all 101
+  outputs identical to `111d0f7f`; medians 970 / 942 / 1143 ms. Custom Words clips: 28/36 terms
+  written and 12/12 controls left alone (was 29/36 and 6/12); the term lost is "Whisper Flow",
+  which stays because only "Wispr" is listed.
 
 ## Same-recording technical/punctuation comparison
 
