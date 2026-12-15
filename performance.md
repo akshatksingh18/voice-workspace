@@ -443,9 +443,10 @@ texts, so the model's ~0.55 s is spent only where it helps. Still missed: kept "
 and "You know," (M02, M10), the list commas (M08), one comma splice (M06) and recognizer errors
 (M04, M14).
 
-Decision: S1-mini with the 12-word gate and the guard is the cleanup design; the app's ROADMAP
-owns the integration steps (an opt-in setting that stays off in the test profile, S1-mini's
-LICENSE/NOTICE terms). Model, binaries and outputs stay in ignored `runtime/cleanup/`. The gate
+Decision: the 12-word gate and the guard are the cleanup design (the model is now Spokenly
+Cleanup 1, below); the app's ROADMAP
+owns the integration steps (an opt-in setting that stays off in the test profile, the
+model's LICENSE/NOTICE terms). Models, binaries and outputs stay in ignored `runtime/cleanup/`. The gate
 and guard are ported to the app as `audio_toolkit/cleanup_gate.rs` (desktop `dbd67eb3`) with these
 cases as unit tests; nothing calls them until the provider step.
 
@@ -463,6 +464,29 @@ Quill 0.8B is "verbatim" by design: it kept "Um", "no actually Tuesday", "basica
 "gonna" and dropped M06's question. Quill 2B resolved M01's correction and laid out the email
 but still kept "You know," and "gonna". Both are slower than S1-mini on the Snapdragon CPU, so
 S1-mini stays the choice; Quill's 4B tier (2.6 GB) was not tried.
+
+**Spokenly Cleanup 1 against S1-mini (2026-12-15, same app outputs and gate).** Spokenly's
+Qwen3-0.6B-Base fine-tune (Apache-2.0, Q8_0 GGUF, 639 MB) was sent its documented plain prompt
+(`text: …` then `out:`, `/completion`, temperature 0, no tone or context keys):
+
+| Variant                   | Spokenly messy exact | Spokenly clean changed | S1-mini messy exact | S1-mini clean changed |
+| ------------------------- | -------------------- | ---------------------- | ------------------- | --------------------- |
+| Model on everything       | 20/28                | 1/78                   | 18/28               | 14/78                 |
+| Guard only                | 20/28                | 0/78                   | 20/28               | 6/78                  |
+| Gate (12 words) and guard | 17/28                | 0/78                   | 17/28               | 2/78                  |
+
+Model time on the 13 gated texts: median 0.57 s, max 0.88 s (S1-mini ~0.55 s). Behind the gate
+the two tie but miss different clips: Spokenly removes "So basically" and "You know" (M02, M10),
+which S1-mini kept, and misses the email layout (M07, no context key) and "gonna" plus the comma
+splice (M09), which S1-mini fixed. Ungated it also writes the list commas (M08) and leaves every
+clean text alone, but it lowercased "Priya" before a misheard address (M14), which the guard does
+not yet catch.
+
+Decision: Spokenly Cleanup 1 replaces S1-mini as the cleanup model. It ties behind the gate, it
+almost never rewrites clean text even without the gate (1/78 against 14/78), which matters more
+on real speech than on these clips, and its prompt can carry the text before the cursor
+(`before:`). The gate stays to keep the ~0.5 s off clean dictations; the email layout stays with
+the app's rules.
 
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 

@@ -183,6 +183,11 @@ Akshat authorized model downloads and local testing (2026-12-14). In ignored `ru
   `aa54d6f6108d66e4b60a57bdc04ecca6e84e073504918a64b41ac4a0f816f16d` and
   `b877a22b773d2aac40b3c642c24f1cbbb0b3f1d42cbd3c6eb936533719317196` (match Hugging Face). Measured
   and not chosen; delete when space is needed.
+- `spokenly-dl/cleanup-1-q8_0.gguf` — [spokenly/cleanup-1-gguf](https://huggingface.co/spokenly/cleanup-1-gguf)
+  at revision `79936c95`, 639,442,784 bytes, SHA-256
+  `66509e0fe1578d2ac4b0773c79a6c83e8d6f218618dfe11e4532beacd999b6e8` (matches Hugging Face), with
+  its LICENSE (Apache-2.0) and NOTICE (keep it; name it "Spokenly Cleanup 1 by Spokenly"). The
+  chosen cleanup model.
 
 Nothing here is wired into the app or its installed `Data/`; `scripts/asr-compare/cleanup_bench.py`
 starts and stops its own loopback server. Results: performance.md.

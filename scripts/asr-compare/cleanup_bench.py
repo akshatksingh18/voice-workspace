@@ -1,12 +1,13 @@
 """Bake-off of local cleanup models on the app's output for the messy-speech clips.
 
-Usage: cleanup_bench.py <llama-server.exe> <model.gguf> <s1|quill|generic> <app-messy.jsonl> <out.jsonl>
+Usage: cleanup_bench.py <llama-server.exe> <model.gguf> <s1|quill|spokenly|generic> <app-messy.jsonl> <out.jsonl>
 
 Starts llama-server on 127.0.0.1 with thinking off and temperature 0, sends each app
 output (messy.txt clips, synthetic speech only, so texts are printed) and records the
 cleaned text and the request time. M07 is sent with email context (S1-mini's control line
-or the generic prompt's note; Quill has no context setting). Quill is sent its documented raw
-ChatML prompt with an empty think block on the /completion endpoint, without --jinja. Scores each output
+or the generic prompt's note; Quill and Spokenly have no context setting). Quill is sent its
+documented raw ChatML prompt with an empty think block, Spokenly Cleanup 1 its plain
+"text: ...\nout:" prompt, both on the /completion endpoint without --jinja. Scores each output
 against messy.txt and reports the guard: words the model added that the input did not
 have, and how many input words it dropped.
 """
@@ -55,6 +56,8 @@ def text_of(row):
 def request(kind, text, email):
     if kind == "quill":
         return completion(QUILL_PROMPT.format(text=text))
+    if kind == "spokenly":
+        return completion(f"text: {text}\nout:")
     if kind == "s1":
         context = "email" if email else "general"
         messages = [
@@ -101,9 +104,19 @@ def completion(prompt):
     return out, ms
 
 
+def kind_of(model):
+    """The prompt kind for a model file: quill*, cleanup-1* (Spokenly) or S1-mini."""
+    stem = Path(model).stem.lower()
+    if stem.startswith("quill"):
+        return "quill"
+    if stem.startswith("cleanup-1"):
+        return "spokenly"
+    return "s1"
+
+
 def start_and_run(server, model, work, kind="s1"):
     """Start llama-server on loopback, wait until healthy, warm up, run work(), stop it."""
-    template = [] if kind == "quill" else [
+    template = [] if kind in ("quill", "spokenly") else [
         "--jinja", "--chat-template-kwargs", '{"enable_thinking":false}']
     proc = subprocess.Popen(
         [server, "-m", model, "--host", "127.0.0.1", "--port", str(PORT), "-c", "2048",

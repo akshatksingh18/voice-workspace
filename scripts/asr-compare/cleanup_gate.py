@@ -1,4 +1,4 @@
-"""Gate and format guard for a local cleanup model (S1-mini or Quill), measured on the app's output.
+"""Gate and format guard for a local cleanup model (S1-mini, Quill or Spokenly Cleanup 1), measured on the app's output.
 
 Usage: cleanup_gate.py <llama-server.exe> <model.gguf> <app-messy.jsonl> <app-run.jsonl> <out-dir>
                        [run-on words, default 12]
@@ -12,9 +12,10 @@ back to the app's text when the model added words the speaker never said.
 
 <app-messy.jsonl> holds the app's output for the messy.txt clips; <app-run.jsonl> is a
 run_app.sh result, of which only the synthetic clips (-David / -Zira) are sent. A model
-whose file name starts with "quill" gets Quill's raw prompt (cleanup_bench.py). Model
-answers are cached in <out-dir>/s1-raw.json (Quill: <model-stem>-raw.json), so changing the
-gate or guard needs no new model run. Writes <run>-s1gate.jsonl (Quill: <run>-<model-stem>.jsonl)
+whose file name starts with "quill" or "cleanup-1" (Spokenly) gets its own raw prompt
+(cleanup_bench.kind_of). Model answers are cached in <out-dir>/s1-raw.json (others:
+<model-stem>-raw.json), so changing the gate or guard needs no new model run. Writes
+<run>-s1gate.jsonl (others: <run>-<model-stem>.jsonl)
 beside <app-run.jsonl> (synthetic texts replaced) for score.py and prints the messy exact count,
 how many clean clips changed for each variant and the median model time.
 """
@@ -114,7 +115,7 @@ def main():
     texts = {text_of(r) for r in messy + clean if text_of(r)}
 
     stem = Path(model).stem
-    kind = "quill" if stem.lower().startswith("quill") else "s1"
+    kind = cb.kind_of(model)
     cache_path = out_dir / ("s1-raw.json" if kind == "s1" else f"{stem}-raw.json")
     timings = []
     cache = json.loads(cache_path.read_text(encoding="utf-8")) if cache_path.exists() else {}
