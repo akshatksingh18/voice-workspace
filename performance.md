@@ -307,6 +307,12 @@ names and numbers.
   the same eight misses). F95 first said "ship it", heard by David as "chip at", and was
   rewritten. All 101 lab outputs identical to `38223d5a`, scores unchanged; medians 1096 / 1251
   / 1280 ms.
+- Desktop main `5379bff9` (Spoken Corrections: a name swapped in mid-sentence): F100–F105 added
+  to `formatting.txt` (three names, a month, two controls; now 204 clips). `e3a6e672` left all
+  four swaps as spoken; `5379bff9` 12/12 once F104 accepts Zira's sentence break ("Thanks,
+  John. Sorry …"), formatting 196/204 (the same eight misses). The pattern changed one of
+  43,164 book sentences, itself a correction. All 101 lab outputs identical to `e3a6e672`,
+  scores unchanged; medians 1046 / 1146 / 994 ms.
 
 ## Same-recording technical/punctuation comparison
 

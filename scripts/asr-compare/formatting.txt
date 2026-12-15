@@ -94,3 +94,9 @@ F96	The sign read quote no parking end quote	The sign read "no parking". || The 
 F97	He called it quote unquote a success.	He called it quote unquote a success. || He called it quote-unquote a success.
 F98	Send me a quote for the repair by Friday.	Send me a quote for the repair by Friday.
 F99	Quote we ship on Friday end quote said the manager period	"We ship on Friday" said the manager.
+F100	Send the file to John, I mean Jane, before lunch.	Send the file to Jane before lunch.
+F101	We are flying to Boston, sorry, Denver on Friday.	We are flying to Denver on Friday.
+F102	Please invite Priya, or rather Maya, to the call.	Please invite Maya to the call.
+F103	The launch moves to March, I mean April.	The launch moves to April.
+F104	Thanks John, sorry I missed your call.	Thanks John, sorry I missed your call. || Thanks, John, sorry I missed your call. || Thanks, John. Sorry I missed your call.
+F105	I told Maya, sorry, that the meeting moved.	I told Maya, sorry, that the meeting moved.
