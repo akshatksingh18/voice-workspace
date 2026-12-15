@@ -26,3 +26,15 @@ F25	Write to ananya underscore k at outlook dot com	Write to ananya_k@outlook.co
 F26	Look at google dot com for the answer	Look at google.com for the answer.
 F27	We met at the office at noon	We met at the office at noon.
 F28	Meet the team at acme dot com today	Meet the team at acme.com today. || Meet the team at Acme.com today.
+F29	Let's meet at five thirty pm tomorrow	Let's meet at 5:30 PM tomorrow. || Let's meet at 5:30 pm tomorrow. || Let's meet at 5:30 p.m. tomorrow.
+F30	The ticket costs twenty five dollars	The ticket costs $25.
+F31	Sales grew by twelve percent this quarter	Sales grew by 12% this quarter.
+F32	The deadline is March third	The deadline is March 3rd. || The deadline is March 3.
+F33	Call me at nine eight seven six five four three two one zero	Call me at 9876543210. || Call me at 98765 43210.
+F34	We need three hundred and fifty units	We need 350 units.
+F35	It weighs two point five kilograms	It weighs 2.5 kilograms. || It weighs 2.5 kg.
+F36	The meeting is at ten am	The meeting is at 10 AM. || The meeting is at 10 am. || The meeting is at 10 a.m.
+F37	I have one question for you	I have one question for you.
+F38	We raised one point two million dollars	We raised $1.2 million.
+F39	The flight leaves on the fifteenth of January	The flight leaves on the 15th of January. || The flight leaves on January 15th. || The flight leaves on 15 January.
+F40	Please pay five hundred rupees today	Please pay ₹500 today. || Please pay 500 rupees today. || Please pay Rs 500 today.
