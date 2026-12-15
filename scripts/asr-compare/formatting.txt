@@ -115,3 +115,7 @@ F117	Thanks for the update period I will review it tomorrow	Thanks for the updat
 F118	The tests pass period we can merge now	The tests pass. We can merge now.
 F119	It was a busy period for the whole team	It was a busy period for the whole team.
 F120	After the trial period we will decide	After the trial period we will decide. || After the trial period, we will decide.
+F121	Run npm install dash g typescript period	Run npm install -g typescript. || Run npm install -g TypeScript.
+F122	Type ls dash la to list the files period	Type ls -la to list the files.
+F123	Use git push dash f only on your own branch period	Use git push -f only on your own branch.
+F124	We set up a check-in with the team period	We set up a check-in with the team.

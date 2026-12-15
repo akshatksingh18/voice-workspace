@@ -331,6 +331,13 @@ names and numbers.
   "period" in all four cue clips; `4609f613` 8/8, formatting 225/234 (the same nine misses).
   The rule matched none of the 43,164 book sentences or 160 saved lab outputs. All 101 lab
   outputs identical to `119dd364`, scores unchanged; medians 1079 / 1233 / 1228 ms.
+- Desktop main `55abc7b8` (technical formatter: a flag the recognizer glues to its command is
+  split off; a product name before a final "period" ends the sentence): F121–F124 added (three
+  glued-flag clips and "a check-in" that stays; now 242 clips). `4609f613` wrote "commit-m",
+  "install-g", "push-f" and "ls-law" (2 of 10 with F109 as expected); `55abc7b8` 7 of 10, left
+  are "type script" (David) and "ls-law" (both voices). Formatting 232/242. The rule matched
+  none of the 43,164 book sentences or 160 saved lab outputs. All 101 lab outputs identical to
+  `4609f613`, scores unchanged; medians 1077 / 1127 / 1140 ms.
 
 ## Same-recording technical/punctuation comparison
 
