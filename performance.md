@@ -274,6 +274,13 @@ names and numbers.
   known misses); all 101 lab outputs identical to `b173518e`, scores unchanged; medians 1099 /
   1263 / 1240 ms (a first run beside the formatting check gave 1657 / 1780 / 2025 ms, so runs
   must not overlap). Custom Words clips on `881314d3`: 31/36 terms, 12/12 controls.
+- Desktop main `9c1e8da5` (Spoken Corrections: false starts without a cue): F59–F68 added to
+  `formatting.txt` (6 false starts, 4 deliberate repeats; now 136 clips). `bca76df4` kept every
+  false start as written ("Let's meet at the let's meet in the lobby at noon."); `9c1e8da5`
+  20/20, formatting 130/136 (the six known misses). The rule was simulated first over 43,164
+  sentences of eight Project Gutenberg books and the lab's 2,365 saved outputs: no change once a
+  comma before the cut point blocks it (two book sentences changed without that). All 101 lab
+  outputs identical to `bca76df4`, scores unchanged; medians 1070 / 1286 / 1375 ms.
 
 ## Same-recording technical/punctuation comparison
 

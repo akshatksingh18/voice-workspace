@@ -56,3 +56,13 @@ F55	Sorry, I missed your call yesterday.	Sorry, I missed your call yesterday. ||
 F56	Let's meet at five pm, actually six.	Let's meet at 6 pm. || Let's meet at 6 PM. || Let's meet at 6 p.m.
 F57	Book it for Tuesday, actually Wednesday.	Book it for Wednesday.
 F58	Tuesday actually works for me.	Tuesday actually works for me. || Tuesday, actually, works for me.
+F59	Let's meet at the, let's meet in the lobby at noon.	Let's meet in the lobby at noon.
+F60	I want to, I want to ship it today.	I want to ship it today.
+F61	Can you send the, can you send me the report?	Can you send me the report?
+F62	We should move the, we should cancel the call.	We should cancel the call.
+F63	Please add a, please add two tests for this.	Please add two tests for this. || Please add 2 tests for this.
+F64	The build failed because of, the build failed because the cache was stale.	The build failed because the cache was stale.
+F65	Check the logs, check the metrics, then restart.	Check the logs, check the metrics, then restart.
+F66	We went to the park and we went to the zoo.	We went to the park and we went to the zoo.
+F67	Turn it on, turn it on now.	Turn it on, turn it on now.
+F68	Look at the sky, look at the stars.	Look at the sky, look at the stars.
