@@ -1,0 +1,22 @@
+V01	Ask Akshat to review the pull request	Akshat	
+V02	Priya fixed the login bug yesterday	Priya	
+V03	Siddharth will join the call at noon	Siddharth	
+V04	Deploy the model with Kubeflow tonight	Kubeflow	
+V05	Store the sessions in Supabase	Supabase	
+V06	The desktop app is built with Tauri	Tauri	
+V07	Try the Qwen model for the summary	Qwen	
+V08	Open the Grafana dashboard and check the alerts	Grafana	
+V09	Run Ollama on the laptop	Ollama	
+V10	Keep the store in Zustand	Zustand	
+V11	Add pgvector to the database	pgvector	
+V12	Ship the preview on Vercel	Vercel	
+V13	Ping Nikhil about the Kubeflow pipeline	Nikhil,Kubeflow	
+V14	Ananya moved the Grafana panels	Ananya,Grafana	
+V15	Wispr Flow writes the same thing	Wispr	
+V16	Use Parakeet for the English model	Parakeet	
+C01	The tower in the old town is tall		Tauri
+C02	We sell the parrot at the market		Vercel,Parakeet
+C03	Pre the soup and serve it hot		Priya
+C04	She said the queen was in town		Qwen
+C05	A whisper flowed through the room		Wispr
+C06	Nickel and copper are metals		Nikhil

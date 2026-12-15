@@ -230,6 +230,16 @@ names and numbers.
   `check_formatting.py`) 34 came out as expected (`6e0c67d9`: 14): every list and every sentence
   that must keep its words; misses were "comma" heard as "Kama" (3; desktop `4e80546d` now
   counts it beside another spoken mark), "semicol and", "the first am" and a lowercase name.
+- Desktop main `111d0f7f` (`transcribe-cpp` 0.6.0; Custom Words reach Parakeet's decoder): on the
+  101 clips the scores are unchanged (WER 0.9% synthetic, 0.0% on Akshat's three; ready to send
+  64/70 and 3/3; critical 66/70), 97 outputs identical and 4 differ by one word or mark (one
+  synthetic comma, three of Akshat's saved recordings); medians 1024 / 1160 / 1090 ms. Custom
+  Words clips (`vocabulary.txt`, `check_vocabulary.py`; 16 terms such as Kubeflow, Supabase and
+  Ananya, and 12 controls of ordinary sound-alike words): no terms 6/36 written; `3bef962a`
+  fuzzy matching 29/36 with 6/12 controls changed; `111d0f7f` boost alone (threshold 0) 16/36
+  with 0/12 changed; boost and fuzzy matching 29/36 with 6/12 changed, outputs identical to
+  `3bef962a`. The controls that change: "queen" → Qwen, "whisper" → Wispr, "Nickel" → Nikhil;
+  the boost alone also wrote "Ping Nikhil" where fuzzy matching kept "Nickel".
 
 ## Same-recording technical/punctuation comparison
 
