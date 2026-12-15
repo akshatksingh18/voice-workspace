@@ -338,6 +338,11 @@ names and numbers.
   are "type script" (David) and "ls-law" (both voices). Formatting 232/242. The rule matched
   none of the 43,164 book sentences or 160 saved lab outputs. All 101 lab outputs identical to
   `4609f613`, scores unchanged; medians 1077 / 1127 / 1140 ms.
+- Desktop main `5d4c4adc` (email layout: greeting, body and sign-off on their own lines): F125–F130
+  added (three emails, "Good morning everyone … Thank you", and two that stay; now 254 clips).
+  `55abc7b8` wrote every email as one paragraph; `5d4c4adc` 12/12, formatting 244/254 (the same
+  ten misses). The rule matched none of the 160 saved lab outputs or 17,540 book paragraphs. All
+  101 lab outputs identical to `55abc7b8`, scores unchanged; medians 1076 / 1162 / 1232 ms.
 
 ## Same-recording technical/punctuation comparison
 

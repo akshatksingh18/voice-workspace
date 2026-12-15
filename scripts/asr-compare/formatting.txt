@@ -119,3 +119,9 @@ F121	Run npm install dash g typescript period	Run npm install -g typescript. || 
 F122	Type ls dash la to list the files period	Type ls -la to list the files.
 F123	Use git push dash f only on your own branch period	Use git push -f only on your own branch.
 F124	We set up a check-in with the team period	We set up a check-in with the team.
+F125	Hi Sam, I wanted to check on the quarterly report. Can you send it by Friday? Thanks, Alex	Hi Sam,\n\nI wanted to check on the quarterly report. Can you send it by Friday?\n\nThanks,\nAlex
+F126	Dear Priya, thank you for the quick reply. I will review the contract tomorrow. Best regards, Alex	Dear Priya,\n\nThank you for the quick reply. I will review the contract tomorrow.\n\nBest regards,\nAlex
+F127	Hello team, the release is ready for testing. Please report any issues by Monday. Cheers, Alex	Hello team,\n\nThe release is ready for testing. Please report any issues by Monday.\n\nCheers,\nAlex
+F128	Hi Sam, can you call me when you are free?	Hi Sam, can you call me when you are free?
+F129	Thanks for the update, the build is green.	Thanks for the update, the build is green.
+F130	Good morning everyone, the meeting moved to Thursday. Thank you	Good morning everyone,\n\nThe meeting moved to Thursday.\n\nThank you.
