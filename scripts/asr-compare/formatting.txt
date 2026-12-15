@@ -89,3 +89,8 @@ F91	Dear team new line the release is ready new line thanks	Dear team\nThe relea
 F92	Start a new line of products next year.	Start a new line of products next year.
 F93	The first bullet point is the most important.	The first bullet point is the most important.
 F94	Notes new paragraph we agreed on the plan new paragraph next steps are clear	Notes\n\nWe agreed on the plan\n\nNext steps are clear. || Notes.\n\nWe agreed on the plan.\n\nNext steps are clear.
+F95	She said quote see you soon end quote and left period	She said "see you soon" and left.
+F96	The sign read quote no parking end quote	The sign read "no parking". || The sign read "no parking."
+F97	He called it quote unquote a success.	He called it quote unquote a success. || He called it quote-unquote a success.
+F98	Send me a quote for the repair by Friday.	Send me a quote for the repair by Friday.
+F99	Quote we ship on Friday end quote said the manager period	"We ship on Friday" said the manager.

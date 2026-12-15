@@ -301,6 +301,12 @@ names and numbers.
   comma new line" lost its comma and "done period new paragraph … tomorrow period" kept both
   "period"s as words. `38223d5a` 14/14, formatting 174/182 (the same eight misses); all 101 lab
   outputs identical to `e0e59e20`, scores unchanged; medians 1097 / 1281 / 1282 ms.
+- Desktop main `e3a6e672` (Mac and iPhone's bare "quote"): F95–F99 added to `formatting.txt`
+  (three quotes, "quote unquote" and "a quote" kept; now 192 clips). `80ed1a40` gave 8/10: F96's
+  closing quote at the end left no final period, fixed in `e3a6e672` (10/10, formatting 184/192,
+  the same eight misses). F95 first said "ship it", heard by David as "chip at", and was
+  rewritten. All 101 lab outputs identical to `38223d5a`, scores unchanged; medians 1096 / 1251
+  / 1280 ms.
 
 ## Same-recording technical/punctuation comparison
 
