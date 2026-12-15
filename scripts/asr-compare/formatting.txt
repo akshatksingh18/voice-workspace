@@ -75,7 +75,7 @@ F74	She said open quote ship it close quote and left period	She said "ship it" a
 F75	The fix open parenthesis see the log close parenthesis is ready period	The fix (see the log) is ready.
 F77	The trial period ends on Friday.	The trial period ends on Friday.
 F78	Remove the comma after hello.	Remove the comma after hello.
-F79	It is a well known issue dash we fixed it period	It is a well known issue - we fixed it. || It is a well known issue — we fixed it. || It is a well known issue – we fixed it.
+F79	It is a well known issue dash we fixed it period	It is a well known issue - we fixed it. || It is a well known issue — we fixed it. || It is a well known issue – we fixed it. || It is a well-known issue—we fixed it.
 F80	Thanks comma Sam period see you soon exclamation mark	Thanks, Sam. See you soon!
 F81	It is a known issue em dash we fixed it period	It is a known issue—we fixed it.
 F82	It is a known issue m dash we fixed it period	It is a known issue—we fixed it.
@@ -100,3 +100,8 @@ F102	Please invite Priya, or rather Maya, to the call.	Please invite Maya to the
 F103	The launch moves to March, I mean April.	The launch moves to April.
 F104	Thanks John, sorry I missed your call.	Thanks John, sorry I missed your call. || Thanks, John, sorry I missed your call. || Thanks, John. Sorry I missed your call.
 F105	I told Maya, sorry, that the meeting moved.	I told Maya, sorry, that the meeting moved.
+F106	The build passed dash we can ship it today period	The build passed—we can ship it today.
+F107	Call me tomorrow dash I am busy tonight period	Call me tomorrow—I am busy tonight.
+F108	Hi Sam comma I had to dash to the store period	Hi Sam, I had to dash to the store.
+F109	Run git commit dash m and push period	Run git commit -m and push.
+F110	Add a dash of salt comma then stir period	Add a dash of salt, then stir.

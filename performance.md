@@ -313,6 +313,13 @@ names and numbers.
   John. Sorry …"), formatting 196/204 (the same eight misses). The pattern changed one of
   43,164 book sentences, itself a correction. All 101 lab outputs identical to `e3a6e672`,
   scores unchanged; medians 1046 / 1146 / 994 ms.
+- Desktop main `96f515eb` (spoken punctuation: a bare "dash" writes an em dash): F106–F110 added
+  (two dash clips, three guards; now 214 clips) and F79 accepts the recognizer's "well-known".
+  `5379bff9` missed F79 on both voices; `96f515eb` 204/214. New misses are not the dash rule:
+  "pass" for "passed" (F106 David), the recognizer's glued "commit-m" (F109 both voices), a
+  lone "period" after the recognizer wrote the spoken comma itself (F110 Zira). All 101 lab
+  outputs identical to `5379bff9`, scores unchanged; medians 1146 / 1400 / 1140 ms (machine
+  busier than the last run).
 
 ## Same-recording technical/punctuation comparison
 
