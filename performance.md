@@ -244,6 +244,11 @@ names and numbers.
   outputs identical to `111d0f7f`; medians 970 / 942 / 1143 ms. Custom Words clips: 28/36 terms
   written and 12/12 controls left alone (was 29/36 and 6/12); the term lost is "Whisper Flow",
   which stays because only "Wispr" is listed.
+- Desktop main `aceafb57` (spoken email addresses and web paths): all 101 outputs identical to
+  `acd979c3`; medians 1043 / 1061 / 1249 ms. Formatting clips (`formatting.txt` now 56, with
+  address fixtures F21–F28): `acd979c3` 39/56, `36b8c060` (with two follow-up fixes) 48/56. The
+  16 address clips went 5 → 14 (misses: "charma", "doc", both mishearings); the original 40 stay
+  34/40.
 
 ## Same-recording technical/punctuation comparison
 

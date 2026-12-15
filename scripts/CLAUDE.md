@@ -37,8 +37,9 @@ fresh-machine restoration remain open.
 - `asr-compare/` — offline recognizer and punctuation comparison (results in performance.md):
   `make-tts.ps1` voices `fixtures.txt` with Windows voices, `fetch_models.py` downloads onnx-asr
   models, `run_onnx.py` and `run_app.sh` transcribe every clip, `punct.py` runs the punctuation
-  model, `score.py` prints aggregates only. `formatting.txt` lists spoken punctuation and
-  numbered-list clips with their expected text (`make-tts.ps1 -List formatting.txt -Sub fmt`);
+  model, `score.py` prints aggregates only. `formatting.txt` lists spoken punctuation,
+  email-address, web-path and numbered-list clips with their expected text
+  (`make-tts.ps1 -List formatting.txt -Sub fmt`);
   `check_formatting.py <app-dir>` prints each clip's text and the count as expected.
   `vocabulary.txt` lists Custom Words clips and sound-alike controls
   (`make-tts.ps1 -List vocabulary.txt -Sub vocab`); `check_vocabulary.py <app-dir>` counts the
