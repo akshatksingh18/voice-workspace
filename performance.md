@@ -249,6 +249,11 @@ names and numbers.
   address fixtures F21–F28): `acd979c3` 39/56, `36b8c060` (with two follow-up fixes) 48/56. The
   16 address clips went 5 → 14 (misses: "charma", "doc", both mishearings); the original 40 stay
   34/40.
+- Desktop main `62b0972e` (a time joined to am/pm gets a space): number fixtures F29–F40 added
+  (`formatting.txt` now 80 clips). Before the change `36b8c060` wrote 22 of the 24 number clips
+  acceptably ("5:30pm" was the only miss); after it all 24, and 72/80 overall (the other 56
+  unchanged). Of the 101 lab outputs 99 are identical to `aceafb57` and two of Akshat's saved
+  recordings gained only that space; scores unchanged; medians 1049 / 1170 / 1086 ms.
 
 ## Same-recording technical/punctuation comparison
 
