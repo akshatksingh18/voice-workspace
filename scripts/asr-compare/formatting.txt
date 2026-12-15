@@ -25,4 +25,4 @@ F24	The docs are at example dot com slash docs slash setup	The docs are at examp
 F25	Write to ananya underscore k at outlook dot com	Write to ananya_k@outlook.com || Write to ananya_k@outlook.com. || Write to unanya_k@outlook.com
 F26	Look at google dot com for the answer	Look at google.com for the answer.
 F27	We met at the office at noon	We met at the office at noon.
-F28	Meet the team at acme dot com today	Meet the team at acme.com today.
+F28	Meet the team at acme dot com today	Meet the team at acme.com today. || Meet the team at Acme.com today.
