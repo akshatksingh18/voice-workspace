@@ -38,3 +38,21 @@ F37	I have one question for you	I have one question for you.
 F38	We raised one point two million dollars	We raised $1.2 million.
 F39	The flight leaves on the fifteenth of January	The flight leaves on the 15th of January. || The flight leaves on January 15th. || The flight leaves on 15 January.
 F40	Please pay five hundred rupees today	Please pay ₹500 today. || Please pay 500 rupees today. || Please pay Rs 500 today.
+F41	Let's meet at seven pm, sorry, six pm.	Let's meet at 6 pm. || Let's meet at 6 PM. || Let's meet at 6 p.m.
+F42	Book the flight for Monday. Scratch that. Book the train for Tuesday.	Book the train for Tuesday.
+F43	Get coffee at two actually three.	Get coffee at 3. || Get coffee at three.
+F44	We need four actually make it six chairs.	We need 6 chairs. || We need six chairs.
+F45	Send it to Priya. Wait, no, send it to Omar.	Send it to Omar.
+F46	The call is at nine. Actually, wait, eleven thirty.	The call is at 11:30.
+F47	Can you send it? Never mind. I found it.	Can you send it? Never mind. I found it.
+F48	Ship the build today. Never mind. Ship it tomorrow.	Ship it tomorrow.
+F49	The report is due Friday. I mean, the report is due Monday.	The report is due Monday.
+F50	The budget is five thousand. No, six thousand.	The budget is 6,000. || The budget is 6000. || The budget is six thousand.
+F51	I actually enjoyed the talk.	I actually enjoyed the talk.
+F52	Wait for the build to finish.	Wait for the build to finish.
+F53	No, thanks, I already ate.	No, thanks, I already ate. || No thanks, I already ate.
+F54	I'll scratch that idea from the list.	I'll scratch that idea from the list.
+F55	Sorry, I missed your call yesterday.	Sorry, I missed your call yesterday. || Sorry I missed your call yesterday.
+F56	Let's meet at five pm, actually six.	Let's meet at 6 pm. || Let's meet at 6 PM. || Let's meet at 6 p.m.
+F57	Book it for Tuesday, actually Wednesday.	Book it for Wednesday.
+F58	Tuesday actually works for me.	Tuesday actually works for me. || Tuesday, actually, works for me.

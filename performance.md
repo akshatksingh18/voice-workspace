@@ -265,6 +265,15 @@ names and numbers.
   "Allan" → Ollama, and only when that term is listed. Still missed: "Quinn" (Qwen), "vector"
   (pgvector, a common word) and "Whisper Flow" (only "Wispr" is listed). Accepting a score equal
   to the threshold would catch "Quinn" but also turned "Terry" into Tauri, so it was not adopted.
+- Desktop main `bca76df4` (Spoken Corrections on number words, units, weekdays and a comma-less
+  "Scratch that"; word times with the recognizer's colon): spoken-correction fixtures F41–F58
+  added to `formatting.txt` (13 repairs, 5 look-alikes that must stay; now 116 clips).
+  `b173518e` wrote 26 of these 36 clips as expected: the recognizer writes small numbers as words
+  ("five thousand", "eleven: thirty"), drops the comma after "Scratch that", and "5 pm, actually
+  6" lost its "pm"; weekdays were not swapped. `bca76df4`: 36/36, formatting 110/116 (the six
+  known misses); all 101 lab outputs identical to `b173518e`, scores unchanged; medians 1099 /
+  1263 / 1240 ms (a first run beside the formatting check gave 1657 / 1780 / 2025 ms, so runs
+  must not overlap). Custom Words clips on `881314d3`: 31/36 terms, 12/12 controls.
 
 ## Same-recording technical/punctuation comparison
 
