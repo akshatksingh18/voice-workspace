@@ -289,6 +289,13 @@ names and numbers.
   stray "Kama." break) 150/158, the first 116 clips from 110 to 112. Left: recognizer word
   errors (F09, F10, F21, F24, F73, F74 on one voice each) and "dash" (F79, not built). All 101
   lab outputs identical to `9c1e8da5`, scores unchanged; medians 1129 / 1213 / 1246 ms.
+- Desktop main `e0e59e20` (em dash, ellipsis, hyphen): F81, F82, F84, F85, F87 added to
+  `formatting.txt` (now 168 clips). The recognizer writes "em dash"/"m dash" as a glued "m-"
+  ("issue m-we"), "hyphen" as "well-hyphen known" and "ellipsis" as the word; "wait ellipsis it
+  worked" (heard "Weight ellipsis at work") and "an em dash between the clauses" (heard "an
+  M-clauses") were dropped as recognizer errors. 10/10 new clips, formatting 160/168 (the same
+  eight misses); all 101 lab outputs identical to `1d6196a5`, scores unchanged; medians 1137 /
+  1249 / 1257 ms.
 
 ## Same-recording technical/punctuation comparison
 
