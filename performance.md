@@ -320,6 +320,12 @@ names and numbers.
   lone "period" after the recognizer wrote the spoken comma itself (F110 Zira). All 101 lab
   outputs identical to `5379bff9`, scores unchanged; medians 1146 / 1400 / 1140 ms (machine
   busier than the last run).
+- Desktop main `119dd364` (spoken punctuation: a dictation's last "period" counts on its own):
+  F111–F116 added (four cue clips, two nouns that stay; now 226 clips). `96f515eb` kept the
+  word "period" in six of the eight cue clips and wrote "good, See" in F113 (Zira);
+  `119dd364` 12/12 and F110 (Zira) fixed, formatting 217/226. None of the 160 distinct saved
+  lab outputs ends in the word "period". All 101 lab outputs identical to `96f515eb`, scores
+  unchanged; medians 1227 / 1217 / 1140 ms.
 
 ## Same-recording technical/punctuation comparison
 

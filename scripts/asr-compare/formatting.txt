@@ -105,3 +105,9 @@ F107	Call me tomorrow dash I am busy tonight period	Call me tomorrow—I am busy
 F108	Hi Sam comma I had to dash to the store period	Hi Sam, I had to dash to the store.
 F109	Run git commit dash m and push period	Run git commit -m and push.
 F110	Add a dash of salt comma then stir period	Add a dash of salt, then stir.
+F111	I will be there soon period	I will be there soon.
+F112	Thanks for the update period	Thanks for the update.
+F113	Sounds good comma see you tomorrow period	Sounds good, see you tomorrow.
+F114	Please review the pull request period	Please review the pull request.
+F115	Your trial ends after the grace period	Your trial ends after the grace period.
+F116	We are in a busy period	We are in a busy period.
