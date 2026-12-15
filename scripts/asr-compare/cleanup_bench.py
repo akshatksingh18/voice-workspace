@@ -41,6 +41,11 @@ def words(text):
     return [w.strip(".'-") for w in found if w.strip(".'-")]
 
 
+def text_of(row):
+    """The text of a result row: run_app.sh nests it under "r", older files do not."""
+    return (row.get("r") or {}).get("text") if "r" in row else row.get("text")
+
+
 def request(kind, text, email):
     if kind == "s1":
         context = "email" if email else "general"
@@ -71,12 +76,8 @@ def request(kind, text, email):
     return out, ms
 
 
-def main():
-    server, model, kind, app_path, out_path = sys.argv[1:6]
-    expected = {}
-    for line in Path(__file__).with_name("messy.txt").read_text(encoding="utf-8").splitlines():
-        fid, _spoken, want = line.split("\t")
-        expected[fid] = [alt.strip().replace("\\n", "\n") for alt in want.split(" || ")]
+def start_and_run(server, model, work):
+    """Start llama-server on loopback, wait until healthy, warm up, run work(), stop it."""
     proc = subprocess.Popen(
         [server, "-m", model, "--host", "127.0.0.1", "--port", str(PORT), "-c", "2048",
          "--jinja", "--chat-template-kwargs", '{"enable_thinking":false}', "--temp", "0"],
@@ -91,8 +92,24 @@ def main():
                         break
             except OSError:
                 time.sleep(1)
-        rows = [json.loads(l) for l in Path(app_path).read_text(encoding="utf-8").splitlines()]
-        request(kind, "Warm up the model.", False)
+        request("s1", "Warm up the model.", False)
+        return work()
+    finally:
+        proc.terminate()
+        proc.wait(timeout=30)
+
+
+def main():
+    server, model, kind, app_path, out_path = sys.argv[1:6]
+    expected = {}
+    for line in Path(__file__).with_name("messy.txt").read_text(encoding="utf-8").splitlines():
+        fid, _spoken, want = line.split("\t")
+        expected[fid] = [alt.strip().replace("\\n", "\n") for alt in want.split(" || ")]
+    rows = [json.loads(l) for l in Path(app_path).read_text(encoding="utf-8").splitlines()]
+    for row in rows:
+        row["text"] = text_of(row)
+
+    def work():
         results = []
         for row in rows:
             fid = row["file"].split("-")[0]
@@ -117,9 +134,8 @@ def main():
             print(("ok  " if r["ok"] else "MISS") + f" {r['file']} {r['ms']} ms: {r['output']!r}"
                   + (f" added={r['added']}" if r["added"] else "")
                   + (f" dropped={r['dropped_non_filler']}" if r["dropped_non_filler"] else ""))
-    finally:
-        proc.terminate()
-        proc.wait(timeout=30)
+
+    start_and_run(server, model, work)
 
 
 if __name__ == "__main__":

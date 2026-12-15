@@ -45,9 +45,13 @@ fresh-machine restoration remain open.
   (`make-tts.ps1 -List vocabulary.txt -Sub vocab`); `check_vocabulary.py <app-dir>` counts the
   terms written and the controls left alone, with the app copy's own Custom Words.
   `messy.txt` lists messy-speech clips (fillers, spoken corrections, false starts, run-ons, an
-  email) with accepted cleaned texts; `cleanup_bench.py <llama-server> <model.gguf> <s1|generic>
-<app.jsonl> <out.jsonl>` runs a local cleanup model on loopback over the app's outputs and
-  prints exact matches, word-guard counts and timings. Clips, models, a Python venv and results stay in
+  email) with accepted cleaned texts. `cleanup_bench.py` (arguments: llama-server, model, `s1` or
+  `generic`, the app's messy outputs, an output file) runs a local cleanup model on loopback over
+  the app's outputs and prints exact matches, word-guard counts and timings. `cleanup_gate.py`
+  (llama-server, model, messy outputs, a run_app.sh result, a cache folder, optional run-on word
+  count) adds the messy-text gate and the number/time format guard, caches S1-mini's answers,
+  prints messy and clean counts per variant and writes `<run>-s1gate.jsonl` for score.py. Clips,
+  models, a Python venv and results stay in
   ignored `runtime/asr-compare/`, app copies in ignored `runtime/bench-*/` and `runtime/vocab-*/`
   (a copied `settings_store.json` and hard-linked models, never the installed app's `Data/`); Akshat's saved dictations are used for timing only.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;

@@ -419,10 +419,33 @@ legitimate edit, so the guard alone cannot tell good rewrites from bad.
   false-start repair left a stray capital ("Let's Meet in the lobby"); fixed in `97deb434`, which
   makes the app alone 7/28 (101 lab outputs unchanged, formatting 244/254).
 
-Decision: S1-mini is the cleanup candidate; integration needs a gate (run only on messy text, or
-only for email) or a guard that restores the app's number and time formats, an opt-in setting
-that stays off in the test profile, and S1-mini's LICENSE/NOTICE terms. The app's backlog owns
-the next step. Model, binaries and outputs stay in ignored `runtime/cleanup/`.
+**Gate and format guard (2026-12-15, app copy `97deb434`).** `scripts/asr-compare/cleanup_gate.py`
+sends a text to S1-mini only when it looks messy: a hesitation or filler phrase ("um", "you
+know", "basically"), a correction cue ("no actually", "scratch that"), a repeated two- or
+three-word phrase, "gonna"-style words, a sentence of 12 or more words with no inner
+punctuation, or a greeting and sign-off not yet laid out (sent with S1-mini's email context; a
+greeting alone made a casual message an email and turned a period into "?"). The guard then puts
+back the app's own time, number-word and digit-grouping style and keeps the app's text when the
+model added a word the speaker never said.
+
+| Variant (app alone: messy 7/28) | Messy clips exact | Clean synthetic clips changed |
+| ------------------------------- | ----------------- | ----------------------------- |
+| S1-mini on everything           | 18/28             | 14/78                         |
+| Guard only                      | 20/28             | 6/78                          |
+| Gate (12 words) and guard       | 17/28             | 2/78                          |
+| Gate (7 words) and guard        | 19/28             | 4/78                          |
+
+With the 12-word gate the only clean change is removing "um" from E04 (both voices), whose
+fixture keeps the filler on purpose; that alone moves score.py's `ready` 64/70 → 62/70 and comma
+F1 0.98 → 0.96, with WER and critical terms unchanged. A 7-word gate also reaches the comma-less
+list (M08) but adds "First, test" (E06) and "Readies" (E09). The gate fires on 6 of 78 clean
+texts, so the model's ~0.55 s is spent only where it helps. Still missed: kept "So basically"
+and "You know," (M02, M10), the list commas (M08), one comma splice (M06) and recognizer errors
+(M04, M14).
+
+Decision: S1-mini with the 12-word gate and the guard is the cleanup design; the app's ROADMAP
+owns the integration steps (an opt-in setting that stays off in the test profile, S1-mini's
+LICENSE/NOTICE terms). Model, binaries and outputs stay in ignored `runtime/cleanup/`.
 
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 
