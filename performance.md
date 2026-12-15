@@ -281,6 +281,14 @@ names and numbers.
   sentences of eight Project Gutenberg books and the lab's 2,365 saved outputs: no change once a
   comma before the cut point blocks it (two book sentences changed without that). All 101 lab
   outputs identical to `bca76df4`, scores unchanged; medians 1070 / 1286 / 1375 ms.
+- Desktop main `1d6196a5` (spoken punctuation on recognizer output): F69–F80 added to
+  `formatting.txt` without F76 (the recognizer writes "dot dot dot" as one "dot"; now 158 clips).
+  `9c1e8da5` missed "Kama" with "period", quotes, "fix(see the log)", "dash" and F01's period.
+  `e58c7482` (Kama with period, quotes, prose parentheses) gave 147/158, F01 still turned into a
+  question by the app's question rule; `1d6196a5` (a spoken period wins, lowercase after a
+  stray "Kama." break) 150/158, the first 116 clips from 110 to 112. Left: recognizer word
+  errors (F09, F10, F21, F24, F73, F74 on one voice each) and "dash" (F79, not built). All 101
+  lab outputs identical to `9c1e8da5`, scores unchanged; medians 1129 / 1213 / 1246 ms.
 
 ## Same-recording technical/punctuation comparison
 
