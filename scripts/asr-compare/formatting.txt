@@ -111,3 +111,7 @@ F113	Sounds good comma see you tomorrow period	Sounds good, see you tomorrow.
 F114	Please review the pull request period	Please review the pull request.
 F115	Your trial ends after the grace period	Your trial ends after the grace period.
 F116	We are in a busy period	We are in a busy period.
+F117	Thanks for the update period I will review it tomorrow	Thanks for the update. I will review it tomorrow.
+F118	The tests pass period we can merge now	The tests pass. We can merge now.
+F119	It was a busy period for the whole team	It was a busy period for the whole team.
+F120	After the trial period we will decide	After the trial period we will decide. || After the trial period, we will decide.

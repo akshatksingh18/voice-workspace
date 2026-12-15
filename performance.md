@@ -326,6 +326,11 @@ names and numbers.
   `119dd364` 12/12 and F110 (Zira) fixed, formatting 217/226. None of the 160 distinct saved
   lab outputs ends in the word "period". All 101 lab outputs identical to `96f515eb`, scores
   unchanged; medians 1227 / 1217 / 1140 ms.
+- Desktop main `4609f613` (spoken punctuation: a bare "period" before a clause opener counts):
+  F117–F120 added (two cue clips, two nouns that stay; now 234 clips). `119dd364` kept the word
+  "period" in all four cue clips; `4609f613` 8/8, formatting 225/234 (the same nine misses).
+  The rule matched none of the 43,164 book sentences or 160 saved lab outputs. All 101 lab
+  outputs identical to `119dd364`, scores unchanged; medians 1079 / 1233 / 1228 ms.
 
 ## Same-recording technical/punctuation comparison
 
