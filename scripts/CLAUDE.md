@@ -43,7 +43,11 @@ fresh-machine restoration remain open.
   `check_formatting.py <app-dir>` prints each clip's text and the count as expected.
   `vocabulary.txt` lists Custom Words clips and sound-alike controls
   (`make-tts.ps1 -List vocabulary.txt -Sub vocab`); `check_vocabulary.py <app-dir>` counts the
-  terms written and the controls left alone, with the app copy's own Custom Words. Clips, models, a Python venv and results stay in
+  terms written and the controls left alone, with the app copy's own Custom Words.
+  `messy.txt` lists messy-speech clips (fillers, spoken corrections, false starts, run-ons, an
+  email) with accepted cleaned texts; `cleanup_bench.py <llama-server> <model.gguf> <s1|generic>
+<app.jsonl> <out.jsonl>` runs a local cleanup model on loopback over the app's outputs and
+  prints exact matches, word-guard counts and timings. Clips, models, a Python venv and results stay in
   ignored `runtime/asr-compare/`, app copies in ignored `runtime/bench-*/` and `runtime/vocab-*/`
   (a copied `settings_store.json` and hard-linked models, never the installed app's `Data/`); Akshat's saved dictations are used for timing only.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;

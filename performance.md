@@ -171,6 +171,7 @@ Git history (commit `e6e7a44`).
 | Moonshine Streaming Small/Medium Q8                                                             | Batch fast, but default streaming release on E06 was 1.621–7.117 s; Medium failed E03 critical terms                                                                     | Not adopted; decode interval/CPU path remain possible later experiments |
 | Smaller Parakeet quant                                                                          | Not tested                                                                                                                                                               | Not justified by advertised speed alone                                 |
 | Silence after the recording, for a missing final period (2026-12-01, ARM64, synthetic clips)    | 500 ms on all 56: missing periods rose from 16 to 21 (12 fixed, 17 lost) and "option 2" became "option two". On the 16 only: 250 ms fixed 5, 800 ms fixed 1              | Not adopted; endings flip with the padding length                       |
+| Qwen3-1.7B Q8 cleanup, generic prompt (2026-12-15)                                              | 5/28 messy clips, the same as the app alone; 685 ms median                                                                                                               | Not adopted; S1-mini is the candidate (see below)                       |
 | Qwen3-0.6B Q8 cleanup                                                                           | 3/8 dummy fixtures; kept superseded times and dropped clauses                                                                                                            | Not adopted (see below)                                                 |
 | Punctuation model `punctuation_fullstop_truecase_english` after recognition (2026-12-14, ARM64) | Every recognizer got worse: synthetic comma F1 0.97–0.99 → 0.66–0.67, sentence breaks 0.95–1.0 → 0.75–0.8, questions 18/18 → 16/18; its capitals were unreliable         | Not adopted (next section)                                              |
 
@@ -389,7 +390,40 @@ creates punctuation. Broader punctuation/contextual grammar and spoken repair re
 Never synthesize
 hardcoded E03 output, insert commas around every conjunction, or silently use cloud inference.
 
-## Local cleanup experiment — not adopted
+## Local cleanup bake-off — S1-mini is the candidate (ARM64 CPU, 2026-12-15)
+
+Question: can a small local model fix messy natural speech (fillers, spoken corrections, false
+starts, run-ons, email layout) that the app's rules leave? `scripts/asr-compare/cleanup_bench.py`
+starts llama.cpp b13341 (CPU ARM64 build) on loopback, temperature 0, thinking off, 2,048-token
+context, feeds it the app's output for each clip and scores exact matches against
+`scripts/asr-compare/messy.txt` (14 synthetic sentences, M01–M14, two Windows voices each = 28
+clips; app copy built from `5d4c4adc`). No Akshat recordings or transcripts were inputs.
+Its guard counts outputs that add words or drop non-filler words; every flagged change here was a
+legitimate edit, so the guard alone cannot tell good rewrites from bad.
+
+| Text after recognition                      | Messy clips exact | Time per text (median / max) |
+| ------------------------------------------- | ----------------- | ---------------------------- |
+| App alone (rules only)                      | 5/28              | —                            |
+| Superwhisper S1-mini Q4_K_M, its own prompt | 18/28             | 548 / 872 ms                 |
+| Qwen3-1.7B Q8, generic cleanup prompt       | 5/28              | 685 / 1,285 ms               |
+
+- S1-mini fixed the spoken correction ("Tuesday, no actually Wednesday"), the false start, the
+  email layout, list commas, fillers and "gonna"; misses were two kept fillers ("So basically",
+  "You know"), one comma splice, a "4pm" time style and two recognizer errors it cannot see.
+- Qwen3-1.7B with a generic prompt barely changed anything; not suitable.
+- On the 78 clean synthetic clips S1-mini changed 14 outputs (median 535 ms): WER and critical
+  terms unchanged, but `ready` fell 64/70 → 60/70 and comma F1 0.98 → 0.95, from house-style edits
+  ("6 pm" → "6pm", "ten minutes" → "10 minutes", "2000" → "2,000", an added comma). One removed
+  filler was an improvement.
+- The app-alone baseline keeps fillers because filler removal is off in the bench settings; the
+  rule-based false-start repair also leaves a stray capital ("Let's Meet in the lobby").
+
+Decision: S1-mini is the cleanup candidate; integration needs a gate (run only on messy text, or
+only for email) or a guard that restores the app's number and time formats, an opt-in setting
+that stays off in the test profile, and S1-mini's LICENSE/NOTICE terms. The app's backlog owns
+the next step. Model, binaries and outputs stay in ignored `runtime/cleanup/`.
+
+## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 
 Measured 2026-10-02 with official Qwen3-0.6B Q8 and llama.cpp b11146, pinned download/integrity
 details in setup.md. `scripts/benchmark-cleanup.ps1` uses eight public dummy text fixtures, two

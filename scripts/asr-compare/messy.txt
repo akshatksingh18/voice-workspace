@@ -1,0 +1,14 @@
+M01	um so I was thinking we could uh meet on Tuesday no actually Wednesday at the office	I was thinking we could meet on Wednesday at the office. || So I was thinking we could meet on Wednesday at the office.
+M02	so basically the thing is we need to we need to finish the deck before the client call	The thing is, we need to finish the deck before the client call. || So the thing is, we need to finish the deck before the client call. || The thing is we need to finish the deck before the client call.
+M03	I talked to Sarah and she said the budget is fine but we need to cut the travel costs	I talked to Sarah, and she said the budget is fine, but we need to cut the travel costs. || I talked to Sarah and she said the budget is fine, but we need to cut the travel costs.
+M04	can you send me the file I need it for the meeting tomorrow morning	Can you send me the file? I need it for the meeting tomorrow morning.
+M05	let's meet at the let's meet in the lobby at noon	Let's meet in the lobby at noon.
+M06	the results look good I think we should ship it on Monday what do you think	The results look good. I think we should ship it on Monday. What do you think?
+M07	hey Sarah just wanted to follow up on the proposal can you send the numbers by end of week thanks John	Hey Sarah,\n\nJust wanted to follow up on the proposal. Can you send the numbers by end of week?\n\nThanks,\nJohn || Hey Sarah,\n\nI just wanted to follow up on the proposal. Can you send the numbers by end of week?\n\nThanks,\nJohn
+M08	we need eggs milk bread and butter	We need eggs, milk, bread and butter. || We need eggs, milk, bread, and butter.
+M09	I'm gonna be late there's a lot of traffic on the highway	I'm going to be late. There's a lot of traffic on the highway. || I'm gonna be late. There's a lot of traffic on the highway.
+M10	you know I really think that like the new design is much cleaner	I really think that the new design is much cleaner. || I really think the new design is much cleaner.
+M11	the meeting is at 3 I mean 4 PM	The meeting is at 4 PM. || The meeting is at 4 p.m.
+M12	if the build passes we can merge it otherwise we wait until tomorrow	If the build passes, we can merge it. Otherwise, we wait until tomorrow. || If the build passes, we can merge it; otherwise, we wait until tomorrow. || If the build passes, we can merge it, otherwise we wait until tomorrow.
+M13	run git commit dash m and push period	Run git commit -m and push.
+M14	send it to priya dot sharma at gmail dot com	Send it to priya.sharma@gmail.com.

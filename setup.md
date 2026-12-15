@@ -62,7 +62,8 @@ the other ASR models in `Data/models/`, `Qwen3-0.6B-Q8_0.gguf` in `runtime/clean
 re-verified as Authenticode-valid, signer Gizmo Labs Inc.; still not installed or launched).
 The extracted llama.cpp folder is the x64 Vulkan build and its launcher hash matches; this
 laptop's Snapdragon has no use for it, and the cleanup experiment stays off.
-`runtime/cleanup/` and the zip are parked in `%LOCALAPPDATA%\ai-cleanup\phase3-holding\`.
+That first `runtime/cleanup/` and the zip are parked in `%LOCALAPPDATA%\ai-cleanup\phase3-holding\`;
+the current `runtime/cleanup/` holds the 2026-12-15 bake-off files (below).
 
 `runtime/desktop/` holds GitHub Release **v0.12.4** (`voice-workspace-desktop` commit
 `8cd46dd9`, [release run 48820782221](https://github.com/akshatksingh18/voice-workspace-desktop/actions/runs/48820782221)),
@@ -162,6 +163,24 @@ Older multilingual Whisper inputs are retained for comparison, not the active la
 
 Download/hash verification does not prove accuracy. The dormant Hindi converter is described in
 ../voice-workspace-desktop/features.md.
+
+## Cleanup-model bake-off files (Snapdragon laptop, 2026-12-15)
+
+Akshat authorized model downloads and local testing (2026-12-14). In ignored `runtime/cleanup/`:
+
+- `llama/` — official [llama.cpp b13341](https://github.com/ggml-org/llama.cpp/releases/tag/b13341)
+  `llama-b13341-bin-win-cpu-arm64.zip`, SHA-256 matched GitHub's digest
+  `b4d75076a9f73e64a8a3f64f5af13e056c7e3d88ee430f285ccfa4b984f6f7de`; `llama-server.exe`
+  `f519df6defadf067d87241bcd255a8ac98aa673e1a4680a0de81d762096a74a4`. The zip was not kept.
+- `models/s1-mini-q4_k_m.gguf` — [superwhisper/s1-mini-GGUF](https://huggingface.co/superwhisper/s1-mini-GGUF),
+  484,219,808 bytes, SHA-256 `3b41ebe2502cbd03e811d5d16b022f5ab551eda58d62597d152f89535003c634`
+  (matches Hugging Face). Apache-2.0 with an extra term: keep the name "S1-mini" by "Superwhisper"
+  and its LICENSE and NOTICE, kept in `s1-meta/`. A Qwen3-0.6B fine-tune.
+- `models/Qwen3-1.7B-Q8_0.gguf` — [Qwen/Qwen3-1.7B-GGUF](https://huggingface.co/Qwen/Qwen3-1.7B-GGUF),
+  SHA-256 `061b54daade076b5d3362dac252678d17da8c68f07560be70818cace6590cb1a` (matches Hugging Face).
+
+Nothing here is wired into the app or its installed `Data/`; `scripts/asr-compare/cleanup_bench.py`
+starts and stops its own loopback server. Results: performance.md.
 
 ## Separate local cleanup experiment — not activated in Handy
 
