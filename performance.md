@@ -257,6 +257,14 @@ names and numbers.
 - Desktop main `1117e393` ("Kamma" and "semicol and" read as spoken marks): formatting clips
   74/80 (was 72: F05-David and F09-David now right); all 101 lab outputs identical to
   `62b0972e`.
+- Desktop main `b173518e` (Custom Words count a first vowel as any vowel): Custom Words clips
+  31/36 terms written (was 28: "Ukshut" → Akshat, "Alama" → Ollama twice) and 12/12 controls left
+  alone. All 101 lab outputs identical to `1117e393`, so scores are unchanged; formatting 74/80;
+  medians 1263 / 1141 / 1144 ms. Before the change an offline replay of every logged lab output
+  found no other new match; on a 70-size word list the rule adds 11 rare words such as "Alma" or
+  "Allan" → Ollama, and only when that term is listed. Still missed: "Quinn" (Qwen), "vector"
+  (pgvector, a common word) and "Whisper Flow" (only "Wispr" is listed). Accepting a score equal
+  to the threshold would catch "Quinn" but also turned "Terry" into Tauri, so it was not adopted.
 
 ## Same-recording technical/punctuation comparison
 
