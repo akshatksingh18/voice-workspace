@@ -406,6 +406,11 @@ its comma and a clause-joining "otherwise" starts a sentence. Messy clips (rules
 exact (M12 on both voices added). Formatting: Parakeet 243/254 and Nano 239/254, every text the
 same as on `b0d2ed7d`; the rules change none of the 260 distinct outputs saved in `results/`.
 
+**After Iteration 74's rules** (build `3893c9e5`): a phrase repeated right away that ends on a
+word like "to" or "the" keeps one copy. Messy clips (rules only): still 12/28; only M02 changed
+on both voices (the repeat is gone, the filler "So basically" keeps it inexact). Formatting:
+Parakeet 243/254 and Nano 239/254, every text the same as on `4c04cd49`.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
