@@ -6,10 +6,8 @@ D1 and D2 in its `architecture.md`). This repository keeps how the app is tested
 per-laptop runtimes, test procedures and fixtures, measurements, test and benchmark scripts, and
 pinned reference sources.
 
-**Status:** Active lab for English dictation acceptance (G1): first live speed and
-technical-word checks pass on both laptops ([performance.md](performance.md)); open gates are in the app's
-[todo.md](../voice-workspace-desktop/todo.md). Whether to archive it (D6) is decided once the G2
-capture spike passes.
+**Status:** Active lab for English dictation acceptance (G1; gates in the app's
+[todo.md](../voice-workspace-desktop/todo.md)); archiving (D6) is decided after the G2 capture spike.
 
 ## Files
 

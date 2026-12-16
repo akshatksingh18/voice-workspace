@@ -3,8 +3,7 @@
 Project-owned Windows launch, source-recovery, and local test preparation tools. These tools are
 not the integrated application. Product decisions belong in the app repository (`../../voice-workspace-desktop/`).
 
-**Status:** Experimental dictation test tooling — model/profile checks and install/launch/recovery
-tools support the voice-workspace-desktop app. Updated physical ASR/paste acceptance and
+**Status:** Experimental test tooling for the desktop app; physical speech/paste acceptance and
 fresh-machine restoration remain open.
 
 ## Files
