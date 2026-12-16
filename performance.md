@@ -428,6 +428,11 @@ Nano writes the spoken "comma" itself); Parakeet 243/254, every text the same as
 Messy clips 15/28, unchanged. An earlier build (`d13e897c`) that added the comma even when none
 was written broke F91 on both models (Parakeet 241/254) and was narrowed.
 
+**After Iteration 80's rules** (build `073074a0`): "type script", "java script", "git hub" and
+"git lab" become TypeScript, JavaScript, GitHub and GitLab. Formatting: Parakeet 244/254 and Nano
+242/254 (F121-David added on both; every other text the same as on `87aa1e7c`). Messy clips
+15/28, unchanged; none of the book sentences has these word pairs.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
