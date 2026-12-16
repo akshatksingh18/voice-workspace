@@ -416,6 +416,12 @@ Parakeet 243/254 and Nano 239/254, every text the same as on `4c04cd49`.
 added). Formatting: Parakeet 243/254 and Nano 239/254, every text the same as on `3893c9e5`; the
 rule changes none of 43,157 book sentences.
 
+**After Iteration 77's rules** (build `359aca82`): the run-on split also follows "good", "fine"
+and weekdays, starts the new sentence at "I think" plus a pronoun or a closing "what do you
+think", and accepts a noun subject before "good"/"fine". Messy clips (rules only): 15/28 exact
+(M06-Zira added; M06-David was already exact). Formatting: Parakeet 243/254 and Nano 239/254,
+every text the same as on `b4ac8701`; still no book sentence changes.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
