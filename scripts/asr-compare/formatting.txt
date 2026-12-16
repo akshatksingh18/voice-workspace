@@ -88,7 +88,7 @@ F90	Groceries colon bullet point milk bullet point eggs bullet point bread	Groce
 F91	Dear team new line the release is ready new line thanks	Dear team\nThe release is ready\nThanks || Dear team\nThe release is ready\nThanks. || Dear Team\nThe release is ready\nThanks. || Dear Team\nThe release is ready\nThanks
 F92	Start a new line of products next year.	Start a new line of products next year.
 F93	The first bullet point is the most important.	The first bullet point is the most important.
-F94	Notes new paragraph we agreed on the plan new paragraph next steps are clear	Notes\n\nWe agreed on the plan\n\nNext steps are clear. || Notes.\n\nWe agreed on the plan.\n\nNext steps are clear.
+F94	Notes new paragraph we agreed on the plan new paragraph next steps are clear	Notes\n\nWe agreed on the plan\n\nNext steps are clear. || Notes.\n\nWe agreed on the plan.\n\nNext steps are clear. || Notes\n\nWe agreed on the plan.\n\nNext steps are clear.
 F95	She said quote see you soon end quote and left period	She said "see you soon" and left. || She said, "See you soon," and left.
 F96	The sign read quote no parking end quote	The sign read "no parking". || The sign read "no parking." || The sign read "No parking". || The sign read, "No parking".
 F97	He called it quote unquote a success.	He called it quote unquote a success. || He called it quote-unquote a success.

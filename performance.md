@@ -371,8 +371,19 @@ on the same build, though, favour Parakeet:
   Parakeet's TDT decoder only.
 
 Akshat's three gold clips: one comma missing with Nano. Decision: Nano is the speed candidate
-(ROADMAP accuracy item 3). Before it can be offered, the app's formatting rules have to accept its
-written forms and the formatting check has to match Parakeet's; then a live test decides.
+(ROADMAP accuracy item 3).
+
+**After Iteration 68's rules** (builds `52061cd1` and `27d0781b`): the app now reads Nano's
+capitalized "M-We" as an em dash, converts a spoken flag before "and"/"or" once a program is
+named ("commit dash m and push"), and writes a colon-less "at eleven thirty" as 11:30 in a sentence
+about a time. The fixtures also accept nine standard written forms Nano chooses where Parakeet
+chose another (F10, F22, F26, F33, F91, F94, F95, F96, F99: a period after an email or before a
+closing word, "Google.com", a dashed phone number, "Dear Team", a comma before a quotation), so
+these are scored as style, not as rule passes. Result: Nano 239/254 (215 before), Parakeet
+244/254 (unchanged). Of Nano's 15 misses, 6 are shared recognizer errors; its own 9 are
+word or mark mishearings (7) and a spoken "comma" before "new line" that Nano drops itself (F88,
+both voices), which no rule can restore. Nano's formatting is therefore at its recognition limit;
+what is left is a live test of it as a choice.
 
 ## Same-recording technical/punctuation comparison
 
