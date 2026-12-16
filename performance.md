@@ -443,6 +443,15 @@ capitalized (2 of 4 names recovered; "Victor" and "Carton" stay lowercase becaus
 `-la`. Formatting: Parakeet 247/254 and Nano 244/254 (F122 on both voices added; every other text
 the same as on `3bd65ef3`). Messy clips 15/28, unchanged; no book sentence has the pattern.
 
+**After Iteration 85's rules** (build `cdde7476`): "wait no" works as a swap cue ("Tuesday wait
+no Thursday"), a new value may bring its own "$" ("$50 sorry $60"), and a mid-sentence "scratch
+that" (with or without commas) starts the sentence over when the part after it opens with the
+sentence's first word. Twelve new messy fixtures (M15–M26: comma-less corrections, run-ons,
+questions and a clean control, both voices) went from 9/24 on `7807bba6` to 15/24 (M17, M18 and
+M21 on both voices); the first 14 fixtures stay 15/28, so 30/52 in all. Formatting: Parakeet
+247/254 and Nano 244/254, every text the same as on `7807bba6`. The only book sentence with
+"strike that" ("Shall I strike that?") has nothing after it and stays.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
