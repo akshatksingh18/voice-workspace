@@ -437,7 +437,7 @@ was written broke F91 on both models (Parakeet 241/254) and was narrowed.
 gets its capital unless it is a common English word. Formatting: Parakeet 245/254 (F09-Zira
 "Thanks, Priya!" added; every other text the same as on `073074a0`), Nano 242/254 unchanged.
 Messy clips 15/28, unchanged. In the books' greetings and sign-offs, no common word was
-capitalized (2 of 4 names recovered; the other two are common words such as "Will").
+capitalized (2 of 4 names recovered; "Victor" and "Carton" stay lowercase because they are also common words).
 
 ## Same-recording technical/punctuation comparison
 
