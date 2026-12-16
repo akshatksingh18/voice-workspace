@@ -461,6 +461,12 @@ both voices ("went well the client wants") and M19-Zira ("option B it's"). Forma
 247/254 and Nano 244/254, every text the same as on `cdde7476`. With commas removed, none of the
 43,157 book sentences changes; among the lab's synthetic outputs only M15 matched.
 
+**After Iteration 88's rules** (build `694da749`): an email said without pauses ("Hey Sarah
+just wanted … can you send the numbers by end of week thanks John") is laid out, with the
+body's run-on question split. M07 passes on both voices, so the first 14 fixtures reach 17/28
+(as many as the local cleanup model did) and all clips 38/52. Formatting: Parakeet 247/254 and
+Nano 244/254, every text the same as on `29f1610e`.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
