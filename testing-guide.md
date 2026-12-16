@@ -72,7 +72,7 @@ The isolated portable settings select:
 - Use full-recording recognition: **on** for the quality test. No live partial preview; the whole
   clip is recognized after release. Restart after changing this setting so startup warms that path.
   Short E03 batch inference was fast offline; longer recordings and GUI delay still need tests.
-- Post-processing/AI cleanup and filler removal: off. Use the normal Transcribe shortcut.
+- Post-processing/AI cleanup, Local Cleanup and filler removal: off. Use the normal Transcribe shortcut.
 - Custom words: PostgreSQL, Kubernetes and REST API; correction threshold 0.18. These are manual
   spelling entries, not auto-learning, an acoustic prompt or a punctuation engine.
 - Paste: Ctrl+V; clipboard preservation; automatic Enter/submit off. Pre-paste delay is 20 ms on
@@ -176,7 +176,8 @@ an accepted replacement for the desktop app. No installer/account setup is neede
 
 The optional dummy-only cleanup benchmark is separate from dictation. It has been exercised with
 Qwen3-0.6B Q8/llama.cpp but failed correction/meaning gates; it is not an accepted app cleanup
-profile. Keep AI cleanup off. See setup.md for verified inputs, PowerShell/version/security limits
+profile. The app's experimental Local Cleanup (Spokenly Cleanup 1) is measured only on synthetic
+clips (performance.md) and stays off for the G1 sitting. Keep AI cleanup off. See setup.md for verified inputs, PowerShell/version/security limits
 and performance.md for results. Do not send saved recordings/history to that helper or a cloud provider.
 
 After English dictation passes, prepare a manual, consented dummy call in the actual meeting app with

@@ -20,10 +20,11 @@ Active scope is **English only**, superseding the earlier Hindi/Hinglish require
 Hindi work is deferred; the experimental converter is off and existing data is preserved.
 Current status is in [CLAUDE.md](CLAUDE.md). The English test candidate is Parakeet Unified EN Q8,
 with startup warm-up and no AI cleanup or translation.
-Contextual cleanup/spoken repair are separate experiments, not enabled features. See [performance.md](performance.md) for
-comparisons, rejected options and verification boundaries. Recognition-only timings are not an insertion guarantee.
-Spoken self-correction is requested but not built; its proposed behavior is in the app's
-`product-framework.md` and its tests in [test-cases.md](test-cases.md).
+Spoken Corrections (opt-in rules) and Local Cleanup (an experimental local model on a server
+started by hand) are built in the app but stay off in the test profile; the app's `features.md`
+describes them and [test-cases.md](test-cases.md) holds the spoken-correction tests. See
+[performance.md](performance.md) for comparisons, rejected options and verification boundaries.
+Recognition-only timings are not an insertion guarantee.
 
 From PowerShell, in this repository's folder:
 
