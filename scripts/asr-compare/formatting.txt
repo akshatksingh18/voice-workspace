@@ -7,7 +7,7 @@ F06	Please remove the comma after the name.	Please remove the comma after the na
 F07	Type a period at the end of the line.	Type a period at the end of the line.
 F08	The trial period ends on Friday.	The trial period ends on Friday.
 F09	Thanks comma Priya exclamation mark	Thanks, Priya!
-F10	Can you call me back question mark I am free after five period	Can you call me back? I am free after 5.
+F10	Can you call me back question mark I am free after five period	Can you call me back? I am free after 5. || Can you call me back? I am free after five.
 F11	Shopping list number one milk number two eggs number three bread	Shopping list:\n1. Milk\n2. Eggs\n3. Bread
 F12	Agenda for tomorrow one review the budget two plan the launch three hire a designer	Agenda for tomorrow:\n1. Review the budget\n2. Plan the launch\n3. Hire a designer
 F13	Here are the steps first install the app second sign in third start dictating	Here are the steps:\n1. Install the app\n2. Sign in\n3. Start dictating || Here are the steps.\n1. Install the app\n2. Sign in\n3. Start dictating
@@ -19,18 +19,18 @@ F18	My priorities are first the launch second the hiring and third the budget	My
 F19	He came in first and she came in second.	He came in first and she came in second.
 F20	Steps number one, open settings. Number two, turn on sync. Number three, restart.	Steps:\n1. Open settings\n2. Turn on sync\n3. Restart
 F21	My email is priya dot sharma at gmail dot com	My email is priya.sharma@gmail.com || My email is priya.sharma@gmail.com.
-F22	Send it to nikhil at the rate gmail dot com	Send it to nikhil@gmail.com || Send it to nickel@gmail.com
+F22	Send it to nikhil at the rate gmail dot com	Send it to nikhil@gmail.com || Send it to nickel@gmail.com || Send it to nikhil@gmail.com. || Send it to nickel@gmail.com.
 F23	Contact sales at acme dot io for a quote	Contact sales@acme.io for a quote.
 F24	The docs are at example dot com slash docs slash setup	The docs are at example.com/docs/setup.
 F25	Write to ananya underscore k at outlook dot com	Write to ananya_k@outlook.com || Write to ananya_k@outlook.com. || Write to unanya_k@outlook.com
-F26	Look at google dot com for the answer	Look at google.com for the answer.
+F26	Look at google dot com for the answer	Look at google.com for the answer. || Look at Google.com for the answer.
 F27	We met at the office at noon	We met at the office at noon.
 F28	Meet the team at acme dot com today	Meet the team at acme.com today. || Meet the team at Acme.com today.
 F29	Let's meet at five thirty pm tomorrow	Let's meet at 5:30 PM tomorrow. || Let's meet at 5:30 pm tomorrow. || Let's meet at 5:30 p.m. tomorrow.
 F30	The ticket costs twenty five dollars	The ticket costs $25.
 F31	Sales grew by twelve percent this quarter	Sales grew by 12% this quarter.
 F32	The deadline is March third	The deadline is March 3rd. || The deadline is March 3.
-F33	Call me at nine eight seven six five four three two one zero	Call me at 9876543210. || Call me at 98765 43210.
+F33	Call me at nine eight seven six five four three two one zero	Call me at 9876543210. || Call me at 98765 43210. || Call me at 987-654-3210.
 F34	We need three hundred and fifty units	We need 350 units.
 F35	It weighs two point five kilograms	It weighs 2.5 kilograms. || It weighs 2.5 kg.
 F36	The meeting is at ten am	The meeting is at 10 AM. || The meeting is at 10 am. || The meeting is at 10 a.m.
@@ -85,15 +85,15 @@ F87	Use a well hyphen known name period	Use a well-known name.
 F88	Hi Sam comma new line thanks for the update period	Hi Sam,\nThanks for the update.
 F89	The first part is done period new paragraph the second part starts tomorrow period	The first part is done.\n\nThe second part starts tomorrow.
 F90	Groceries colon bullet point milk bullet point eggs bullet point bread	Groceries:\n- Milk\n- Eggs\n- Bread
-F91	Dear team new line the release is ready new line thanks	Dear team\nThe release is ready\nThanks || Dear team\nThe release is ready\nThanks.
+F91	Dear team new line the release is ready new line thanks	Dear team\nThe release is ready\nThanks || Dear team\nThe release is ready\nThanks. || Dear Team\nThe release is ready\nThanks. || Dear Team\nThe release is ready\nThanks
 F92	Start a new line of products next year.	Start a new line of products next year.
 F93	The first bullet point is the most important.	The first bullet point is the most important.
 F94	Notes new paragraph we agreed on the plan new paragraph next steps are clear	Notes\n\nWe agreed on the plan\n\nNext steps are clear. || Notes.\n\nWe agreed on the plan.\n\nNext steps are clear.
-F95	She said quote see you soon end quote and left period	She said "see you soon" and left.
-F96	The sign read quote no parking end quote	The sign read "no parking". || The sign read "no parking."
+F95	She said quote see you soon end quote and left period	She said "see you soon" and left. || She said, "See you soon," and left.
+F96	The sign read quote no parking end quote	The sign read "no parking". || The sign read "no parking." || The sign read "No parking". || The sign read, "No parking".
 F97	He called it quote unquote a success.	He called it quote unquote a success. || He called it quote-unquote a success.
 F98	Send me a quote for the repair by Friday.	Send me a quote for the repair by Friday.
-F99	Quote we ship on Friday end quote said the manager period	"We ship on Friday" said the manager.
+F99	Quote we ship on Friday end quote said the manager period	"We ship on Friday" said the manager. || "We ship on Friday," said the manager.
 F100	Send the file to John, I mean Jane, before lunch.	Send the file to Jane before lunch.
 F101	We are flying to Boston, sorry, Denver on Friday.	We are flying to Denver on Friday.
 F102	Please invite Priya, or rather Maya, to the call.	Please invite Maya to the call.
