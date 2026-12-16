@@ -439,6 +439,10 @@ gets its capital unless it is a common English word. Formatting: Parakeet 245/25
 Messy clips 15/28, unchanged. In the books' greetings and sign-offs, no common word was
 capitalized (2 of 4 names recovered; "Victor" and "Carton" stay lowercase because they are also common words).
 
+**After Iteration 83's rules** (build `7807bba6`): after `ls`, "law" (heard for "la") is
+`-la`. Formatting: Parakeet 247/254 and Nano 244/254 (F122 on both voices added; every other text
+the same as on `3bd65ef3`). Messy clips 15/28, unchanged; no book sentence has the pattern.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
