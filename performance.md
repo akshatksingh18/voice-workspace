@@ -433,6 +433,12 @@ was written broke F91 on both models (Parakeet 241/254) and was narrowed.
 242/254 (F121-David added on both; every other text the same as on `87aa1e7c`). Messy clips
 15/28, unchanged; none of the book sentences has these word pairs.
 
+**After Iteration 82's rules** (build `3bd65ef3`): a lowercase name after a greeting or sign-off
+gets its capital unless it is a common English word. Formatting: Parakeet 245/254 (F09-Zira
+"Thanks, Priya!" added; every other text the same as on `073074a0`), Nano 242/254 unchanged.
+Messy clips 15/28, unchanged. In the books' greetings and sign-offs, no common word was
+capitalized (2 of 4 names recovered; the other two are common words such as "Will").
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
