@@ -401,6 +401,11 @@ changed texts are the periods after F21, F22 and F25's addresses, and F25-David,
 "unanya" an old alternate had accepted, is now an honest miss (that alternate is removed under the
 fixture rule). Nano: 239/254 with all 254 texts the same as on `454169f5`.
 
+**After Iteration 73's rules** (build `4c04cd49`): an opening "If/When/Once/Unless" clause gets
+its comma and a clause-joining "otherwise" starts a sentence. Messy clips (rules only): 12/28
+exact (M12 on both voices added). Formatting: Parakeet 243/254 and Nano 239/254, every text the
+same as on `b0d2ed7d`; the rules change none of the 260 distinct outputs saved in `results/`.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
