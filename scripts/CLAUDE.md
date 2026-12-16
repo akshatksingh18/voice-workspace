@@ -39,7 +39,10 @@ fresh-machine restoration remain open.
   models, `run_onnx.py` and `run_app.sh` (an optional model id from the app's `--list-models`) transcribe every clip, `punct.py` runs the punctuation
   model, `score.py` prints aggregates only. `formatting.txt` lists spoken punctuation,
   email-address, web-path, number, numbered-list and spoken-correction clips with their expected
-  text (`make-tts.ps1 -List formatting.txt -Sub fmt`);
+  text (`make-tts.ps1 -List formatting.txt -Sub fmt`); an expected text may list ` || `-separated
+  alternates, only for another standard written form (one model's style, such as "Google.com" or
+  a dashed phone number), never for a wrong word or a dropped mark, and performance.md says when
+  a model's count gained from them;
   `check_formatting.py <app-dir>` prints each clip's text and the count as expected.
   `vocabulary.txt` lists Custom Words clips and sound-alike controls
   (`make-tts.ps1 -List vocabulary.txt -Sub vocab`); `check_vocabulary.py <app-dir>` counts the
