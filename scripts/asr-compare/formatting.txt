@@ -22,7 +22,7 @@ F21	My email is priya dot sharma at gmail dot com	My email is priya.sharma@gmail
 F22	Send it to nikhil at the rate gmail dot com	Send it to nikhil@gmail.com || Send it to nickel@gmail.com || Send it to nikhil@gmail.com. || Send it to nickel@gmail.com.
 F23	Contact sales at acme dot io for a quote	Contact sales@acme.io for a quote.
 F24	The docs are at example dot com slash docs slash setup	The docs are at example.com/docs/setup.
-F25	Write to ananya underscore k at outlook dot com	Write to ananya_k@outlook.com || Write to ananya_k@outlook.com. || Write to unanya_k@outlook.com
+F25	Write to ananya underscore k at outlook dot com	Write to ananya_k@outlook.com || Write to ananya_k@outlook.com.
 F26	Look at google dot com for the answer	Look at google.com for the answer. || Look at Google.com for the answer.
 F27	We met at the office at noon	We met at the office at noon.
 F28	Meet the team at acme dot com today	Meet the team at acme.com today. || Meet the team at Acme.com today.

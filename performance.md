@@ -389,6 +389,15 @@ what is left is a live test of it as a choice.
 as the downloaded catalog entry "Cohere Transcribe 2 Nano" at the pinned revision, and the
 formatting check gives 239/254 with all 254 texts the same as on `27d0781b`.
 
+**After Iteration 71's rules** (build `b0d2ed7d`, Parakeet, bench settings): "Tuesday no actually
+Wednesday" now swaps the day, a clause-joining "but" before a subject pronoun gets its comma, and
+an email address at the end gets the final period. Messy clips (rules only, fillers kept because
+filler removal is off): 10/28 exact, up from 7/28 (M03 on both voices, M14-Zira); M01 now reads
+"meet on Wednesday" and misses only on its kept "um"s. Formatting: Parakeet 243/254; the only
+changed texts are the periods after F21, F22 and F25's addresses, and F25-David, whose misheard
+"unanya" an old alternate had accepted, is now an honest miss (that alternate is removed under the
+fixture rule). Nano: 239/254 with all 254 texts the same as on `454169f5`.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
