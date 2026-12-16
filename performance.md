@@ -150,7 +150,10 @@ It is not G1 evidence:
 - One formatter defect: shortcuts the recognizer joins itself ("Ctrl-Shift-P") were left as they
   were. Fixed in v0.11.0: the CI build of `9b0bb614` gave the same text for 57 of the 59 clips,
   and the other two are that shortcut, now right. The installed v0.11.0 matches that build on all
-  59 (2026-12-06), so Notes changed no dictation text.
+  59 (2026-12-06), so Notes changed no dictation text. Akshat's live Notes test on that installed
+  v0.11.0 passed the same day: a sentence dictated into a note, Markdown export, and ordinary
+  dictation still pasting (the dictated sentence lacked its final period, which v0.11.1's rule
+  addresses).
 - The final period was missing in 16 of 56 spoken clips. Trailing silence is not the fix (Rejected
   options); a rule in v0.11.1 closes 14, leaving two that end in a flag.
 - Misspelled names are artifacts of the voices. Timings (0.9–1.4 s for 5–7 s clips) overlapped other
