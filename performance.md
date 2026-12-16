@@ -411,6 +411,11 @@ word like "to" or "the" keeps one copy. Messy clips (rules only): still 12/28; o
 on both voices (the repeat is gone, the filler "So basically" keeps it inexact). Formatting:
 Parakeet 243/254 and Nano 239/254, every text the same as on `4c04cd49`.
 
+**After Iteration 76's rules** (build `b4ac8701`): a clause that runs on after a word such as
+"late" or "today" starts a sentence. Messy clips (rules only): 14/28 exact (M09 on both voices
+added). Formatting: Parakeet 243/254 and Nano 239/254, every text the same as on `3893c9e5`; the
+rule changes none of 43,157 book sentences.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
