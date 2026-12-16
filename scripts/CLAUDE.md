@@ -60,6 +60,12 @@ fresh-machine restoration remain open.
   models, a Python venv and results stay in
   ignored `runtime/asr-compare/`, app copies in ignored `runtime/bench-*/` and `runtime/vocab-*/`
   (a copied `settings_store.json` and hard-linked models, never the installed app's `Data/`); Akshat's saved dictations are used for timing only.
+- `diarize/` — speaker-turn (diarization) check for meetings: `make_calls.py <tts-dir> <out-dir>`
+  builds synthetic two- to four-voice calls with known turns from `make-tts.ps1` clips voiced by
+  David, Zira, Helena and Hortense; `score.py <calls-dir> <reports-dir>` scores the app's
+  `--diarize-file` JSON reports (DER with miss, false alarm and confusion, against the one-speaker
+  "Others" baseline) and prints aggregates only. Clips, calls, reports and the Sortformer GGUF stay
+  in ignored `runtime/diarize-*/`.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;
   verifies pinned model/package/extracted binaries, owns an authenticated loopback-only offline
   helper with tools/MCP disabled, compares CPU/NVIDIA, emits aggregate checks and stops its own PID.
