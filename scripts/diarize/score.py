@@ -5,7 +5,8 @@ Usage: python -I score.py <calls-dir> <reports-dir>
 For every <name>.truth.json in <calls-dir> it reads <reports-dir>/<name>.json (the app's output)
 and prints, per run (offline, live-low, live-high), a diarization error rate over 10 ms frames
 with a 250 ms collar around each true turn edge: missed speech, false alarm and speaker
-confusion, under the best one-to-one mapping of found speakers to true ones. Live runs are
+confusion, under the best one-to-one mapping of found speakers to true ones, and the true turns
+whose most-heard speaker is right (what labelling a meeting block needs). Live runs are
 scored up to the audio their final turns covered. "others" is the baseline the app has without
 diarization: every turn labelled as one speaker. Aggregates only.
 """
@@ -63,7 +64,22 @@ def errors(ref, hyp, keep):
         miss += max(0, len(r) - len(h))
         false_alarm += max(0, len(h) - len(r))
         confusion += min(len(r), len(h)) - len(r & mapped)
-    return total, miss, false_alarm, confusion, len(hyp_ids)
+    return total, miss, false_alarm, confusion, len(hyp_ids), best
+
+
+def turns_right(truth_turns, hyp, mapping, cut):
+    """True turns (ending before the cut) whose most-heard mapped speaker is the right one."""
+    right = counted = 0
+    for t in truth_turns:
+        if t["end_ms"] // FRAME_MS > cut:
+            continue
+        votes = {}
+        for f in hyp[t["start_ms"] // FRAME_MS : t["end_ms"] // FRAME_MS]:
+            for h in f:
+                votes[mapping.get(h)] = votes.get(mapping.get(h), 0) + 1
+        counted += 1
+        right += bool(votes) and max(votes, key=votes.get) == t["speaker"]
+    return right, counted
 
 
 def main():
@@ -71,16 +87,17 @@ def main():
         sys.exit(__doc__)
     calls, reports = Path(sys.argv[1]), Path(sys.argv[2])
     sums = {}
-    print(f"{'call':8} {'run':9} {'DER%':>6} {'miss':>5} {'FA':>5} {'conf':>5} {'spk':>5} "
+    print(f"{'call':8} {'run':9} {'DER%':>6} {'miss':>5} {'FA':>5} {'conf':>5} {'spk':>5} {'turns':>6} "
           f"{'cover%':>6} {'lag ms':>11} {'compute':>8}")
     for truth_path in sorted(calls.glob("*.truth.json")):
         name = truth_path.name.removesuffix(".truth.json")
         truth = json.loads(truth_path.read_text(encoding="utf-8"))
         report_path = reports / f"{name}.json"
-        if not report_path.exists():
+        text = report_path.read_text(encoding="utf-8") if report_path.exists() else ""
+        if not text.strip():
             print(f"{name:8} no report")
             continue
-        report = json.loads(report_path.read_text(encoding="utf-8"))
+        report = json.loads(text)
         length = truth["audio_ms"] // FRAME_MS
         ref = frames(truth["turns"], length)
         keep = scored(truth, length)
@@ -92,9 +109,13 @@ def main():
         for mode, turns, covered, lag, compute in runs:
             cut = length if covered is None else min(length, covered // FRAME_MS)
             k = [x and i < cut for i, x in enumerate(keep)]
-            total, miss, fa, conf, found = errors(ref, frames(turns, length), k)
+            hyp = frames(turns, length)
+            total, miss, fa, conf, found, mapping = errors(ref, hyp, k)
+            right, counted = turns_right(truth["turns"], hyp, mapping, cut)
             der = 100 * (miss + fa + conf) / max(total, 1)
-            s = sums.setdefault(mode, [0, 0, 0, 0, 0])
+            s = sums.setdefault(mode, [0, 0, 0, 0, 0, 0, 0])
+            s[5] += right
+            s[6] += counted
             for i, v in enumerate((total, miss, fa, conf)):
                 s[i] += v
             s[4] += 1
@@ -102,13 +123,13 @@ def main():
             compute_text = "" if compute is None else f"{compute / truth['audio_ms']:.2f}x"
             print(f"{name:8} {mode:9} {der:6.1f} {100 * miss / max(total, 1):5.1f} "
                   f"{100 * fa / max(total, 1):5.1f} {100 * conf / max(total, 1):5.1f} "
-                  f"{found}/{truth['speakers']:<3} {100 * cut / length:6.1f} {lag_text:>11} "
+                  f"{found}/{truth['speakers']:<3} {right:>3}/{counted:<2} {100 * cut / length:6.1f} {lag_text:>11} "
                   f"{compute_text:>8}")
     print("\nall calls (frame-weighted):")
-    for mode, (total, miss, fa, conf, n) in sums.items():
+    for mode, (total, miss, fa, conf, n, right, counted) in sums.items():
         print(f"  {mode:9} DER {100 * (miss + fa + conf) / max(total, 1):5.1f}%  "
               f"miss {100 * miss / max(total, 1):4.1f}  FA {100 * fa / max(total, 1):4.1f}  "
-              f"confusion {100 * conf / max(total, 1):4.1f}  ({n} calls)")
+              f"confusion {100 * conf / max(total, 1):4.1f}  turns right {right}/{counted}  ({n} calls)")
 
 
 if __name__ == "__main__":

@@ -63,8 +63,8 @@ fresh-machine restoration remain open.
 - `diarize/` — speaker-turn (diarization) check for meetings: `make_calls.py <tts-dir> <out-dir>`
   builds synthetic two- to four-voice calls with known turns from `make-tts.ps1` clips voiced by
   David, Zira, Helena and Hortense; `score.py <calls-dir> <reports-dir>` scores the app's
-  `--diarize-file` JSON reports (DER with miss, false alarm and confusion, against the one-speaker
-  "Others" baseline) and prints aggregates only. Clips, calls, reports and the Sortformer GGUF stay
+  `--diarize-file` JSON reports (DER with miss, false alarm and confusion, and turns whose label
+  is right, against the one-speaker "Others" baseline) and prints aggregates only. Clips, calls, reports and the Sortformer GGUF stay
   in ignored `runtime/diarize-*/`.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;
   verifies pinned model/package/extracted binaries, owns an authenticated loopback-only offline

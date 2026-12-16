@@ -467,6 +467,34 @@ body's run-on question split. M07 passes on both voices, so the first 14 fixture
 (as many as the local cleanup model did) and all clips 38/52. Formatting: Parakeet 247/254 and
 Nano 244/254, every text the same as on `29f1610e`.
 
+## Diarization: Sortformer on synthetic calls (ARM64 CPU, 2026-12-16)
+
+Streaming Sortformer 4-speaker v2.1 (`handy-computer/diar_streaming_sortformer_4spk-v2.1-gguf`
+Q8_0, 139 MB, sha256 `a5dacdc6…2442a9`) through the app's `--diarize-file` (build `ae19bf75`), on
+five synthetic calls from `scripts/diarize/make_calls.py` (seed 90, Windows voices David, Zira,
+Helena, Hortense): two voices male/female and female/female (16 turns each), three (18), four
+(20), and a quick three-voice call with 80–300 ms gaps and a quarter of turns overlapping
+350 ms (24). Scored by `scripts/diarize/score.py` with a 250 ms collar; "Others" is the app
+without diarization (every system-audio word one speaker). Live runs feed 160 ms pieces as the
+meeting capture does; their turns are the ones shown when the audio ended, not the flush.
+
+| Run (5 calls, frame-weighted) | DER   | Miss | False alarm | Confusion | Turns labelled right | Lag behind audio | Compute vs audio |
+| ----------------------------- | ----- | ---- | ----------- | --------- | -------------------- | ---------------- | ---------------- |
+| Others (no diarization)       | 55.5% | 0.0  | 0.0         | 55.5      | 36/94                | 0                | —                |
+| Offline (VeryHighLatency)     | 7.8%  | 7.6  | 0.2         | 0.0       | 94/94                | after the call   | 0.07x            |
+| Live LowLatency               | 8.8%  | 8.7  | 0.1         | 0.0       | 89/89                | about 1 s        | 1.48–1.76x       |
+| Live HighLatency              | 8.7%  | 8.7  | 0.1         | 0.0       | 88/88                | about 10 s       | 0.11–0.13x       |
+
+- Every run found the right number of voices on every call and never confused two of them; the
+  remaining error is missed speech, mostly the short pauses inside a turn, which meeting
+  transcripts do not need labelled. The worst call for misses was male/female (14%).
+- LowLatency needs more than real time on this CPU, so it would fall behind in a meeting;
+  HighLatency costs about an eighth of real time and covers 90–98% of the audio by the end.
+- **Decision:** meetings run the live HighLatency stream on system audio and move each final
+  "Others" utterance to "Speaker N" once the turns cover it (desktop `plans/meeting-notes.md`).
+  Synthetic voices are cleaner than real calls (no codec, echo or cross-talk over several
+  seconds); the plan's diarization checks on real calls and the x64 laptop are still open.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
