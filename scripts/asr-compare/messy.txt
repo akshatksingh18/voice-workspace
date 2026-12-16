@@ -12,3 +12,15 @@ M11	the meeting is at 3 I mean 4 PM	The meeting is at 4 PM. || The meeting is at
 M12	if the build passes we can merge it otherwise we wait until tomorrow	If the build passes, we can merge it. Otherwise, we wait until tomorrow. || If the build passes, we can merge it; otherwise, we wait until tomorrow. || If the build passes, we can merge it, otherwise we wait until tomorrow.
 M13	run git commit dash m and push period	Run git commit -m and push.
 M14	send it to priya dot sharma at gmail dot com	Send it to priya.sharma@gmail.com.
+M15	I can't make it today because I'm sick can we move it to Friday	I can't make it today because I'm sick. Can we move it to Friday?
+M16	please review the pull request when you get a chance also check the failing test	Please review the pull request when you get a chance. Also, check the failing test. || Please review the pull request when you get a chance. Also check the failing test.
+M17	the call is on Tuesday wait no Thursday at ten	The call is on Thursday at 10. || The call is on Thursday at ten.
+M18	send the report to Mark scratch that send it to Lisa	Send it to Lisa. || Send the report to Lisa.
+M19	I think we should go with option B it's cheaper and faster	I think we should go with option B. It's cheaper and faster.
+M20	do you want to grab lunch tomorrow I'm free after twelve	Do you want to grab lunch tomorrow? I'm free after 12. || Do you want to grab lunch tomorrow? I'm free after twelve.
+M21	the price is fifty dollars sorry sixty dollars	The price is $60.
+M22	we shipped the update yesterday and so far no one has complained	We shipped the update yesterday, and so far no one has complained. || We shipped the update yesterday and so far no one has complained.
+M23	let me know if you have any questions	Let me know if you have any questions.
+M24	is the meeting still on for today or did it get moved	Is the meeting still on for today, or did it get moved? || Is the meeting still on for today or did it get moved?
+M25	thanks for your help I really appreciate it	Thanks for your help. I really appreciate it. || Thanks for your help, I really appreciate it.
+M26	the demo went well the client wants a proposal by next week	The demo went well. The client wants a proposal by next week.
