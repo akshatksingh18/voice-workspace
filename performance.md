@@ -345,6 +345,35 @@ names and numbers.
   ten misses). The rule matched none of the 160 saved lab outputs or 17,540 book paragraphs. All
   101 lab outputs identical to `55abc7b8`, scores unchanged; medians 1076 / 1162 / 1232 ms.
 
+## Cohere Transcribe 2 Nano through the app (ARM64, 2026-12-16)
+
+Nano (450M, Apache-2.0, offline only; `handy-computer/cohere-transcribe-2.0-nano-gguf` Q8_0,
+setup.md) loads in the app as a custom model from `Data/models/`; transcribe-cpp 0.6.0 runs it with
+no code change. Same build (`0f355dbc`), same settings (Akshat's, Local Cleanup off), headless
+`--transcribe-file` with all text processing, so the times are what full-recording mode waits for
+after release. Clip sets as in the comparison above; `run_app.sh <copy> <out> <model-id>`.
+
+| Same app build           | Synthetic WER | Comma F1 | Questions | Ready to send | Akshat WER | Akshat ready | Critical terms | Median ms synthetic / saved / e0x | Slowest saved |
+| ------------------------ | ------------- | -------- | --------- | ------------- | ---------- | ------------ | -------------- | --------------------------------- | ------------- |
+| Parakeet Unified EN Q8_0 | 0.9%          | 0.98     | 18/18     | 64/70         | 0.0%       | 3/3          | 66/70          | 1147 / 1280 / 1272                | 5.4 s         |
+| Cohere Transcribe 2 Nano | 0.7%          | 0.99     | 18/18     | 64/70         | 0.0%       | 2/3          | 67/70          | 647 / 710 / 733                   | 3.0 s         |
+
+Nano took about 45% less time on every set, with equal or slightly better words. Two other checks
+on the same build, though, favour Parakeet:
+
+- Spoken formatting (`check_formatting.py`, 254 clips): Parakeet 244, Nano 215. Nano missed 33
+  that Parakeet passed, nearly all because it acts on spoken punctuation itself before the app's
+  rules see it: "em dash" became "M-", the comma after a greeting before "new line" was dropped,
+  spoken quotation marks came out differently, and emails, web addresses, a phone number and a
+  spoken time were written another way. Parakeet missed 4 that Nano passed.
+- Custom Words (`check_vocabulary.py`, 16 words): Parakeet 31/36 terms, Nano 29/36; controls
+  12/12 clean for both. Nano gets the fuzzy matching but not the decoder boost, which covers
+  Parakeet's TDT decoder only.
+
+Akshat's three gold clips: one comma missing with Nano. Decision: Nano is the speed candidate
+(ROADMAP accuracy item 3). Before it can be offered, the app's formatting rules have to accept its
+written forms and the formatting check has to match Parakeet's; then a live test decides.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the

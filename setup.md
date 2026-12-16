@@ -144,7 +144,15 @@ Authorized English comparisons downloaded from Hugging Face and hash-verified:
 - Moonshine Streaming Medium Q8_0: 295,793,568 bytes, revision
   `0f99e956a9e63d591ddd7f2a20dfead255e96c68`.
 
-Both are in `Data/models/`. `scripts/local-models.json` owns their exact hashes/paths and the
+- Cohere Transcribe 2 Nano Q8_0 (Apache-2.0): `cohere-transcribe-2.0-nano-Q8_0.gguf`,
+  527,797,280 bytes, revision `e964315c3683c5c767418452ccce0819f455ac11` of
+  `handy-computer/cohere-transcribe-2.0-nano-gguf`, SHA-256
+  `2afb16bce03e75f2c25aefc3dbc0eaba8734a98a6ddb3bba50147d6b6fcbcd89` (matches Hugging Face). Kept
+  in `runtime/asr-compare/hf/nano-dl/`, hard-linked into the bench copies `runtime/bench-67/`,
+  `bench-67n/` (Nano selected), `vocab-67p/` and `vocab-67n/`; the app lists it as the custom
+  model `cohere-transcribe-2.0-nano-Q8_0`. Not in the installed app.
+
+The two Moonshine files are in `Data/models/`. `scripts/local-models.json` owns their exact hashes/paths and the
 Parakeet cache path; `model-input.ps1` refuses paths outside isolated Data. Permission to test/download
 is not permission to redistribute weights. Parakeet's port lists CC-BY-4.0 while the current NVIDIA
 base lists NVIDIA Open Model License; reconcile this before packaging. Moonshine's current English
