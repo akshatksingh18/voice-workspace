@@ -496,7 +496,16 @@ changed 15 of the app's messy texts. Clean clips: 0/78 changed. The report's `cl
 median 466 ms (max 708 ms) on the 23 texts the gate sent and about 2 ms on the rest; recognition
 stayed at a median 993 ms. Misses: M04 ("I needed" kept), M06 for one voice, M07 (email layout),
 M09 ("gonna"), and M08 and M14, which the gate does not send. Not yet live-tested with Akshat's
-speech; the app does not yet start the server itself.
+speech.
+
+**With the app running its own server (2026-12-16, build `b9e217dd`).** The bench copy
+`runtime/bench-64/` holds llama.cpp and the model in `Data/local-cleanup/`, and no server was
+started by hand; each `--transcribe-file` run started the server, waited for it and stopped it.
+106 rows, 0 failed. Messy clips: 17/28 exact; clean clips: 0/78 changed. `cleanup_ms`
+on the 23 texts sent: median 465 ms (max 1101 ms). Every text matched the hand-started run's.
+The server took about 2 s to load.
+No `llama-server` was left running afterwards, and force-killing the app while its server ran
+ended the server too (the job object).
 
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 

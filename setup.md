@@ -191,9 +191,11 @@ Akshat authorized model downloads and local testing (2026-12-14). In ignored `ru
 
 None of this is in the installed app's `Data/`; `scripts/asr-compare/cleanup_bench.py` starts and
 stops its own loopback server. The app's experimental Local Cleanup setting (main after v0.12.4)
-calls a server on `127.0.0.1:8189` that must be started by hand for now
-(`llama/llama-server.exe -m spokenly-dl/cleanup-1-q8_0.gguf --host 127.0.0.1 --port 8189 -c 2048
---temp 0`); it was tested only in the bench copy `runtime/bench-62/`. Results: performance.md.
+runs its own server when its data folder holds `local-cleanup/llama/` (the extracted llama.cpp
+folder) and `local-cleanup/cleanup-1-q8_0.gguf`; the bench copy `runtime/bench-64/` has both as
+hard links to the files above. Without them it calls a server started by hand on
+`127.0.0.1:8189` (`llama/llama-server.exe -m spokenly-dl/cleanup-1-q8_0.gguf --host 127.0.0.1
+--port 8189 -c 2048 --temp 0`). Results: performance.md.
 
 ## Separate local cleanup experiment — not activated in Handy
 
