@@ -193,7 +193,9 @@ None of this is in the installed app's `Data/`; `scripts/asr-compare/cleanup_ben
 stops its own loopback server. The app's experimental Local Cleanup setting (main after v0.12.4)
 runs its own server when its data folder holds `local-cleanup/llama/` (the extracted llama.cpp
 folder) and `local-cleanup/cleanup-1-q8_0.gguf`; the bench copy `runtime/bench-64/` has both as
-hard links to the files above. Without them it calls a server started by hand on
+hard links to the files above, and `runtime/bench-65/` holds the layout the app's opt-in download
+leaves (files fetched from the pinned URLs into `runtime/dl-65/`, the zip unpacked with Windows'
+`tar.exe`, llama.cpp's LICENSE in `llama/`; the model is a hard link). Without them it calls a server started by hand on
 `127.0.0.1:8189` (`llama/llama-server.exe -m spokenly-dl/cleanup-1-q8_0.gguf --host 127.0.0.1
 --port 8189 -c 2048 --temp 0`). Results: performance.md.
 

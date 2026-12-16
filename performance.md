@@ -507,6 +507,14 @@ The server took about 2 s to load.
 No `llama-server` was left running afterwards, and force-killing the app while its server ran
 ended the server too (the job object).
 
+**From the download's file layout (2026-12-16, build `0f355dbc`).** Every file the app's opt-in
+download pins (llama.cpp b13341's ARM64 zip and LICENSE, the model's LICENSE and NOTICE, and the
+model already on disk) matched its pinned size and SHA-256; Windows' `tar.exe` unpacks the zip with
+`llama-server.exe` at its root, byte-identical to the server tested above. `runtime/bench-65/`
+holds exactly that layout: 106 rows, 0 failed; messy 17/28 exact, clean 0/78
+changed; `cleanup_ms` median 535 ms (max 969 ms) on the 23 texts sent; 106 of
+106 texts matched bench-64's. The click-through download itself was not driven on the laptop.
+
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 
 Measured 2026-10-02 with official Qwen3-0.6B Q8 and llama.cpp b11146, pinned download/integrity
