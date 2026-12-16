@@ -47,7 +47,10 @@ fresh-machine restoration remain open.
   (`make-tts.ps1 -List vocabulary.txt -Sub vocab`); `check_vocabulary.py <app-dir>` counts the
   terms written and the controls left alone, with the app copy's own Custom Words.
   `messy.txt` lists messy-speech clips (fillers, spoken corrections, false starts, run-ons, an
-  email) with accepted cleaned texts. `cleanup_bench.py` (arguments: llama-server, model, `s1`, `quill`,
+  email) with accepted cleaned texts (`make-tts.ps1 -List messy.txt -Sub messy`);
+  `check_messy.py <app-dir> [previous.jsonl]` prints each clip's text (with a previous result
+  file, only the changed ones) and the exact count, and writes `<app-dir>-messy.jsonl`, the
+  input the cleanup scripts take. `cleanup_bench.py` (arguments: llama-server, model, `s1`, `quill`,
   `spokenly` or `generic`, the app's messy outputs, an output file) runs a local cleanup model on loopback over
   the app's outputs and prints exact matches, word-guard counts and timings. `cleanup_gate.py`
   (llama-server, model, messy outputs, a run_app.sh result, a cache folder, optional run-on word
