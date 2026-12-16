@@ -452,6 +452,15 @@ M21 on both voices); the first 14 fixtures stay 15/28, so 30/52 in all. Formatti
 247/254 and Nano 244/254, every text the same as on `7807bba6`. The only book sentence with
 "strike that" ("Shall I strike that?") has nothing after it and stays.
 
+**After Iteration 86's rules** (builds `d2808409`, `29f1610e`): a question run on after a
+statement ("… sick can we move it to Friday?") or a statement after a question opening ("Do
+you want to grab lunch tomorrow I'm free after 12") is split, as are "Thanks for … I really
+appreciate it" and "when you get a chance also …". New messy fixtures 15/24 → 21/24 (M15 and
+M25 on both voices, M16-Zira, M20-Zira); the first 14 stay 15/28, so 36/52 in all. Left: M26 on
+both voices ("went well the client wants") and M19-Zira ("option B it's"). Formatting: Parakeet
+247/254 and Nano 244/254, every text the same as on `cdde7476`. With commas removed, none of the
+43,157 book sentences changes; among the lab's synthetic outputs only M15 matched.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
