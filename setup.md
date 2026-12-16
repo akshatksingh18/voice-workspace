@@ -148,12 +148,12 @@ Authorized English comparisons downloaded from Hugging Face and hash-verified:
   527,797,280 bytes, revision `e964315c3683c5c767418452ccce0819f455ac11` of
   `handy-computer/cohere-transcribe-2.0-nano-gguf`, SHA-256
   `2afb16bce03e75f2c25aefc3dbc0eaba8734a98a6ddb3bba50147d6b6fcbcd89` (matches Hugging Face). Kept
-  in `runtime/asr-compare/hf/nano-dl/`, hard-linked into the bench copies `runtime/bench-67/`,
-  `vocab-67p/`, `vocab-67n/`, `bench-68*` and every `bench-<iteration>n/` (Nano selected, from
-  `bench-67n/` on). Builds before `454169f5` list it as the custom model
-  `cohere-transcribe-2.0-nano-Q8_0`; from `454169f5` on it is the catalog model
-  `handy-computer/cohere-transcribe-2.0-nano-gguf/cohere-transcribe-2.0-nano-Q8_0.gguf` (what
-  `bench-70n/` and later select; pass that id to `run_app.sh`). Not in the installed app.
+  in `runtime/asr-compare/hf/nano-dl/`, hard-linked into `vocab-67p/`, `vocab-67n/`, `bench-68bp/`
+  and the current Nano bench copy `bench-<iteration>n/` (older iteration copies are deleted). Builds
+  before `454169f5` list it as the custom model `cohere-transcribe-2.0-nano-Q8_0`; from `454169f5`
+  on it is the catalog model
+  `handy-computer/cohere-transcribe-2.0-nano-gguf/cohere-transcribe-2.0-nano-Q8_0.gguf` (what the
+  Nano bench copies select; pass that id to `run_app.sh`). Not in the installed app.
 
 The two Moonshine files are in `Data/models/`. `scripts/local-models.json` owns their exact hashes/paths and the
 Parakeet cache path; `model-input.ps1` refuses paths outside isolated Data. Permission to test/download
