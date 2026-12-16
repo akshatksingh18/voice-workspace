@@ -189,8 +189,11 @@ Akshat authorized model downloads and local testing (2026-12-14). In ignored `ru
   its LICENSE (Apache-2.0) and NOTICE (keep it; name it "Spokenly Cleanup 1 by Spokenly"). The
   chosen cleanup model.
 
-Nothing here is wired into the app or its installed `Data/`; `scripts/asr-compare/cleanup_bench.py`
-starts and stops its own loopback server. Results: performance.md.
+None of this is in the installed app's `Data/`; `scripts/asr-compare/cleanup_bench.py` starts and
+stops its own loopback server. The app's experimental Local Cleanup setting (main after v0.12.4)
+calls a server on `127.0.0.1:8189` that must be started by hand for now
+(`llama/llama-server.exe -m spokenly-dl/cleanup-1-q8_0.gguf --host 127.0.0.1 --port 8189 -c 2048
+--temp 0`); it was tested only in the bench copy `runtime/bench-62/`. Results: performance.md.
 
 ## Separate local cleanup experiment — not activated in Handy
 

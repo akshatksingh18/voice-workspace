@@ -171,7 +171,7 @@ Git history (commit `e6e7a44`).
 | Moonshine Streaming Small/Medium Q8                                                             | Batch fast, but default streaming release on E06 was 1.621–7.117 s; Medium failed E03 critical terms                                                                     | Not adopted; decode interval/CPU path remain possible later experiments |
 | Smaller Parakeet quant                                                                          | Not tested                                                                                                                                                               | Not justified by advertised speed alone                                 |
 | Silence after the recording, for a missing final period (2026-12-01, ARM64, synthetic clips)    | 500 ms on all 56: missing periods rose from 16 to 21 (12 fixed, 17 lost) and "option 2" became "option two". On the 16 only: 250 ms fixed 5, 800 ms fixed 1              | Not adopted; endings flip with the padding length                       |
-| Qwen3-1.7B Q8 cleanup, generic prompt (2026-12-15)                                              | 5/28 messy clips, the same as the app alone; 685 ms median                                                                                                               | Not adopted; S1-mini is the candidate (see below)                       |
+| Qwen3-1.7B Q8 cleanup, generic prompt (2026-12-15)                                              | 5/28 messy clips, the same as the app alone; 685 ms median                                                                                                               | Not adopted; Spokenly Cleanup 1 is the choice (see below)               |
 | Qwen3-0.6B Q8 cleanup                                                                           | 3/8 dummy fixtures; kept superseded times and dropped clauses                                                                                                            | Not adopted (see below)                                                 |
 | Punctuation model `punctuation_fullstop_truecase_english` after recognition (2026-12-14, ARM64) | Every recognizer got worse: synthetic comma F1 0.97–0.99 → 0.66–0.67, sentence breaks 0.95–1.0 → 0.75–0.8, questions 18/18 → 16/18; its capitals were unreliable         | Not adopted (next section)                                              |
 
@@ -390,7 +390,7 @@ creates punctuation. Broader punctuation/contextual grammar and spoken repair re
 Never synthesize
 hardcoded E03 output, insert commas around every conjunction, or silently use cloud inference.
 
-## Local cleanup bake-off — S1-mini is the candidate (ARM64 CPU, 2026-12-15)
+## Local cleanup bake-off — Spokenly Cleanup 1 is the choice (ARM64 CPU, 2026-12-15)
 
 Question: can a small local model fix messy natural speech (fillers, spoken corrections, false
 starts, run-ons, email layout) that the app's rules leave? `scripts/asr-compare/cleanup_bench.py`
@@ -487,6 +487,16 @@ almost never rewrites clean text even without the gate (1/78 against 14/78), whi
 on real speech than on these clips, and its prompt can carry the text before the cursor
 (`before:`). The gate stays to keep the ~0.5 s off clean dictations; the email layout stays with
 the app's rules.
+
+**Through the app (2026-12-15, build `c95dfe75`).** A bench copy (`runtime/bench-62/`, Local
+Cleanup on in its own `settings_store.json` only) ran `--transcribe-file --json` over the same
+messy and clean clips with `llama-server -m cleanup-1-q8_0.gguf --host 127.0.0.1 --port 8189 -c
+2048 --temp 0` running. No row failed. Messy clips: 17/28 exact, as the lab predicted; the model
+changed 15 of the app's messy texts. Clean clips: 0/78 changed. The report's `cleanup_ms` was a
+median 466 ms (max 708 ms) on the 23 texts the gate sent and about 2 ms on the rest; recognition
+stayed at a median 993 ms. Misses: M04 ("I needed" kept), M06 for one voice, M07 (email layout),
+M09 ("gonna"), and M08 and M14, which the gate does not send. Not yet live-tested with Akshat's
+speech; the app does not yet start the server itself.
 
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 
