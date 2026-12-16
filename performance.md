@@ -422,6 +422,12 @@ think", and accepts a noun subject before "good"/"fine". Messy clips (rules only
 (M06-Zira added; M06-David was already exact). Formatting: Parakeet 243/254 and Nano 239/254,
 every text the same as on `b4ac8701`; still no book sentence changes.
 
+**After Iteration 79's rules** (build `87aa1e7c`): the recognizer's comma after a greeting line
+before a layout command stays. Formatting: Nano 239/254 → 241/254 (F88 on both voices, where
+Nano writes the spoken "comma" itself); Parakeet 243/254, every text the same as on `359aca82`.
+Messy clips 15/28, unchanged. An earlier build (`d13e897c`) that added the comma even when none
+was written broke F91 on both models (Parakeet 241/254) and was narrowed.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
