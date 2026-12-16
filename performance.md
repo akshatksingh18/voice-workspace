@@ -385,6 +385,10 @@ word or mark mishearings (7) and a spoken "comma" before "new line" that Nano dr
 both voices), which no rule can restore. Nano's formatting is therefore at its recognition limit;
 what is left is a live test of it as a choice.
 
+**As a catalog model** (build `454169f5`, Iteration 70): the same file in `Data/models` is listed
+as the downloaded catalog entry "Cohere Transcribe 2 Nano" at the pinned revision, and the
+formatting check gives 239/254 with all 254 texts the same as on `27d0781b`.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
