@@ -39,6 +39,8 @@ To install or update the app on either laptop, quit it and run `scripts/install-
 downloads the ARM64 or x64 zip for that laptop from the latest `voice-workspace-desktop` GitHub
 Release, checks its SHA-256, moves the current exe, DLLs and `resources/` into a dated
 `rollback-*` folder with a settings copy, and leaves `Data/` alone. It needs a prepared runtime.
+From the release after v0.13.1, a downloaded zip's build provenance can also be checked by hand with
+`gh attestation verify <zip> --repo akshatksingh18/voice-workspace-desktop`.
 For a **fresh, empty** runtime only, first create `runtime/desktop/`, copy `scripts/portable`
 into it and `scripts/handy-baseline.json` to `runtime/desktop/Data/settings_store.json`. Refuse to overwrite
 an existing profile. Download the same model from the authorized Hugging Face destination and
