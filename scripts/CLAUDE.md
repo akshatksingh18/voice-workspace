@@ -66,6 +66,12 @@ fresh-machine restoration remain open.
   `--diarize-file` JSON reports (DER with miss, false alarm and confusion, and turns whose label
   is right, against the one-speaker "Others" baseline) and prints aggregates only. Clips, calls, reports and the Sortformer GGUF stay
   in ignored `runtime/diarize-*/`.
+- `edit-compare/` — selected-text voice edit check: `edits.txt` holds synthetic selections with a
+  spoken instruction (E: one right answer; O: open rewrites checked by keep, drop, length and
+  sentence rules, including tone changes and an instruction hidden in the selection);
+  `run_edit.py <llama-server> <model> <edits.txt> <out.jsonl>` runs one local instruction model on
+  loopback (thinking off, temperature 0) and prints pass counts, failures and timings. Models and
+  answers stay in ignored `runtime/edit-*/`.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;
   verifies pinned model/package/extracted binaries, owns an authenticated loopback-only offline
   helper with tools/MCP disabled, compares CPU/NVIDIA, emits aggregate checks and stops its own PID.

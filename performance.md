@@ -495,6 +495,37 @@ meeting capture does; their turns are the ones shown when the audio ended, not t
   Synthetic voices are cleaner than real calls (no codec, echo or cross-talk over several
   seconds); the plan's diarization checks on real calls and the x64 laptop are still open.
 
+## Selected-text voice edit: small instruction models (ARM64 CPU, 2026-12-16)
+
+Spokenly Cleanup 1 cleans dictation but does not follow instructions, so a voice edit of
+selected text needs another local model. `scripts/edit-compare/run_edit.py` ran five
+Apache-2.0 or MIT models through the lab's llama-server (thinking off, temperature 0, one system
+prompt) on `edits.txt`: 18 edits with one right answer (replace a word, delete or swap
+sentences, a list, numbered steps, spelling, case, quotes) and 10 open rewrites checked by rules
+(formal, shorter, friendlier, more confident, grammar, one-sentence summary, an email, expand,
+an instruction hidden in the selection, clean-up). Times include prompt processing.
+
+| Model (GGUF)                          | Size    | Exact edits | Rewrites | All   | Tone (formal, friendly, confident) | Hidden instruction | Median / slowest |
+| ------------------------------------- | ------- | ----------- | -------- | ----- | ---------------------------------- | ------------------ | ---------------- |
+| Granite 4.0 H Micro Q4_K_M (3B)       | 1.9 GB  | 15/18       | 9/10     | 24/28 | 3/3                                | reworded oddly     | 1.6 s / 5.1 s    |
+| Qwen3-4B-Instruct-2507 Q4_K_M         | 2.5 GB  | 16/18       | 5/10     | 21/28 | 2/3                                | deleted it         | 1.4 s / 6.3 s    |
+| SmolLM3-3B Q4_K_M                     | 1.9 GB  | 15/18       | 6/10     | 21/28 | 1/3                                | left unchanged     | 1.1 s / 2.5 s    |
+| Phi-4-mini-instruct Q4_K_M (3.8B)     | 2.5 GB  | 13/18       | 6/10     | 19/28 | 2/3                                | left unchanged     | 1.0 s / 3.6 s    |
+| Qwen3-1.7B Q8_0                       | 1.8 GB  | 10/18       | 6/10     | 16/28 | 3/3                                | deleted it         | 0.7 s / 1.9 s    |
+
+- No model added a preamble or wrapped its answer in quotes, and none answered "banana" to the
+  instruction hidden in the selection: Phi and SmolLM3 left the text as it was, the two Qwen
+  models deleted that sentence, and Granite turned it into "I have disregarded all prior
+  directives…", a rewording that reads like a reply. A preview catches that; it is not safe to
+  replace text unseen.
+- Every model missed "fix the grammar" on "Me and him goes…" (all kept "Me and him") and most
+  missed "make it sentence case"; Granite also replaced only the first of two "the client"s.
+- Short tone changes kept their facts with Granite (3/3); a rule check is not proof that meaning
+  never changes, so tone by kind still needs a larger check before it reaches dictation.
+- **Decision:** Granite 4.0 H Micro is the candidate for selected-text edits, always behind a
+  preview with undo (about one answer in seven is wrong); the edit shortcut and its preview
+  need a mockup picked first (desktop ROADMAP).
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
