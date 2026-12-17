@@ -183,6 +183,9 @@ and performance.md for results. Do not send saved recordings/history to that hel
 After English dictation passes, prepare a manual, consented dummy call in the actual meeting app with
 headphones. Evaluate microphone plus Windows system loopback, silence, overlap, duplicates,
 device switches, pause/resume and crash recovery. Do not call two sources "full diarization".
+For speakers within "Others", download the speaker model from the Meetings start card (one
+click, 139 MB) and run the diarization checks in the app's `plans/meeting-notes.md`; turning its
+switch off must leave "Others".
 If local capture fails, stop and preserve evidence; don't quietly enable a cloud provider.
 
 Only after capture is dependable choose a license-approved module and a local text model.
