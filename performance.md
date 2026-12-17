@@ -549,8 +549,8 @@ work) and a casual one (personal), with two system prompts; every answer was als
 ## Release v0.13.0 check (ARM64 CPU, 2026-12-17)
 
 The published ARM64 zip (`5ef52fdf`), as installed, in a bench copy (`runtime/bench-130/`, the
-installed settings copied, Parakeet hard-linked) through its headless modes, with no window, mouse
-or microphone:
+installed settings copied, Parakeet hard-linked), first through its headless modes, then one
+meeting through its page:
 
 - Formatting 247/254 with Parakeet, every text the same as Iteration 88's bench; messy speech
   38/52 exact, no clip changed from Iteration 88.
@@ -558,8 +558,16 @@ or microphone:
   HighLatency 8.7%, every voice counted and never confused; the same as the Diarization table.
 - The pinned voice edit model and speaker model match the files the lab measured (SHA-256), the
   voice edit prompt is the lab's word for word, and all 12 pinned download links answer.
-- Not covered: the Meetings page with live microphone and system audio, the voice edit's copy,
-  preview and paste, and release-to-paste timing; these need a live test at the laptop.
+- A whole meeting, driven through the bench copy's page over WebView2's local debugging port (no
+  mouse or keyboard) while `diarize-90/calls/three.wav` (115 s, three voices) played on the laptop
+  speakers: the speaker model downloaded and verified on a click, the microphone and system-audio
+  meters moved, the call became 18 Speaker 1–3 blocks (about 14 consistent with the call's
+  turns; some blocks join two turns), the text mostly right with misheard words such as "Nina
+  15" for "9:15", and Stop saved it as a 2:35 meeting; no errors or warnings in the log.
+- Echo: without headphones the microphone heard the call, so 17 "You" blocks repeated the
+  "Others" lines. The plan's rule that echo must not duplicate text fails today.
+- Not covered: a real call, the voice edit's copy, preview and paste, and release-to-paste
+  timing; these need a live test at the laptop.
 
 ## Same-recording technical/punctuation comparison
 
