@@ -546,6 +546,21 @@ work) and a casual one (personal), with two system prompts; every answer was als
   stay rule-based (punctuation and capitals); a tone change stays available as a voice edit
   ("make it more formal"), where the preview shows the change before it replaces anything.
 
+## Release v0.13.0 check (ARM64 CPU, 2026-12-17)
+
+The published ARM64 zip (`5ef52fdf`), as installed, in a bench copy (`runtime/bench-130/`, the
+installed settings copied, Parakeet hard-linked) through its headless modes, with no window, mouse
+or microphone:
+
+- Formatting 247/254 with Parakeet, every text the same as Iteration 88's bench; messy speech
+  38/52 exact, no clip changed from Iteration 88.
+- `--diarize-file` on the five synthetic calls: offline DER 7.8%, live LowLatency 8.8% and
+  HighLatency 8.7%, every voice counted and never confused; the same as the Diarization table.
+- The pinned voice edit model and speaker model match the files the lab measured (SHA-256), the
+  voice edit prompt is the lab's word for word, and all 12 pinned download links answer.
+- Not covered: the Meetings page with live microphone and system audio, the voice edit's copy,
+  preview and paste, and release-to-paste timing; these need Akshat's live test.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
