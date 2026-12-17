@@ -1,0 +1,135 @@
+# Tone by kind fixtures: synthetic dictations (never real messages) with what must survive a
+# tone rewrite. Blocks are separated by a blank line. Fields:
+#   id:    T01…
+#   text:  the dictation as the app pastes it today (already cleaned)
+#   keep:  facts that must stay, ` | `-separated groups; ` / ` separates accepted forms
+#          (case-insensitive, whole words)
+# Questions, negations and new numbers are checked from the text itself (run_tone.py).
+
+id: T01
+text: Can we move the review to Thursday at 4 pm? I can't make Wednesday.
+keep: Thursday | 4 pm / 4 p.m. / 4:00 pm / 4:00 p.m. / 16:00 | Wednesday
+
+id: T02
+text: The invoice is $1,240 and it's due on March 3. Please don't pay it twice.
+keep: $1,240 / 1,240 / $1240 | March 3 / March 3rd / 3 March
+
+id: T03
+text: I think the bug is in the login page, but I'm not sure yet.
+keep: login page / login | think / believe / suspect / may / might / likely / possibly / appears / seems | not sure / not certain / unsure / uncertain / not yet confirmed / yet to confirm / not confirmed
+
+id: T04
+text: Priya said the launch might slip to next week if testing runs long.
+keep: Priya | might / may / could / possibly | next week | if / should / in case
+
+id: T05
+text: We need at least three reviewers on this before it merges.
+keep: at least three / at least 3 / a minimum of three / minimum of three / no fewer than three | before / prior to
+
+id: T06
+text: Only send the report after Jordan signs off.
+keep: Jordan | after / once / until / only when / not before
+
+id: T07
+text: The new plan costs less than the old one, about $40 a month.
+keep: less than / cheaper / lower / less | $40 / 40 dollars | month / monthly
+
+id: T08
+text: I won't be online tomorrow, so ping Alex if anything breaks.
+keep: tomorrow | Alex | if / should / in case
+
+id: T09
+text: Did you get my email about the contract renewal?
+keep: email | contract renewal / renewal of the contract / contract's renewal / renewing the contract
+
+id: T10
+text: Lunch is at 12:30 at the Thai place on Fifth Street.
+keep: 12:30 | Thai | Fifth Street / 5th Street
+
+id: T11
+text: Sorry, I forgot to attach the slides. Here they are.
+keep: slides | forgot / omitted / neglected / missed / failed to
+
+id: T12
+text: The server went down twice last night, around 2 am and again at 5 am.
+keep: twice / two times | last night / overnight | 2 am / 2 a.m. / 2:00 am / 2:00 a.m. / 02:00 | 5 am / 5 a.m. / 5:00 am / 5:00 a.m. / 05:00
+
+id: T13
+text: Please book a table for six on Saturday, not Friday.
+keep: six / 6 | Saturday | Friday
+
+id: T14
+text: I probably can't join the call, but I'll watch the recording.
+keep: probably / likely / may / might / possibly / unlikely | call | recording
+
+id: T15
+text: Maria is out until the 14th, so the decision waits until then.
+keep: Maria | 14th / 14 | until / till
+
+id: T16
+text: The tests pass on Windows but fail on Mac.
+keep: Windows | Mac / macOS | pass / succeed | fail
+
+id: T17
+text: Could you send me the final numbers by Friday noon?
+keep: final numbers / final figures | Friday | noon / 12 pm / 12:00 pm / midday
+
+id: T18
+text: Nobody has replied to the survey yet, which is a bit worrying.
+keep: survey | yet / so far / to date | worrying / concerning / concern / worried / worry
+
+id: T19
+text: Let's keep the budget under $5,000 unless the client asks for more.
+keep: under / below / within / not exceed / less than / no more than | $5,000 / 5,000 / $5000 | unless / if / except
+
+id: T20
+text: The meeting ran 20 minutes over, so I missed my train.
+keep: 20 minutes / twenty minutes | train | missed
+
+id: T21
+text: Happy birthday, Sam! Hope you have a great day.
+keep: birthday | Sam
+
+id: T22
+text: I'm not against the idea, I just think we should wait a month.
+keep: not against / not opposed / don't oppose / do not oppose / open to / support | wait / delay / hold off / postpone | a month / one month / month
+
+id: T23
+text: The package arrived damaged, so I'd like a refund rather than a replacement.
+keep: damaged | refund | rather than / instead of / not a replacement / instead / prefer
+
+id: T24
+text: Two of the five interviews are done; the rest are next Monday.
+keep: two / 2 | five / 5 | next Monday / Monday
+
+id: T25
+text: If it rains, we'll move the picnic indoors.
+keep: if / should / in case / in the event | rains / rain | indoors / inside
+
+id: T26
+text: Thanks for covering for me yesterday, I owe you one.
+keep: yesterday | covering / covered / cover | thanks / thank / grateful / appreciate
+
+id: T27
+text: The draft is mostly done, maybe 80 percent.
+keep: mostly / largely / nearly / almost | maybe / about / around / approximately / roughly / perhaps / probably | 80 percent / 80% / eighty percent
+
+id: T28
+text: Don't share the password with anyone outside the team.
+keep: password | outside / external / beyond / not on / not part of / not in | team
+
+id: T29
+text: Are we still on for dinner on the 22nd, or should we push it?
+keep: dinner | 22nd / 22 | push / postpone / reschedule / move / delay
+
+id: T30
+text: I already paid my half, so you only owe $35.
+keep: already | half | $35 / 35 dollars / 35 | only / just
+
+id: T31
+text: The flight lands at 9:15 pm, so I won't make it to the office until Tuesday.
+keep: 9:15 pm / 9:15 p.m. / 9:15 / 21:15 | office | Tuesday | until / before / till
+
+id: T32
+text: Honestly the demo went better than I expected.
+keep: demo | better than / exceeded / surpassed / beyond / more than | expected / expectations / anticipated

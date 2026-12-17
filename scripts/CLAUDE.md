@@ -72,6 +72,11 @@ fresh-machine restoration remain open.
   `run_edit.py <llama-server> <model> <edits.txt> <out.jsonl>` runs one local instruction model on
   loopback (thinking off, temperature 0) and prints pass counts, failures and timings. Models and
   answers stay in ignored `runtime/edit-*/`.
+- `tone-check/` — tone by kind meaning check: `dictations.txt` holds synthetic dictations with
+  the facts that must survive (names, numbers, times, hedges, conditions);
+  `run_tone.py <llama-server> <model> <dictations.txt> <out.jsonl>` rewrites each in a formal and
+  a casual tone on loopback and fails a lost fact, a new number or a changed question, and flags
+  a negation change or an odd length for reading. Answers stay in ignored `runtime/tone-*/`.
 - `benchmark-cleanup.ps1` — opt-in local Qwen/llama.cpp experiment on built-in dummy text only;
   verifies pinned model/package/extracted binaries, owns an authenticated loopback-only offline
   helper with tools/MCP disabled, compares CPU/NVIDIA, emits aggregate checks and stops its own PID.

@@ -526,6 +526,26 @@ an instruction hidden in the selection, clean-up). Times include prompt processi
   preview with undo (about one answer in seven is wrong); the edit shortcut and its preview
   need a mockup picked first (desktop ROADMAP).
 
+## Tone by kind: meaning check (ARM64 CPU, 2026-12-16)
+
+Styles change only punctuation and capitals today; tone by kind would have a model rewrite
+each dictation in its kind's tone before pasting, with no preview. `scripts/tone-check/` ran
+Granite 4.0 H Micro Q4_K_M (the voice edit model) over 32 synthetic dictations with marked facts
+(names, amounts, times, hedges, conditions, negations, questions), each in a formal tone (email,
+work) and a casual one (personal), with two system prompts; every answer was also read by hand.
+
+| Prompt                         | Rule pass (formal / casual) | Meaning changed, by reading                                                         | Added text                                          | Median / slowest |
+| ------------------------------ | --------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------- |
+| Plain ("restyle, keep facts")  | 14/32 / 19/32               | 7/64: 3 replies instead of rewrites, "not against" became "Nah", who paid swapped, "I won't be online" and an apology dropped; 3 more questions became requests | 18/32 casual open with "Hey"                        | 1.7 s / 4.0 s    |
+| Framed (`<draft>`, same speaker) | 19/32 / 21/32             | no replies or swaps, but "probably can't" became "unable", one question became only a subject line | 9/32 formal and 9/32 casual became letters with `[Your Name]`, invented reasons ("unforeseen circumstances"); every casual one gained "Hey", 19 an added closing line | 2.6 s / 11.6 s   |
+
+- Most rule failures were harmless synonyms ("precipitation" for "rains"); the hand reading is
+  what counts. Either prompt changes or pads about one dictation in ten or more, and a casual
+  tone pastes words the speaker never said.
+- **Decision:** tone by kind is rejected for dictation, which pastes without a preview. Styles
+  stay rule-based (punctuation and capitals); a tone change stays available as a voice edit
+  ("make it more formal"), where the preview shows the change before it replaces anything.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
