@@ -559,7 +559,7 @@ or microphone:
 - The pinned voice edit model and speaker model match the files the lab measured (SHA-256), the
   voice edit prompt is the lab's word for word, and all 12 pinned download links answer.
 - Not covered: the Meetings page with live microphone and system audio, the voice edit's copy,
-  preview and paste, and release-to-paste timing; these need Akshat's live test.
+  preview and paste, and release-to-paste timing; these need a live test at the laptop.
 
 ## Same-recording technical/punctuation comparison
 
