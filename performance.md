@@ -565,7 +565,11 @@ meeting through its page:
   turns; some blocks join two turns), the text mostly right with misheard words such as "Nina
   15" for "9:15", and Stop saved it as a 2:35 meeting; no errors or warnings in the log.
 - Echo: without headphones the microphone heard the call, so 17 "You" blocks repeated the
-  "Others" lines. The plan's rule that echo must not duplicate text fails today.
+  "Others" lines. Rerun the same way on a CI ARM64 build of the echo fix (`f0221e1b`): no "You"
+  block at the end (one showed for a moment before the call's words removed it), the call's text
+  as complete (289 words against 287) in 12 Speaker 1–3 blocks instead of 18, as echo no longer
+  cut the call's blocks; no warnings or errors in the log. Echo passes on laptop speakers for a
+  synthetic call.
 - Not covered: a real call, the voice edit's copy, preview and paste, and release-to-paste
   timing; these need a live test at the laptop.
 
