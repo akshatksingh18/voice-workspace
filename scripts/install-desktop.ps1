@@ -17,6 +17,8 @@ files from the newest rollback-* folder back over the installed ones.
 param([string]$Version = 'latest')
 
 $ErrorActionPreference = 'Stop'
+# -WhatIf stops only the steps below that ask ShouldProcess; the download and checks still run.
+$WhatIfPreference = $false
 $ProgressPreference = 'SilentlyContinue'
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
 
@@ -25,7 +27,8 @@ $voiceRuntime = Join-Path $voiceRoot 'runtime\desktop'
 $voiceLegacy = Join-Path $voiceRoot 'runtime\handy'
 $voiceRepo = 'akshatksingh18/voice-workspace-desktop'
 
-$voiceCpu = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
+# The machine's own value: in an emulated shell (Git Bash on ARM64) the process variables say AMD64.
+$voiceCpu = (Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\Session Manager\Environment').PROCESSOR_ARCHITECTURE
 $voiceArch = switch ($voiceCpu) {
     'ARM64' { 'arm64' }
     'AMD64' { 'x64' }

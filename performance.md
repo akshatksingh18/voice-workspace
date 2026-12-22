@@ -577,7 +577,7 @@ meeting through its page:
 
 Synthetic clips only, through `--transcribe-file --json`, three app copies at a time; any cleanup
 that took 1.3 s or more was rerun alone, and none reached the 1.5 s limit. "Fixed" is the CI ARM64
-build `28db1a63`. `corrections.txt` (12 sentences, two voices) is new: spoken corrections and stammers
+build `28db1a63`, whose code v0.13.3 ships. `corrections.txt` (12 sentences, two voices) is new: spoken corrections and stammers
 the rules leave to Local Cleanup.
 
 | Exact clips                          | Messy | Corrections | Formatting          |
