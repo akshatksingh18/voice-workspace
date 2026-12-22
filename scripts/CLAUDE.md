@@ -50,7 +50,9 @@ fresh-machine restoration remain open.
   email, clean controls) with accepted cleaned texts (`make-tts.ps1 -List messy.txt -Sub messy`);
   `check_messy.py <app-dir> [previous.jsonl]` prints each clip's text (with a previous result
   file, only the changed ones) and the exact count, and writes `<app-dir>-messy.jsonl`, the
-  input the cleanup scripts take. `cleanup_bench.py` (arguments: llama-server, model, `s1`, `quill`,
+  input the cleanup scripts take. `corrections.txt` lists harder spoken corrections and stammers
+  (`-List corrections.txt -Sub corrections`, `check_messy.py --list=corrections <app-dir>`).
+  `cleanup_bench.py` (arguments: llama-server, model, `s1`, `quill`,
   `spokenly` or `generic`, the app's messy outputs, an output file) runs a local cleanup model on loopback over
   the app's outputs and prints exact matches, word-guard counts and timings. `cleanup_gate.py`
   (llama-server, model, messy outputs, a run_app.sh result, a cache folder, optional run-on word

@@ -573,6 +573,35 @@ meeting through its page:
 - Not covered: a real call, the voice edit's copy, preview and paste, and release-to-paste
   timing; these need a live test at the laptop.
 
+## Release v0.13.2 check without speech (ARM64 CPU, 2026-12-22)
+
+Synthetic clips only, through `--transcribe-file --json`, three app copies at a time; any cleanup
+that took 1.3 s or more was rerun alone, and none reached the 1.5 s limit. "Fixed" is the CI ARM64
+build `28db1a63`. `corrections.txt` (12 sentences, two voices) is new: spoken corrections and stammers
+the rules leave to Local Cleanup.
+
+| Exact clips                          | Messy | Corrections | Formatting          |
+| ------------------------------------ | ----- | ----------- | ------------------- |
+| v0.13.2, Local Cleanup off           | 38/52 | 0/24        | 247/254 (v0.13.0's) |
+| v0.13.1, Local Cleanup, no check     | 44/52 | 18/24       | not run             |
+| v0.13.2, Local Cleanup and the check | 44/52 | 4/24        | 245/254             |
+| Fixed, Local Cleanup and the check   | 44/52 | 18/24       | 245/254             |
+
+- v0.13.2's meaning check refused every correction that drops a number or name ("6:30, I mean at
+  7:15") and a repeated "I don't". The fixed check accepts them and still refuses the one wrong
+  answer: "10 12 maybe 15" written as "10 -15".
+- Formatting's two extra misses are F67 in both voices: "Turn it on, turn it on now." became "Turn
+  it on now.", a repeat the model removes. No other clean text changed, and the fixed build's 254
+  texts equal v0.13.2's.
+- Cleanup time on the 15 messy clips sent: median 521 ms, max 1103 ms, with the three copies running.
+- In the app, driven over WebView2's debugging port on seeded notes and meetings: Cancel deletes
+  nothing; confirming 30 days removes only older ones, at once and at the next start; _Use the
+  original text instead_ and Paragraphs work (two 26 s clips, only line breaks added); the log had no
+  seeded text, warning or error.
+- Deleted notes' and meetings' words stayed readable in v0.13.2's `notes.db` search index. The fixed
+  build cleared them on first open, and a note and a History entry deleted in it left nothing.
+- Not covered: anything spoken live, a real call, pasting into other apps.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the

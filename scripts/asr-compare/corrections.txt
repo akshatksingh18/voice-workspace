@@ -1,0 +1,12 @@
+X01	um the invoice is for three hundred no make that four hundred dollars	The invoice is for $400.
+X02	so uh we need five actually we need seven laptops for the new team	We need seven laptops for the new team.
+X03	um tell Mark or rather tell Lisa that the draft is ready	Tell Lisa that the draft is ready.
+X04	we we should ship it on Monday uh no on Wednesday I guess	We should ship it on Wednesday, I guess.
+X05	um the flight lands at six thirty I mean at seven fifteen in the morning	The flight lands at 7:15 in the morning.
+X06	so like we do not no we do need the extra server for the launch	We do need the extra server for the launch.
+X07	uh the budget is twenty wait let me check it is thirty thousand dollars	The budget is $30,000.
+X08	um we had two sorry three people out sick and and the demo slipped	We had three people out sick, and the demo slipped. || We had three people out sick and the demo slipped.
+X09	I I don't think um I don't think we should merge this before the review	I don't think we should merge this before the review.
+X10	uh ask Priya no wait ask Daniel if the the build is green	Ask Daniel if the build is green.
+X11	um version two point four no two point five is the one with the fix	Version 2.5 is the one with the fix.
+X12	so um we have ten twelve maybe fifteen tickets left	We have 10, 12, maybe 15 tickets left.
