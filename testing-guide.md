@@ -22,8 +22,8 @@ sentences; nothing is uploaded.
 3. **The page's order:** idle start; E01–E12 twice in the page (browser box); E01–E12 once in
    Notepad, pasted back for scoring; T01–T07; two long holds; 30 s of free speech; silence; room
    noise; Escape; clipboard, twice; focus change.
-4. **Everyday features (v0.12.0+, about 5 min, Notepad):** on General, check the Status panel
-   names the microphone and shows the last dictation (and, from the build after v0.12.0, press
+4. **Everyday features (v0.12.0+, about 5 min, Notepad):** on Dictation (General before
+   v0.21.0), check the status panel names the microphone and the last dictation is listed (and, from the build after v0.12.0, press
    Test microphone and speak). Dictate a sentence, click elsewhere in Notepad, press Alt+Shift+Z.
    Add a Word Replacement for a word the app gets wrong (your name), then say it. Search History
    for a word just dictated. Note the result of each in the chat.
