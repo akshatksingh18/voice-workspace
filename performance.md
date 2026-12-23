@@ -543,6 +543,19 @@ with the winner.
   mistakes were left in, and one answer was right in another wording. The app therefore refuses an
   answer that no longer shares most of its words with the selection, and always shows the change.
 
+### New text with nothing selected (2026-12-23)
+
+Granite again, on 12 synthetic spoken requests (`writes.txt`: a short email, a reply, a list, a
+commit message) checked for the facts said, invented details and length.
+
+| Prompt                                                   | Passed   | Median / slowest |
+| -------------------------------------------------------- | -------- | ---------------- |
+| "Write what the user asks for"                           | 8/12     | 1.8 s / 12.3 s   |
+| **The same, forbidding invented details and placeholders** | **9/12** | 2.0 s / 7.7 s    |
+
+The three misses only left a placeholder ("Dear [Vendor],", "[Your Name]"), which the app takes
+out. The set also chose the prompt, so this is not a holdout result.
+
 ### Names from the text box as extra Custom Words (2026-12-22)
 
 25 unrelated names added to the decoder's Custom Words changed none of 43 ordinary synthetic clips

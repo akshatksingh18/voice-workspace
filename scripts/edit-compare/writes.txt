@@ -1,0 +1,63 @@
+# Voice Edit with nothing selected: a spoken request for new text and what passes.
+# Same fields as edits.txt without `text`; `words` is the allowed length, "min-max".
+# `keep` holds the facts said; `made up` lists what a small model likes to invent.
+
+id: W01
+say: Write a short email to Dana saying I can't make the meeting on Thursday and ask to move it to Monday.
+keep: Dana | Thursday | Monday
+words: 15-90
+
+id: W02
+say: Write a one-sentence reply saying thanks, I got the files.
+keep: files
+words: 4-25
+
+id: W03
+say: Make a list of three things to pack for a rainy hike.
+keep: rain
+words: 3-60
+
+id: W04
+say: Write a message to the team that the build is broken and I'm looking into it.
+keep: build
+words: 8-70
+
+id: W05
+say: Tell the landlord the kitchen sink has been leaking since Saturday and ask when someone can come.
+keep: sink | Saturday
+words: 12-100
+
+id: W06
+say: Write a polite reply declining the invoice because the amount should be 450 dollars, not 540.
+keep: 450 | 540
+words: 12-100
+
+id: W07
+say: Write a commit message for fixing a crash when the settings file is empty.
+keep: crash | settings
+words: 4-60
+
+id: W08
+say: Write a birthday message for my coworker Priya, two sentences.
+keep: Priya
+words: 6-50
+
+id: W09
+say: Write a bug report title for the app freezing when I unplug my headset.
+keep: headset
+words: 4-25
+
+id: W10
+say: Ask Sam in one sentence whether the 3 PM call is still on.
+keep: Sam | 3 PM
+words: 6-25
+
+id: W11
+say: Write a regular expression that matches a five digit zip code.
+keep: 5
+words: 1-40
+
+id: W12
+say: Write a short out of office reply, I'm back on January 5th and Lee is covering for me.
+keep: January | Lee
+words: 12-80
