@@ -772,6 +772,15 @@ holds exactly that layout: 106 rows, 0 failed; messy 17/28 exact, clean 0/78
 changed; `cleanup_ms` median 535 ms (max 969 ms) on the 23 texts sent; 106 of
 106 texts matched bench-64's. The click-through download itself was not driven on the laptop.
 
+**With the text before the cursor (2026-12-22).** The model's documented `before:` key was tried on
+12 synthetic dictations written mid-text, same server settings, words compared without case or
+punctuation: 8/12 as wanted with it against 4/12 without, median 0.33 s against 0.35 s. It dropped
+an opening "Uh" or "You know", and resolved "John, no wait, to Maria" that it otherwise left. Once
+its answer began with a stray ". ", and once it copied the spelling of a name from the text before,
+which the guard refuses. The app therefore trims the start and, when the guard refuses an answer,
+asks again without the key. The full messy and clean clip set was not run with it, as those clips
+start in an empty box.
+
 ## Generic Qwen3-0.6B cleanup (2026-10-02) — not adopted
 
 Measured 2026-10-02 with official Qwen3-0.6B Q8 and llama.cpp b11146, pinned download/integrity
