@@ -72,7 +72,9 @@ fresh-machine restoration remain open.
   spoken instruction (E: one right answer; O: open rewrites checked by keep, drop, length and
   sentence rules, including tone changes and an instruction hidden in the selection);
   `run_edit.py <llama-server> <model> <edits.txt> <out.jsonl>` runs one local instruction model on
-  loopback (thinking off, temperature 0) and prints pass counts, failures and timings. Models and
+  loopback (thinking off, temperature 0) and prints pass counts, failures and timings. `fixes.txt`
+  (F, used to choose the prompt) and `fixes-holdout.txt` (H, kept aside) are the one-key
+  spelling and grammar fix. Models and
   answers stay in ignored `runtime/edit-*/`.
 - `tone-check/` — tone by kind meaning check: `dictations.txt` holds synthetic dictations with
   the facts that must survive (names, numbers, times, hedges, conditions);

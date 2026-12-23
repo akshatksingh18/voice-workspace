@@ -526,6 +526,28 @@ an instruction hidden in the selection, clean-up). Times include prompt processi
   preview with undo (about one answer in seven is wrong); the edit shortcut and its preview
   need a mockup picked first (desktop ROADMAP).
 
+### One-key fix of selected text (2026-12-22)
+
+The same Granite model asked only to correct spelling, grammar and punctuation, on synthetic texts
+with one right answer: `fixes.txt` (14) chose the prompt, `fixes-holdout.txt` (12) was run once
+with the winner.
+
+| Prompt                                                | `fixes.txt` | Holdout | Median |
+| ----------------------------------------------------- | ----------- | ------- | ------ |
+| "Fix the spelling and grammar" as a voice edit        | 6/14        | —       | 2.0 s  |
+| A longer instruction, still as a voice edit           | 4/14        | —       | —      |
+| **Own proofreading system prompt, text alone**        | **13/14**   | 8/12    | 1.7 s  |
+| The same with three worked examples                   | 11/14       | —       | —      |
+
+- On the holdout one text was obeyed instead of corrected ("translate this to French…"), two
+  mistakes were left in, and one answer was right in another wording. The app therefore refuses an
+  answer that no longer shares most of its words with the selection, and always shows the change.
+
+### Names from the text box as extra Custom Words (2026-12-22)
+
+25 unrelated names added to the decoder's Custom Words changed none of 43 ordinary synthetic clips
+(41 exact with and without them).
+
 ## Tone by kind: meaning check (ARM64 CPU, 2026-12-16)
 
 Styles change only punctuation and capitals today; tone by kind would have a model rewrite
