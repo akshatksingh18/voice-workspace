@@ -352,6 +352,11 @@ names and numbers.
   as spoken and garbled the two of F136 ("from 2 to 3 p.m. to 4 p.m."); v0.22.0 16/16. The 161
   compared lab outputs are identical to the last version. In 17,582 paragraphs of seven books the
   new rules changed nothing the old ones did not.
+- Desktop v0.23.0 (corrections that line up with the words before them): F139–F152 in two voices
+  27/28 (10/28 on v0.22.0); the miss is "one p.m." in words. F131–F138 again 16/16. F153–F160, a
+  correction as a recording of its own ("Sorry, Wednesday."), are all heard as spoken; the app's
+  rules take their missing period and "three". The 161 earlier clips came out unchanged.
+  F161–F172, the commands for the last dictation, 23/24 ("Correct Maria Tupriya." once).
 
 ## Cohere Transcribe 2 Nano through the app (ARM64, 2026-12-16)
 

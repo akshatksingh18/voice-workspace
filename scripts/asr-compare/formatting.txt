@@ -147,3 +147,23 @@ F149	Send the report, I mean, the invoice, to Sam.	Send the invoice to Sam.
 F150	Let's meet on Tuesday. Sorry, Wednesday works better for the team.	Let's meet on Tuesday. Sorry, Wednesday works better for the team.
 F151	I can't come today. Sorry, tomorrow works.	I can't come today. Sorry, tomorrow works.
 F152	I gave it to John. Sorry, Jane.	I gave it to John. Sorry, Jane.
+F153	Sorry, quarter to 3 p.m. today.	Sorry, quarter to 3 p.m. today.
+F154	Sorry, Wednesday.	Sorry, Wednesday. || Sorry, Wednesday
+F155	Scratch that.	Scratch that.
+F156	No, 3 p.m.	No, 3 p.m.
+F157	I mean Friday.	I mean Friday. || I mean, Friday.
+F158	Oops, Wednesday.	Oops, Wednesday. || Oops! Wednesday. || Oops, Wednesday
+F159	Actually, let's make it 3 p.m.	Actually, let's make it 3 p.m.
+F160	Sorry, let's meet on Friday.	Sorry, let's meet on Friday.
+F161	Scratch the last sentence.	Scratch the last sentence.
+F162	Delete the last two words.	Delete the last two words.
+F163	Correct Maria to Priya.	Correct Maria to Priya.
+F164	Wednesday, not Tuesday.	Wednesday, not Tuesday.
+F165	Change Tuesday to Wednesday.	Change Tuesday to Wednesday.
+F166	Change quarter to 2 to quarter to 3.	Change quarter to 2 to quarter to 3.
+F167	Make that a question.	Make that a question.
+F168	Make that a list.	Make that a list.
+F169	Make that all caps.	Make that all caps.
+F170	Put that in quotes.	Put that in quotes.
+F171	Capitalize project falcon.	Capitalize project falcon. || Capitalize Project Falcon.
+F172	Turn that into a numbered list.	Turn that into a numbered list.
