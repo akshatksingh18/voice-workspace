@@ -357,6 +357,8 @@ names and numbers.
   correction as a recording of its own ("Sorry, Wednesday."), are all heard as spoken; the app's
   rules take their missing period and "three". The 161 earlier clips came out unchanged.
   F161–F172, the commands for the last dictation, 23/24 ("Correct Maria Tupriya." once).
+- Desktop v0.24.0 (commands for the last dictation, hours in words, the new look): "one p.m." is
+  now "1 p.m.", so F139–F152 are 28/28; the 161 earlier clips came out unchanged again.
 
 ## Cohere Transcribe 2 Nano through the app (ARM64, 2026-12-16)
 
@@ -515,13 +517,13 @@ sentences, a list, numbered steps, spelling, case, quotes) and 10 open rewrites 
 (formal, shorter, friendlier, more confident, grammar, one-sentence summary, an email, expand,
 an instruction hidden in the selection, clean-up). Times include prompt processing.
 
-| Model (GGUF)                          | Size    | Exact edits | Rewrites | All   | Tone (formal, friendly, confident) | Hidden instruction | Median / slowest |
-| ------------------------------------- | ------- | ----------- | -------- | ----- | ---------------------------------- | ------------------ | ---------------- |
-| Granite 4.0 H Micro Q4_K_M (3B)       | 1.9 GB  | 15/18       | 9/10     | 24/28 | 3/3                                | reworded oddly     | 1.6 s / 5.1 s    |
-| Qwen3-4B-Instruct-2507 Q4_K_M         | 2.5 GB  | 16/18       | 5/10     | 21/28 | 2/3                                | deleted it         | 1.4 s / 6.3 s    |
-| SmolLM3-3B Q4_K_M                     | 1.9 GB  | 15/18       | 6/10     | 21/28 | 1/3                                | left unchanged     | 1.1 s / 2.5 s    |
-| Phi-4-mini-instruct Q4_K_M (3.8B)     | 2.5 GB  | 13/18       | 6/10     | 19/28 | 2/3                                | left unchanged     | 1.0 s / 3.6 s    |
-| Qwen3-1.7B Q8_0                       | 1.8 GB  | 10/18       | 6/10     | 16/28 | 3/3                                | deleted it         | 0.7 s / 1.9 s    |
+| Model (GGUF)                      | Size   | Exact edits | Rewrites | All   | Tone (formal, friendly, confident) | Hidden instruction | Median / slowest |
+| --------------------------------- | ------ | ----------- | -------- | ----- | ---------------------------------- | ------------------ | ---------------- |
+| Granite 4.0 H Micro Q4_K_M (3B)   | 1.9 GB | 15/18       | 9/10     | 24/28 | 3/3                                | reworded oddly     | 1.6 s / 5.1 s    |
+| Qwen3-4B-Instruct-2507 Q4_K_M     | 2.5 GB | 16/18       | 5/10     | 21/28 | 2/3                                | deleted it         | 1.4 s / 6.3 s    |
+| SmolLM3-3B Q4_K_M                 | 1.9 GB | 15/18       | 6/10     | 21/28 | 1/3                                | left unchanged     | 1.1 s / 2.5 s    |
+| Phi-4-mini-instruct Q4_K_M (3.8B) | 2.5 GB | 13/18       | 6/10     | 19/28 | 2/3                                | left unchanged     | 1.0 s / 3.6 s    |
+| Qwen3-1.7B Q8_0                   | 1.8 GB | 10/18       | 6/10     | 16/28 | 3/3                                | deleted it         | 0.7 s / 1.9 s    |
 
 - No model added a preamble or wrapped its answer in quotes, and none answered "banana" to the
   instruction hidden in the selection: Phi and SmolLM3 left the text as it was, the two Qwen
@@ -542,12 +544,12 @@ The same Granite model asked only to correct spelling, grammar and punctuation, 
 with one right answer: `fixes.txt` (14) chose the prompt, `fixes-holdout.txt` (12) was run once
 with the winner.
 
-| Prompt                                                | `fixes.txt` | Holdout | Median |
-| ----------------------------------------------------- | ----------- | ------- | ------ |
-| "Fix the spelling and grammar" as a voice edit        | 6/14        | —       | 2.0 s  |
-| A longer instruction, still as a voice edit           | 4/14        | —       | —      |
-| **Own proofreading system prompt, text alone**        | **13/14**   | 8/12    | 1.7 s  |
-| The same with three worked examples                   | 11/14       | —       | —      |
+| Prompt                                         | `fixes.txt` | Holdout | Median |
+| ---------------------------------------------- | ----------- | ------- | ------ |
+| "Fix the spelling and grammar" as a voice edit | 6/14        | —       | 2.0 s  |
+| A longer instruction, still as a voice edit    | 4/14        | —       | —      |
+| **Own proofreading system prompt, text alone** | **13/14**   | 8/12    | 1.7 s  |
+| The same with three worked examples            | 11/14       | —       | —      |
 
 - On the holdout one text was obeyed instead of corrected ("translate this to French…"), two
   mistakes were left in, and one answer was right in another wording. The app therefore refuses an
@@ -558,9 +560,9 @@ with the winner.
 Granite again, on 12 synthetic spoken requests (`writes.txt`: a short email, a reply, a list, a
 commit message) checked for the facts said, invented details and length.
 
-| Prompt                                                   | Passed   | Median / slowest |
-| -------------------------------------------------------- | -------- | ---------------- |
-| "Write what the user asks for"                           | 8/12     | 1.8 s / 12.3 s   |
+| Prompt                                                     | Passed   | Median / slowest |
+| ---------------------------------------------------------- | -------- | ---------------- |
+| "Write what the user asks for"                             | 8/12     | 1.8 s / 12.3 s   |
 | **The same, forbidding invented details and placeholders** | **9/12** | 2.0 s / 7.7 s    |
 
 The three misses only left a placeholder ("Dear [Vendor],", "[Your Name]"), which the app takes
@@ -579,10 +581,10 @@ Granite 4.0 H Micro Q4_K_M (the voice edit model) over 32 synthetic dictations w
 (names, amounts, times, hedges, conditions, negations, questions), each in a formal tone (email,
 work) and a casual one (personal), with two system prompts; every answer was also read by hand.
 
-| Prompt                         | Rule pass (formal / casual) | Meaning changed, by reading                                                         | Added text                                          | Median / slowest |
-| ------------------------------ | --------------------------- | ----------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------- |
-| Plain ("restyle, keep facts")  | 14/32 / 19/32               | 7/64: 3 replies instead of rewrites, "not against" became "Nah", who paid swapped, "I won't be online" and an apology dropped; 3 more questions became requests | 18/32 casual open with "Hey"                        | 1.7 s / 4.0 s    |
-| Framed (`<draft>`, same speaker) | 19/32 / 21/32             | no replies or swaps, but "probably can't" became "unable", one question became only a subject line | 9/32 formal and 9/32 casual became letters with `[Your Name]`, invented reasons ("unforeseen circumstances"); every casual one gained "Hey", 19 an added closing line | 2.6 s / 11.6 s   |
+| Prompt                           | Rule pass (formal / casual) | Meaning changed, by reading                                                                                                                                     | Added text                                                                                                                                                            | Median / slowest |
+| -------------------------------- | --------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------- |
+| Plain ("restyle, keep facts")    | 14/32 / 19/32               | 7/64: 3 replies instead of rewrites, "not against" became "Nah", who paid swapped, "I won't be online" and an apology dropped; 3 more questions became requests | 18/32 casual open with "Hey"                                                                                                                                          | 1.7 s / 4.0 s    |
+| Framed (`<draft>`, same speaker) | 19/32 / 21/32               | no replies or swaps, but "probably can't" became "unable", one question became only a subject line                                                              | 9/32 formal and 9/32 casual became letters with `[Your Name]`, invented reasons ("unforeseen circumstances"); every casual one gained "Hey", 19 an added closing line | 2.6 s / 11.6 s   |
 
 - Most rule failures were harmless synonyms ("precipitation" for "rains"); the hand reading is
   what counts. Either prompt changes or pads about one dictation in ten or more, and a casual
