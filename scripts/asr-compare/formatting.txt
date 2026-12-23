@@ -125,3 +125,25 @@ F127	Hello team, the release is ready for testing. Please report any issues by M
 F128	Hi Sam, can you call me when you are free?	Hi Sam, can you call me when you are free?
 F129	Thanks for the update, the build is green.	Thanks for the update, the build is green.
 F130	Good morning everyone, the meeting moved to Thursday. Thank you	Good morning everyone,\n\nThe meeting moved to Thursday.\n\nThank you.
+F131	Hi Sam, let's meet at quarter to two p.m. today. Sorry, quarter to three p.m. today.	Hi Sam, let's meet at quarter to 3 p.m. today.
+F132	Let's meet at two p.m. today. Sorry, three p.m. tomorrow.	Let's meet at 3 p.m. tomorrow.
+F133	Can we move the call to half past two, sorry, quarter past three.	Can we move the call to quarter past 3? || Can we move the call to quarter past three?
+F134	Hi Sam, let's meet at two p.m. Sorry, let's meet at three p.m.	Hi Sam, let's meet at 3 p.m.
+F135	The demo is at two today, sorry, at three.	The demo is at 3 today.
+F136	I am free from two to three p.m., sorry, three to four p.m.	I am free from 3 to 4 p.m.
+F137	Let's meet at two p.m. today. Sorry for the short notice.	Let's meet at 2 p.m. today. Sorry for the short notice.
+F138	We have five chairs. Sorry, six tables are missing.	We have 5 chairs. Sorry, 6 tables are missing. || We have five chairs. Sorry, six tables are missing.
+F139	Let's meet on Tuesday. Sorry, Wednesday.	Let's meet on Wednesday.
+F140	Let's meet on Tuesday at two p.m. Sorry, Wednesday at three p.m.	Let's meet on Wednesday at 3 p.m.
+F141	Let's meet today, sorry, tomorrow.	Let's meet tomorrow.
+F142	Let's meet at two p.m. No, I meant three p.m.	Let's meet at 3 p.m.
+F143	Let's meet at noon. Sorry, one p.m.	Let's meet at 1 p.m.
+F144	Let's meet at two p.m. Actually, let's make it three p.m.	Let's meet at 3 p.m.
+F145	The deadline is March third. Sorry, March fifth.	The deadline is March 5th. || The deadline is March fifth. || The deadline is March 5.
+F146	It costs fifty dollars. No, sixty dollars.	It costs $60. || It costs 60 dollars. || It costs sixty dollars.
+F147	The meeting is in room five, sorry, room six.	The meeting is in room 6. || The meeting is in room six.
+F148	Please send the red one, sorry, the blue one.	Please send the blue one.
+F149	Send the report, I mean, the invoice, to Sam.	Send the invoice to Sam.
+F150	Let's meet on Tuesday. Sorry, Wednesday works better for the team.	Let's meet on Tuesday. Sorry, Wednesday works better for the team.
+F151	I can't come today. Sorry, tomorrow works.	I can't come today. Sorry, tomorrow works.
+F152	I gave it to John. Sorry, Jane.	I gave it to John. Sorry, Jane.

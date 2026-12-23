@@ -347,6 +347,11 @@ names and numbers.
   `55abc7b8` wrote every email as one paragraph; `5d4c4adc` 12/12, formatting 244/254 (the same
   ten misses). The rule matched none of the 160 saved lab outputs or 17,540 book paragraphs. All
   101 lab outputs identical to `55abc7b8`, scores unchanged; medians 1076 / 1162 / 1232 ms.
+- Desktop v0.22.0 (Spoken Corrections: clock times, ranges, the words after a new number): F131–F138
+  added (six corrections, two controls; now 270 clips). v0.21.0 left ten of the 12 correction clips
+  as spoken and garbled the two of F136 ("from 2 to 3 p.m. to 4 p.m."); v0.22.0 16/16. The 161
+  compared lab outputs are identical to the last version. In 17,582 paragraphs of seven books the
+  new rules changed nothing the old ones did not.
 
 ## Cohere Transcribe 2 Nano through the app (ARM64, 2026-12-16)
 
