@@ -369,7 +369,10 @@ names and numbers.
   with 4 of 8 cores kept busy 3,257–4,073 ms and 1,345–1,445 ms. The cleanup model, 24 tokens, two
   rounds of 4: idle 653–839 ms and 657–728 ms; 4 busy cores 1,115–1,855 ms and 739–760 ms. High
   priority was no better than above normal; 8 busy cores were not measured. The app does this
-  since v0.27.0.
+  since v0.27.0. In the app itself with 4 busy cores, the same clip played through the speakers
+  (`early_decode_ms`, three runs each): 1,311–1,386 ms raised, 3,658–3,899 ms held at normal (a
+  queued file was waiting during two of those three). Recognition was over before the dictation was
+  stopped, so the time to the pasted text was not measured.
 
 ## Cohere Transcribe 2 Nano through the app (ARM64, 2026-12-16)
 
