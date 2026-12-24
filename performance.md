@@ -364,6 +364,12 @@ names and numbers.
   1.5 GB of memory with the speech model loaded. v0.26.0 on a bench copy, clicks from the page: the
   bar took all four places, and _Check Before Pasting_ showed one spoken clip twice, took the
   keyboard, and kept the changed text in History after Enter (pasting itself was switched off).
+- Priority of the helpers (ARM64 laptop, plugged in; ranges, not medians). Speech, one synthetic
+  6.8 s clip, one round of 4 runs: idle 1,407–1,707 ms at normal and 1,287–1,354 ms above normal;
+  with 4 of 8 cores kept busy 3,257–4,073 ms and 1,345–1,445 ms. The cleanup model, 24 tokens, two
+  rounds of 4: idle 653–839 ms and 657–728 ms; 4 busy cores 1,115–1,855 ms and 739–760 ms. High
+  priority was no better than above normal; 8 busy cores were not measured. The app does this
+  since v0.27.0.
 
 ## Cohere Transcribe 2 Nano through the app (ARM64, 2026-12-16)
 
