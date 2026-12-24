@@ -663,6 +663,19 @@ the rules leave to Local Cleanup.
   build cleared them on first open, and a note and a History entry deleted in it left nothing.
 - Not covered: anything spoken live, a real call, pasting into other apps.
 
+## Long recordings (ARM64 CPU, v0.31.0 code, 2026-12-24)
+
+The synthetic sentences (E, D and T, both voices) joined into one file, through `--transcribe-file`
+with Parakeet, compared with an earlier build's text for each clip on its own:
+
+| File                                | Time  | Words that differ | Lost or repeated sentences |
+| ----------------------------------- | ----- | ----------------- | -------------------------- |
+| 31.4 min, pauses of 0.4 to 3 s      | 367 s | 1.0% of 3,508     | none                       |
+| 10.8 min, about 0.1 s between clips | 121 s | 1.4% of 1,754     | none                       |
+
+The differences are other spellings of the same sound and number formats, except one short phrase
+misheard in the second file. Not covered: real speech, noise and several speakers.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
