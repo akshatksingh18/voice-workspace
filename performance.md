@@ -676,6 +676,21 @@ with Parakeet, compared with an earlier build's text for each clip on its own:
 The differences are other spellings of the same sound and number formats, except one short phrase
 misheard in the second file. Not covered: real speech, noise and several speakers.
 
+## Restarted thoughts (ARM64 CPU, v0.32.0 code, 2026-12-24)
+
+Eight synthetic sentences in two voices, with a pause of 0.3 and of 1 s before the restart (32
+clips), through `--transcribe-file` with Parakeet, before and after the rule:
+
+| Clips                                                     | v0.31.0's rules  | v0.32.0       |
+| --------------------------------------------------------- | ---------------- | ------------- |
+| "… something like, so I'm …", "going to the, we're …"     | 0 of 8 restarted | 8 of 8        |
+| "I think we should, I think we could", "I think, I think" | 2 of 8           | 8 of 8        |
+| "Let's meet at the, let's meet in the lobby"              | 4 of 4           | 4 of 4        |
+| Said on purpose (two requests, "I want to eat and I …")   | 12 of 12 kept    | 12 of 12 kept |
+
+The rule changes nothing more than before in 119,156 sentences of 14 public-domain books and in
+4,052 saved lab output sentences. Messy clips M27–M30 cover it. Not covered: live speech.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the

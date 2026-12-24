@@ -24,3 +24,7 @@ M23	let me know if you have any questions	Let me know if you have any questions.
 M24	is the meeting still on for today or did it get moved	Is the meeting still on for today, or did it get moved? || Is the meeting still on for today or did it get moved?
 M25	thanks for your help I really appreciate it	Thanks for your help. I really appreciate it. || Thanks for your help, I really appreciate it.
 M26	the demo went well the client wants a proposal by next week	The demo went well. The client wants a proposal by next week.
+M27	so I am looking for something like so I'm looking for a pattern where the colors repeat	So I'm looking for a pattern where the colors repeat.
+M28	we are going to the we're going to the beach on Sunday	We're going to the beach on Sunday.
+M29	I think I think we should leave now	I think we should leave now.
+M30	I want to eat and I want to sleep	I want to eat and I want to sleep. || I want to eat, and I want to sleep.

@@ -27,6 +27,8 @@ sentences; nothing is uploaded.
    Test microphone and speak). Dictate a sentence, click elsewhere in Notepad, press Alt+Shift+Z.
    Add a Word Replacement for a word the app gets wrong (your name), then say it. Search History
    for a word just dictated. Note the result of each in the chat.
+   Then say C01, C03 and C06 from [test-cases.md](test-cases.md), each in one hold (Spoken
+   Corrections on), and note whether each came out as listed.
 5. **Finish.** Paste the page's summary into the chat. It holds fixture IDs, counts and failed
    check names, no transcript. The agent runs the `measure-latency.ps1` command on its first line
    and records aggregate results in performance.md.
