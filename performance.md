@@ -359,6 +359,11 @@ names and numbers.
   F161–F172, the commands for the last dictation, 23/24 ("Correct Maria Tupriya." once).
 - Desktop v0.24.0 (commands for the last dictation, hours in words, the new look): "one p.m." is
   now "1 p.m.", so F139–F152 are 28/28; the 161 earlier clips came out unchanged again.
+- Desktop v0.25.0 idle with the bar on screen (ARM64 laptop, installed app, one minute): 0.45 s of
+  processor time for the app and 0.80 s with its web pages, about 1.3% of one core; 1.1 GB and
+  1.5 GB of memory with the speech model loaded. v0.26.0 on a bench copy, clicks from the page: the
+  bar took all four places, and _Check Before Pasting_ showed one spoken clip twice, took the
+  keyboard, and kept the changed text in History after Enter (pasting itself was switched off).
 
 ## Cohere Transcribe 2 Nano through the app (ARM64, 2026-12-16)
 
