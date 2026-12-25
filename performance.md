@@ -691,6 +691,39 @@ clips), through `--transcribe-file` with Parakeet, before and after the rule:
 The rule changes nothing more than before in 119,156 sentences of 14 public-domain books and in
 4,052 saved lab output sentences. Messy clips M27–M30 cover it. Not covered: live speech.
 
+## First spoken pass of the acceptance sentences (ARM64 CPU, v0.32.0, 2026-12-24)
+
+E01–E12, T04, T06, T07, C01, C03, C06 and one restarted thought (19 lines), read once each into a
+chat box with the laptop's own microphone, plugged in, Parakeet with early phrases:
+
+- **Meaning right: 14 of 19.** E04 ("you" for "we") and E06 ("deploy it") read the same through
+  Whisper Small and Turbo and Cohere Nano, so they were most likely spoken that way. Three misses
+  are the app's: E05 ("asking this, I have to" for "asking this app to"), E12 (HTTP 429 as "for
+  29": a pause inside the number split it between two early phrases; the whole recording reads
+  right) and C03 (no mark around "I mean", so the correction stayed). E10's FastAPI was written
+  "fast API", a spelling miss. C01, C06 and the restarted thought came out right.
+- **Release to paste (20 dictations of 3–8 s):** median 1,246 ms, 887–1,525 ms; above the
+  one-second target. Recognition is most of it.
+- **The same recordings, Cohere Nano, whole:** E05, E10 and E12 right, median 688 ms against
+  Parakeet's 980 ms live, but it wrote stumbles as spoken ("pl planning", "two two thousand").
+- **After it** (app ROADMAP, Iteration 127): E12's split number, C03 and E10 are fixed in code;
+  E05 is a recognition error and stays. Not covered yet: three repeats, silence, Escape,
+  clipboard and focus checks, and a 30-second paragraph.
+
+## Sentences cut at a pause (ARM64 CPU, v0.32.0, 2026-12-24)
+
+Sixteen made-up sentences read by two Windows voices with a 1.1 s pause inside, cut where early
+phrases would cut them, each half and the whole read with Parakeet:
+
+- **Every whole reading was right**, "PostgreSQL" and "2.1, not 2.0" included. (The filler "um"
+  stayed, as filler removal was off.)
+- **Halves:** 14 of 16 first halves ended in a full stop the speaker did not make ("has moved
+  to."), the other 2 in a comma; joined as text they would paste that stop in mid-sentence or a
+  wrong capital after the comma.
+- **The rule** (app ROADMAP, Iteration 128) reads both sides as one piece when the first ends in a
+  comma or a word that leads on, or the second plainly continues it. It notices 14 of the 16; one
+  needs no joining, and one ("Post … gres") is missed. Not covered: live speech.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
