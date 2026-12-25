@@ -707,7 +707,8 @@ chat box with the laptop's own microphone, plugged in, Parakeet with early phras
 - **The same recordings, Cohere Nano, whole:** E05, E10 and E12 right, median 688 ms against
   Parakeet's 980 ms live, but it wrote stumbles as spoken ("pl planning", "two two thousand").
 - **After it** (app ROADMAP, Iteration 127): E12's split number, C03 and E10 are fixed in code;
-  E05 is a recognition error and stays. Not covered yet: three repeats, silence, Escape,
+  E05 is a recognition error and stays. The v0.33.0 build reads the same recordings
+  right in 18 of 19. Not covered yet: three repeats, silence, Escape,
   clipboard and focus checks, and a 30-second paragraph.
 
 ## Sentences cut at a pause (ARM64 CPU, v0.32.0, 2026-12-24)

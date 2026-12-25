@@ -67,16 +67,16 @@ laptop's Snapdragon has no use for it, and the cleanup experiment stays off.
 That first `runtime/cleanup/` and the zip are parked in `%LOCALAPPDATA%\ai-cleanup\phase3-holding\`;
 the current `runtime/cleanup/` holds the 2026-12-15 bake-off files (below).
 
-`runtime/desktop/` holds GitHub Release **v0.32.0** (`voice-workspace-desktop` commit
-`5d69f1d1`; v0.31.0 plus restarted thoughts that keep only the restart),
+`runtime/desktop/` holds GitHub Release **v0.33.0** (`voice-workspace-desktop` commit
+`d5b07273`; v0.32.0 plus more self-corrections and spoken commands),
 its provenance verified, installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice-workspace.exe`
-(SHA-256 `a5eb077e226e3254ee8f9b0fde88633b10f55e24074089e2bb6cb05b0b18d5be`), eight ARM64
+(SHA-256 `832d037be5f0734187ee0dd9450d83e9741338613681714f2581ee5b5ddbc918`), eight ARM64
 VC++ DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and `SHA256SUMS.txt`. Starts cleanly with no errors
 or warnings; v0.13.0's first start migrated the database to version 2 (the meeting tables) and
 added the Voice Edit shortcut. No `ggml*`/`transcribe` DLLs.
 
-Rollbacks, newest first: v0.31.0, v0.30.0, v0.29.0, v0.28.0, v0.27.0, v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0, v0.21.0, v0.20.0, v0.18.0, v0.17.0, v0.16.0, v0.15.0, v0.14.0, v0.13.3, v0.13.2, v0.13.1, v0.13.0, v0.12.4, v0.12.3, v0.12.2, v0.12.0, v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
+Rollbacks, newest first: v0.32.0, v0.31.0, v0.30.0, v0.29.0, v0.28.0, v0.27.0, v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0, v0.21.0, v0.20.0, v0.18.0, v0.17.0, v0.16.0, v0.15.0, v0.14.0, v0.13.3, v0.13.2, v0.13.1, v0.13.0, v0.12.4, v0.12.3, v0.12.2, v0.12.0, v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
 the holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
 rows) until emptied:
 
