@@ -748,7 +748,11 @@ six voices talking behind it. "Hey Juno", considered first, had the same kind of
 - In 123,208 ordinary written sentences neither phrase occurs.
 - Reading one 1.9 s piece takes 0.4–0.5 s once the model is warm. A listener would pay that every
   time somebody starts to speak, so a video or a call nearby is the costly case.
-- Not measured: real voices (the Windows voices guess how "Bhoji" is said), a real room, processor and
+- In a test copy of the app, clips played at under half volume through the laptop's speakers into its own microphone
+  (one try each): "Hey Bhoji, set a timer for ten minutes" and "Hey Bhoji" alone woke it, "Hey buddy, what time is it?" and "you know the timer is
+  still running" did not. The microphone opened in 0.35 s.
+- Processor use in a quiet room, over 40 s each: 0.5 % of one core with the listener off, 2.6 % with it on.
+- Not measured: real voices (the Windows voices guess how "Bhoji" is said), a room with people talking,
   battery use over an hour.
 
 ## Same-recording technical/punctuation comparison
