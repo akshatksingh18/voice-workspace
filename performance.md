@@ -725,6 +725,32 @@ phrases would cut them, each half and the whole read with Parakeet:
   comma or a word that leads on, or the second plainly continues it. It notices 14 of the 16; one
   needs no joining, and one ("Post … gres") is missed. Not covered: live speech.
 
+## Wake phrase "Hey Bhoji": can the speech model tell it apart? (ARM64 CPU, 2026-12-25)
+
+The dictation model (Parakeet Unified) read synthetic clips from three Windows voices: 8 sentences with
+the phrase at three speeds and 18 look-alikes at two. A wake is a text that starts with "Hey" and one of
+the ways the model writes the name: "Boji", "Poji", "Hoji", sometimes in one word ("Heboji"). "First 1.6 s"
+is what a listener would check when somebody starts to speak. The noisy runs are part of the set with
+six voices talking behind it. "Hey Juno", considered first, had the same kind of set with its own look-alikes
+("hey, you know", "Hey Junior", "Hey, June").
+
+| Clips                        | "Hey Bhoji" missed | False wakes | "Hey Juno" missed | False wakes |
+| ---------------------------- | ------------------ | ----------- | ----------------- | ----------- |
+| Whole sentence               | 1 of 72            | 5 of 108    | 1 of 72           | 0 of 108    |
+| First 1.6 s                  | 0 of 72            | 3 of 108    | 0 of 72           | 0 of 108    |
+| First 1.6 s, voices at 10 dB | 9 of 36            | 0 of 30     | 1 of 36           | 0 of 30     |
+| First 1.6 s, voices at 5 dB  | 18 of 36           | 0 of 30     | 6 of 36           | 0 of 30     |
+
+- Every false wake was "Hey Joji", which the model writes "Hey Hoji". "Hey buddy", "Hey Bobby", "Hey
+  Bodhi", "Hey, bogey", "Hey Bowie", "Hey Georgie" and "hey, you know" never woke it.
+- In a quiet room no new model is needed. With people talking close by, "Hey Bhoji" is missed far more
+  often than "Hey Juno", because the model does not know the word. A miss does nothing.
+- In 123,208 ordinary written sentences neither phrase occurs.
+- Reading one 1.9 s piece takes 0.4–0.5 s once the model is warm. A listener would pay that every
+  time somebody starts to speak, so a video or a call nearby is the costly case.
+- Not measured: real voices (the Windows voices guess how "Bhoji" is said), a real room, processor and
+  battery use over an hour.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
