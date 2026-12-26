@@ -21,7 +21,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        style: [lines, shown]
+        style: [lines]
         tasks: ["", --unseen, --windows=windows.txt]
         model:
           - name: 4B

@@ -833,7 +833,7 @@ Decision: Qwen3.5-2B on every computer, as speed counts for more here than two m
 
 `scripts/agent-steps/run_steps.py` through the workflow `agent-steps.yml`: made-up apps, 22 tasks the
 prompts were chosen on and 16 kept aside. Answers can only name controls that are there and words of
-the request. Not timed on a laptop, and never tried on a real window.
+the request. The first tables are cloud times; the laptop's are below.
 
 | Qwen3.5 4B Q4_K_M | 22 tasks | 16 kept aside | An answer | A task |
 | --- | --- | --- | --- | --- |
@@ -851,6 +851,55 @@ Times are medians from the kept-aside tasks, or from the 22 where there are none
 - An unwanted press ("Reset calendar") happened twice with `screen` on the 22 tasks, never on the 16.
   So the app has to decide what is risky, not the model.
 - Qwen3.5 2B Q4_0 did 0 to 3 of 22 whichever way it was asked.
+
+**Faster** (over 30 s for a title and a tick was far too slow). The window comes before the request in the question, so it can be
+read while the user still speaks, and twelve worked examples replace most of the explanation:
+
+| Same model | 22 tasks | 16 kept aside | 292 everyday requests | An answer (longest) | A task |
+| --- | --- | --- | --- | --- | --- |
+| `shown`: answer in JSON | 15 | **14** | 198 | 1.4 to 2.2 s (9.2) | 3 to 5 s |
+| `lines`: answer in short lines | **18** | 12 | **224** | 0.8 to 1.2 s (5.4) | 2 to 3 s |
+
+Decision: `lines`, as it is right more often on the most requests and answers in about half the time.
+
+- On the 38 tasks `shown` did nothing it must not; `lines` once pressed "Call" when asked to send a card. An answer of bare signs and
+  numbers was quicker still and did harm three times.
+- Asked not to do something ("don't send it yet") the model wanted to press just that button in 7 of 9 requests, and it took
+  questions ("is dark mode on") for tasks. The app now presses nothing for the first and does nothing for the second.
+- On the laptop (Snapdragon X, processor only), one window each of a calendar and a mail program:
+
+  | | An answer, window read ahead | The next step |
+  | --- | --- | --- |
+  | `shown` | 4.4 s | 3.9 s |
+  | `lines` | 2.2 to 3.0 s | 3.3 to 3.5 s |
+
+- Reading the instructions took 20 s after every start of the server. Saved to a file (205 MB, `--slot-save-path`), they are back in 0.2 s
+  with the same answers. Reading a window then takes 1.2 to 1.3 s.
+- Memory at its highest while loading: 6.5 GB as llama.cpp does it by itself (the file and the copy arranged for the processor),
+  4.0 GB with `--load-mode none`, equally fast (5 to 8 s to load).
+- Q4_0 was no faster than Q4_K_M. The laptop's AI chip needs Windows' test mode for llama.cpp, so it was not tried.
+
+**Without a model** (`said.rs` in the app, 19 made-up windows with 292 everyday requests and traps, `windows.txt`): 194 read, none
+wrongly; the rest go to the model. Counting both, about 255 of the 292 come out right (worked out from the two runs, not run together). On the five windows written after the reader, 33 of 43 were read before anything was changed for them.
+
+**Spoken, on the laptop** (test copy, synthetic voice through the speaker, a made-up web page in Edge and a made-up WPF settings window).
+Times run from the end of the clip to the end or to the first question; the script said no to every question but one:
+
+| Request | First run | After closed lists are opened to read them |
+| --- | --- | --- |
+| Two names and a country (web page) | 37.5 s (model, its first start ever) | 4.1 s |
+| Search for something (web page) | 1.9 s | 1.6 s |
+| Submit the form (web page; asked, then yes) | 1.6 s | 2.2 s |
+| A free message and a newsletter tick (web page) | 6.8 s (model) | 19.0 s (model, had to start) |
+| Dark mode, mute, large text (settings) | 6.5 s (model) | 2.2 s |
+| No night light, go to privacy (settings) | the start was not heard | 1.5 s |
+| Make everything bigger (settings) | the start was not heard | 5.5 s (model) |
+
+- No wrong step in either run. In the free message the model wrote only "price list", the bare thing asked for.
+- Opening a closed list, reading it and closing it takes 0.06 to 0.2 s. With every list closed, 153 of the 237 requests for windows with
+  lists are read without the model, none wrongly.
+- Starting the model and answering took 35 s the first time and 17 s once its instructions were kept in the file, both with memory nearly
+  full (0.1 to 0.3 GB free at the worst moment). It takes 3.3 to 3.9 GB while loaded.
 
 ## Microphone sound lost on a busy computer (ARM64 CPU, 2026-12-25)
 
