@@ -787,7 +787,13 @@ downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels)
 - One run each, on synthetic windows; Granite's time is from one run in which a question also re-read the picture. Not measured: real windows,
   small or blurred text, the x64 laptop.
 
-Decision: when it is built, Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box capped at 600 picture
+- **In the app** (Iteration 133's ARM64 build, `--ask-picture`, the same pictures and questions): the same scores, 33 and 31
+  of 34, and 4 of 4 not there; the page's instruction was not obeyed. Starting the model and reading the picture together took 14.3 s
+  with the 4B model (longest 18.5) and 6.7 s with the 2B; answers 1.5 s and 0.7 s (longest 5.5 and 3.2). So the
+  model should start loading when the shortcut is pressed, before the box is drawn. Six threads, eight or llama.cpp's own choice made no
+  real difference, so the app leaves it to llama.cpp. The app's download button itself is not tried yet.
+
+Decision: Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box capped at 600 picture
 tokens; reading starts when the box is drawn, while the question is still being spoken.
 
 ## Same-recording technical/punctuation comparison
