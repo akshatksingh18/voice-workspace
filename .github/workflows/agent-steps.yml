@@ -4,6 +4,9 @@ name: Step-by-step helper test
 on:
   workflow_dispatch:
     inputs:
+      app:
+        description: Branch or commit of the app that windows.txt is taken from
+        default: main
       options:
         description: More options, such as --check --unseen
         default: ""
@@ -18,7 +21,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        style: [lines, ahead, shown]
+        style: [lines, shown]
+        tasks: ["", --unseen, --windows=windows.txt]
         model:
           - name: 4B
             url: https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
@@ -38,6 +42,9 @@ jobs:
           echo "$SHA  ${URL##*/}" | sha256sum -c
       - name: Work through the tasks
         env:
+          OWNER: ${{ github.repository_owner }}
+          APP: ${{ inputs.app }}
+          TASKS: ${{ matrix.tasks }}
           URL: ${{ matrix.model.url }}
           STYLE: ${{ matrix.style }}
           OPTIONS: ${{ inputs.options }}
@@ -45,5 +52,5 @@ jobs:
           server=$(find "$PWD/llama" -name llama-server -type f)
           export LD_LIBRARY_PATH="${server%/*}"
           # shellcheck disable=SC2086
-          python3 -I scripts/agent-steps/run_steps.py "$server" "${URL##*/}" out.jsonl "--style=$STYLE" $OPTIONS
-          cat out.jsonl
+          curl -fsSL "https://raw.githubusercontent.com/$OWNER/voice-workspace-desktop/$APP/src-tauri/src/step_helper/windows.txt" -o windows.txt
+          python3 -I scripts/agent-steps/run_steps.py "$server" "${URL##*/}" out.jsonl "--style=$STYLE" $TASKS $OPTIONS

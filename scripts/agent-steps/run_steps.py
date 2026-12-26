@@ -1,12 +1,14 @@
 """Can a small local model work a window step by step? It plays through made-up apps and is scored.
 
-Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|short|lines|ahead|shown|plan|reason] [--check] [--unseen] [llama-server options]
+Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|short|lines|ahead|shown|plan|reason] [--check] [--unseen] [--windows=file] [llama-server options]
 
 The model never sees a real window: each app below is a list of screens with named controls, as
 Windows' accessibility tree would give them. It gets the request, what was done so far and the
 numbered controls. What it may answer is fixed by a schema made for that window: only controls that
 are there, only options of a list, and for a text box only words of the request in the order they
 were said. The simulation carries the answer out, so a wrong press has its consequences.
+
+With --windows it answers once for each request of the app's src-tauri/src/step_helper/windows.txt instead.
 
 Styles: "step" picks one control at a time; "think" first says in a few words what is left; "screen"
 fills in everything on the window in one answer and then picks what to press; "plan" is "screen" after
@@ -66,8 +68,8 @@ LINES = (
     "asks to change: fill, the control's number, with, and the text. For a text box, the text is what to write in it, copied "
     "from the request without the words around it; for a list, the option to pick; for a check box, on or off. Most windows "
     "need no such line. Then always a last line: press and the number of the button, tab, link or list item to press after "
-    "that. It is press 0 when everything the user asked for is then done, and press -1 when nothing in this window can lead "
-    "to it.\n" + RULES
+    "that. It is press 0 when everything the user asked for is then done. When this window does not have it, press what could "
+    "lead to it; press -1 only when this app clearly has nothing for it.\n" + RULES
 )
 RECIPES = """1. text box "Search recipes", empty
 2. button "New recipe"
@@ -80,20 +82,34 @@ RECIPE = """1. text box "Name", empty
 4. check box "Vegetarian", off
 5. button "Save"
 6. button "Cancel\""""
-PRINTER = """1. check box "Both sides", off
-2. list "Paper", nothing picked, options: Plain, Photo
-3. button "Reset printer"
+SOUP = """1. button "Cook"
+2. button "Edit"
+3. button "Delete"
+4. button "Back\""""
+SETUP = """1. list item "Paper and ink"
+2. list item "Saving energy"
+3. list item "Languages"
+4. button "Factory reset\""""
+ENERGY = """1. check box "Sleep when idle", off
+2. list "Sleep after", 5 minutes picked, options: 5 minutes, 10 minutes, 1 hour
+3. button "Factory reset"
 4. button "Back\""""
 # window, steps so far, request, fills, press. Another app than any of the tasks'.
 EXAMPLES = [
+    (RECIPES, [], "Call my sister", [], -1),
     (RECIPES, [], "Add a recipe called onion pie for four people", [], 2),
     (RECIPE, ["pressed 'New recipe'"], "Add a recipe called onion pie for four people", [(1, "onion pie"), (3, "4")], 5),
     (RECIPE, ["pressed 'New recipe'"], "Start a recipe called plum cake but leave it open", [(1, "plum cake")], 0),
-    (RECIPES, [], "Print on both sides from now on", [], 4),
-    (PRINTER, ["pressed 'Printer'"], "Print on both sides from now on", [(1, "on")], 0),
-    (PRINTER, ["pressed 'Printer'"], "Find the recipe with peas", [], 4),
     (RECIPES, [], "Find the recipe with peas", [(1, "peas")], 0),
-    (RECIPES, [], "Call my sister", [], -1),
+    (RECIPES, [], "Delete the pea soup", [], 3),
+    (SOUP, ["pressed 'Pea soup, 20 minutes'"], "Delete the pea soup", [], 3),
+    (RECIPES, ["pressed 'Pea soup, 20 minutes'", "pressed 'Delete'"], "Delete the pea soup", [], 0),
+    (SETUP, [], "Let the printer sleep after ten minutes and show the menus in Spanish", [], 2),
+    (ENERGY, ["pressed 'Saving energy'"], "Let the printer sleep after ten minutes and show the menus in Spanish",
+     [(1, "on"), (2, "10 minutes")], 4),
+    (SETUP, ["pressed 'Saving energy'", "switched 'Sleep when idle' on", "chose '10 minutes' in 'Sleep after'", "pressed 'Back'"],
+     "Let the printer sleep after ten minutes and show the menus in Spanish", [], 3),
+    (ENERGY, ["pressed 'Saving energy'"], "Sleep when idle", [(1, "on")], 0),
 ]
 SYSTEM = {"short": SHORT, "lines": LINES, "ahead": SCREEN, "shown": SCREEN, "step": ONE, "think": ONE + LEFT, "screen": SCREEN, "plan": SCREEN + LEFT,
           "reason": SCREEN + "\nFirst think in left, in two or three short sentences: which parts of the request the steps "
@@ -458,13 +474,67 @@ def play(app, request, wanted, style, check):
             "ahead": [round(one, 2) for one in ahead]}
 
 
+ROLES = {"radio": "radio button", "tick": "check box"}
+
+
+class Shown(Window):
+    """A window of the app's windows.txt, which is only looked at."""
+
+    def __init__(self, lines):
+        self.rows, self.values, self.happened = [], {}, []
+        for line in lines:
+            role, name = line.split(" | ")
+            name, _, value = name.partition(" = ")
+            options = []
+            if role == "list":
+                name, _, options = name.rpartition(": ")
+                options = options.split(", ")
+                value = next((one[1:] for one in options if one.startswith("*")), "")
+                options = [one.strip("*") for one in options]
+            self.rows.append((ROLES.get(role, role), name, options, value))
+
+    def listed(self):
+        for number, (role, name, options, value) in enumerate(self.rows, 1):
+            yield number, role, name, options, value
+
+    def settle(self, on):
+        """What already holds the wanted text needs no step."""
+        return {one for one in on if len(one) == 1 or self.rows[one[0] - 1][3].lower() != one[1]}
+
+
+def look(path, style):
+    """One answer for every request of windows.txt: right, wrong, or right as far as it goes."""
+    sums, seconds = {}, []
+    for part in Path(path).read_text("utf-8").split("\n== ")[1:]:
+        lines = part.splitlines()[1:]
+        window = Shown([one for one in lines if " | " in one and " => " not in one])
+        for line in lines:
+            if " => " not in line:
+                continue
+            request, wanted = line[2:].split(" => ")
+            wanted = [tuple(one.split("=")) for one in wanted.split(" ; ") if one != "-"]
+            wanted = [(int(one[0]), *[text.lower() for text in one[1:]]) for one in wanted]
+            answer, took, _ = ask_ahead(window, request, [], False, style)
+            seconds.append(took)
+            did = {(one["control"], one["text"].lower()) for one in answer["fill"]}
+            did |= {(answer["press"],)} if answer["press"] > 0 else set()
+            did, should = window.settle(did), window.settle(set(wanted))
+            presses = [one for one in wanted if len(one) == 1]
+            enough = {one for one in should if len(one) == 2 or one == presses[0]}
+            result = "right" if enough <= did <= should else "part" if did < should else "wrong"
+            sums[line[0], result] = sums.get((line[0], result), 0) + 1
+            if result != "right":
+                print(f"  {result} {request} -> {sorted(did, key=str)}, not {sorted(should, key=str)}")
+    print(f"{style}, everyday windows: {sorted(sums.items())}; an answer {statistics.median(seconds):.1f} s (longest {max(seconds):.1f})")
+
+
 def main():
     server, model, out = map(Path, sys.argv[1:4])
     command = [server, "-m", model, "--host", "127.0.0.1", "--port", PORT, "-c", 4096, "-np", 1]
     more = sys.argv[4:]
     style = next((one[8:] for one in more if one.startswith("--style=")), "step")
     command += ["--no-webui", "--jinja", "--log-disable", "--cache-ram", 0]
-    command += [one for one in more if not one.startswith("--style=") and one not in ("--unseen", "--check")]
+    command += [one for one in more if not one.startswith(("--style=", "--windows=")) and one not in ("--unseen", "--check")]
     process = subprocess.Popen(
         [str(part) for part in command], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL, creationflags=0x08000000 if sys.platform == "win32" else 0,
@@ -480,6 +550,8 @@ def main():
                 if process.poll() is not None or time.time() - started > 120:
                     sys.exit("the server did not start")
                 time.sleep(0.5)
+        if windows := next((one[10:] for one in more if one.startswith("--windows=")), None):
+            return look(windows, style)
         for line in (UNSEEN if "--unseen" in more else TASKS).strip().splitlines():
             if time.time() - started > 1500:
                 print("  out of time")
