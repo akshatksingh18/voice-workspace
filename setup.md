@@ -67,16 +67,16 @@ laptop's Snapdragon has no use for it, and the cleanup experiment stays off.
 That first `runtime/cleanup/` and the zip are parked in `%LOCALAPPDATA%\ai-cleanup\phase3-holding\`;
 the current `runtime/cleanup/` holds the 2026-12-15 bake-off files (below).
 
-`runtime/desktop/` holds GitHub Release **v0.34.0** (`voice-workspace-desktop` commit
-`84a9e314`; v0.33.0 plus more spoken commands, "Hey Bhoji" and no sound lost on a busy computer),
+`runtime/desktop/` holds GitHub Release **v0.35.0** (`voice-workspace-desktop` commit
+`628dd49c`; v0.34.0 plus questions about the screen and the notch),
 its provenance verified, installed with `scripts/install-desktop.ps1`: the unsigned CPU-only ARM64 `voice-workspace.exe`
-(SHA-256 `02044c9436ebbc5c2db3d56684117e117c8b2a09d9828ee4fa86ccec73e3cb88`), eight ARM64
+(SHA-256 `c1fa684cd29fea8aa8b626a853446fa3aba2031d7a34c941986db29203429dce`), eight ARM64
 VC++ DLLs and `resources/` (tray icons and the `silero-vad-v6.2-F32.gguf` voice detector
 the new engine needs), with `VERSION.txt` and `SHA256SUMS.txt`. Starts cleanly with no errors
 or warnings; v0.13.0's first start migrated the database to version 2 (the meeting tables) and
 added the Voice Edit shortcut. No `ggml*`/`transcribe` DLLs.
 
-Rollbacks, newest first: v0.33.0, v0.32.0, v0.31.0, v0.30.0, v0.29.0, v0.28.0, v0.27.0, v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0, v0.21.0, v0.20.0, v0.18.0, v0.17.0, v0.16.0, v0.15.0, v0.14.0, v0.13.3, v0.13.2, v0.13.1, v0.13.0, v0.12.4, v0.12.3, v0.12.2, v0.12.0, v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
+Rollbacks, newest first: v0.34.0, v0.33.0, v0.32.0, v0.31.0, v0.30.0, v0.29.0, v0.28.0, v0.27.0, v0.26.0, v0.25.0, v0.24.0, v0.23.0, v0.22.0, v0.21.0, v0.20.0, v0.18.0, v0.17.0, v0.16.0, v0.15.0, v0.14.0, v0.13.3, v0.13.2, v0.13.1, v0.13.0, v0.12.4, v0.12.3, v0.12.2, v0.12.0, v0.11.1, v0.11.0 and v0.10.0 with settings in `runtime/desktop/rollback-*/`, then
 the holding folder ([.claude/tools/CLAUDE.md](../../.claude/tools/CLAUDE.md); `restore-list.tsv`
 rows) until emptied:
 

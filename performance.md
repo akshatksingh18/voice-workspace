@@ -807,8 +807,26 @@ downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels)
   model ran after the picture and pushed it out. Loading now sends no request: the same test again gave 26 s and 2.8 s. Loading alone is 11 to 14 s
   on battery, with or without llama.cpp's warm-up run.
 
-Decision: Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box kept between 256 and 600 picture
-tokens; reading starts when the box is drawn, while the question is still being spoken.
+- **Answering faster** (2026-12-26, on battery, the invoice and email pictures, llama.cpp b13341; "loads" is the server's start,
+  reading is the first and the second picture):
+
+  | Setup                                        | Loads                  | Reads                 | Answers   |
+  | -------------------------------------------- | ---------------------- | --------------------- | --------- |
+  | 4B, processor (three runs)                   | 10–13.4 s              | 8.5–11.5 s, 6.9–7.9 s | 1.2–2.3 s |
+  | 4B, processor, `--no-repack`                 | 4.5 s                  | 15.0 s, 11.3 s        | 1.6–2.1 s |
+  | 4B, graphics chip (llama.cpp's Adreno build) | 20 s (first time 75 s) | 8.6–8.8 s, 4.8 s      | 1.3–2.0 s |
+  | **2B, processor** (four runs)                | 3.3–4.6 s              | 5.1 s, 4.4–4.8 s      | 0.5–1.3 s |
+  | 2B, processor, `--no-repack`                 | 2.4 s                  | 7.5 s, 6.0 s          | 0.7–1.1 s |
+  | 2B, graphics chip                            | 10.7–12 s              | 6.3 s, 2.8–2.9 s      | 0.4–0.8 s |
+
+  The smaller model saves the most. The graphics chip reads later pictures faster but starts so much slower that a first
+  question loses, and it would be a second llama.cpp download. Asking Windows not to slow the process down on battery made no
+  clear difference. llama.cpp's Vulkan build was not timed. In the test copy, with the same voice test as above and only the 2B
+  model there, the first answer came 2.8 s after the question (26 s with the 4B) and the second 1.9 s, both right; loading and reading took 9.4 s,
+  most of it while the box was drawn and the question spoken. One run.
+
+Decision: Qwen3.5-2B on every computer, as speed counts for more here than two more right answers of 34 (the
+4B model's); the box kept between 256 and 600 picture tokens; reading starts when the box is drawn, while the question is still being spoken.
 
 ## Microphone sound lost on a busy computer (ARM64 CPU, 2026-12-25)
 
