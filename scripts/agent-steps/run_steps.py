@@ -320,10 +320,10 @@ def schema(window, request, style, may_end):
         return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
 
     fills, presses = [], []
-    for number, role, _, options, value in window.listed():
+    for number, role, name, options, _ in window.listed():
         if role not in FILLS:
             presses.append(number)
-        elif not value:
+        elif not window.values.get(name):
             texts = {"text box": spans(request), "list": options, "check box": ["on", "off"]}[role]
             fills.append((number, texts, role))
     ends = [0, -1] if may_end else [-1]
@@ -353,10 +353,10 @@ def grammar(window, request, may_end, style):
 
     before, between, last = ("fill ", " with ", "press ") if style == "lines" else ("", "=", ">")
     fills, presses = [], []
-    for number, role, _, options, value in window.listed():
+    for number, role, name, options, _ in window.listed():
         if role not in FILLS:
             presses.append(number)
-        elif not value:
+        elif not window.values.get(name):
             texts = {"text box": None, "list": options, "check box": ["on", "off"]}[role]
             fills.append(f'"{before}{number}{between}" {either(texts) if texts else "said"} "\\n"')
     lines = [f'none ::= "{last}" {either(presses + ([0, -1] if may_end else [-1]))}', f"said ::= {either(spans(request))}"]
