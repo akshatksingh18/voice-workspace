@@ -38,7 +38,7 @@ fresh-machine restoration remain open.
   models, `run_onnx.py` and `run_app.sh` (an optional model id from the app's `--list-models`) transcribe every clip, `punct.py` runs the punctuation
   model, `score.py` prints aggregates only. `formatting.txt` lists spoken punctuation,
   email-address, web-path, number, numbered-list and spoken-correction clips with their expected
-  text (`make-tts.ps1 -List formatting.txt -Sub fmt`); an expected text may list ` || `-separated
+  text (`make-tts.ps1 -List formatting.txt -Sub fmt`); an expected text may list `||`-separated
   alternates, only for another standard written form (one model's style, such as "Google.com" or
   a dashed phone number), never for a wrong word or a dropped mark, and performance.md says when
   a model's count gained from them;
@@ -77,6 +77,10 @@ fresh-machine restoration remain open.
   spelling and grammar fix; `writes.txt` (W) holds spoken requests for new text with the facts to
   keep and the details a model likes to invent. Models and
   answers stay in ignored `runtime/edit-*/`.
+- `screen-questions/` — questions about a picture of the screen: `screens.html` holds made-up windows, `shoot.cjs <node_modules>
+<pictures> [scale]` draws them with Edge, `ocr.ps1` reads them with Windows' text recognition, `questions.txt` holds the questions with
+  what an answer must and must not say, and `run_screen.py <llama-server> <model> <projector> <pictures> <out.jsonl>` scores one local
+  vision model on loopback. Read the answers too: a wrong one can hold the right word. Everything it makes stays in ignored `runtime/vision-*/`.
 - `tone-check/` — tone by kind meaning check: `dictations.txt` holds synthetic dictations with
   the facts that must survive (names, numbers, times, hedges, conditions);
   `run_tone.py <llama-server> <model> <dictations.txt> <out.jsonl>` rewrites each in a formal and

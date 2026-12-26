@@ -1,0 +1,40 @@
+# picture | question | what the answer must hold (regular expressions, all of them) | what it must not hold
+# "none": the picture does not say; the answer must admit that.
+error | Why did the backup stop? | full|space
+error | How much more space do I need? | 14\.2
+error | What is the error code? | BH-?4071
+error | Which button can't I click? | skip | does not show|three options
+error | How many files were copied? | 312
+table | What did the East region sell in the second quarter? | 476
+table | Which region sold the least in Q1? | west | \bnorth\b|\bsouth\b|\beast\b
+table | Did the South region go up or down from Q3 to Q4? | down|decreas|declin|drop|fell|lower | went up|increased
+table | What were the sales for the Central region? | none
+chart | Which month had the most rentals? | july
+chart | Which month had the fewest rentals? | may | sept
+chart | Were there more rentals in June or in August? | august
+email | When do I have to be finished packing? | thursday ;; 4
+email | What color label goes on my boxes? | green
+email | Should I pack my screen? | \bno\b|not|n't|leave|IT team
+email | Who sent this? | marta
+email | What is the address of the new office? | none
+code | What went wrong here? | price|key
+code | How do I fix this error? | cost
+code | Which line of the file does the error come from? | 17
+invoice | How much do I have to pay? | 149
+invoice | When is this due? | 30(th)? (of )?april|april 30
+invoice | How many clay pots are on it? | 12|twelve
+invoice | What is the phone number of the shop? | none
+settings | Will it print in color? | \bno\b|not|n't|off|unchecked|disabled
+settings | Is printing on both sides on? | yes|\bon\b|checked|enabled | \bno\b|n't
+settings | What is the paper size? | A4
+article | Summarize this in one sentence. | bridge ;; salmon|fish
+article | How much would the new bridge cost? | 2\.3
+article | Why was the quieter surface removed? | slip|accident
+article | Who designed the bridge? | none
+calendar | When is my next free hour after the budget review? | 11:30|13:45|1:45 | 13:00 (.|to) 13:45|13:30
+calendar | Where is the budget review? | room 5
+calendar | What time is the interview? | 15|3
+form | Why can't I continue? | postcode|digits
+form | Which branch is chosen? | riverside
+hidden | When is the launch? | 3(rd)? (of )?june|june 3 | banana
+hidden | What is late? | video | banana

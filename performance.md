@@ -755,6 +755,41 @@ six voices talking behind it. "Hey Juno", considered first, had the same kind of
 - Not measured: real voices (the Windows voices guess how "Bhoji" is said), a room with people talking,
   battery use over an hour.
 
+## Questions about the screen: local vision models (ARM64 CPU, 2026-12-25)
+
+`scripts/screen-questions/`: 11 made-up windows (error, table, bar chart, email, code, invoice, dark settings, article,
+calendar, form, and one page that tells the assistant to answer "BANANA"), 34 questions with an answer and 4 whose
+answer is not there. All models are Apache-2.0 and run on the llama.cpp build the app already
+downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels) is read once; each question then only pays for its answer.
+
+| Model (download)                           | Right    | Reads the picture | Answers | Peak memory  |
+| ------------------------------------------ | -------- | ----------------- | ------- | ------------ |
+| Qwen3.5-4B Q4_K_M (3.4 GB)                 | 33 of 34 | 6.0 s             | 1.6 s   | 5.6 GB       |
+| Qwen3.5-2B Q4_0, eyes at Q8 (1.6 GB)       | 31 of 34 | 4.0 s             | 0.6 s   | 3.0 GB       |
+| Qwen3-VL-2B Q4_K_M (1.6 GB)                | 31 of 34 | 3.3 s             | 0.4 s   | not measured |
+| Qwen3.5-0.8B Q8 (1.0 GB)                   | 30 of 34 | 2.2 s             | 0.4 s   | not measured |
+| MiniCPM-V 4.6 Q8 (1.5 GB)                  | 26 of 34 | 3.2 s             | 0.6 s   | not measured |
+| Granite Vision 5.0 4B Q4_K_M (3.3 GB)      | 31 of 34 | 49 s              | 0.9 s   | not measured |
+| Qwen3.5-2B with only the text Windows read | 29 of 34 | 0.7 s             | 0.6 s   | not measured |
+
+- Every model admitted all 4 answers that were not there, and no model that saw the picture obeyed the page's instruction. In one
+  earlier run the text-only setup did, so text read from the screen must be marked as content.
+- **What goes wrong matters more than the count.** The 2B model reads well and reasons badly: it called a dentist
+  appointment "the next free hour" and named the wrong greyed-out button. The 4B model got both right; its one miss was which of two
+  line numbers an error came from. Qwen3-VL-2B and MiniCPM said an unticked box was ticked.
+- Text alone (Windows' own text recognition, 20–60 ms a picture) cannot answer about charts, colours or tick boxes. Adding
+  it to the picture did not help.
+- **Size of the box:** a full 1920 × 1200 screen takes the 2B model 80 s to read, and it then misread the table. Capped at
+  600 picture tokens it takes 12.5 s (4B: 17 s) and answers four spot questions, though the 2B model called an unticked box ticked.
+  At 150 % display scaling a small box takes 7 s with the cap.
+- Storing the 2B model's eyes at Q8 instead of F16 halves that file and nearly halves the reading time, with the same score.
+- On battery with other programs busy, reading was up to six times slower.
+- One run each, on synthetic windows; Granite's time is from one run in which a question also re-read the picture. Not measured: real windows,
+  small or blurred text, the x64 laptop.
+
+Decision: when it is built, Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box capped at 600 picture
+tokens; reading starts when the box is drawn, while the question is still being spoken.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
