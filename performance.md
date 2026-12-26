@@ -822,8 +822,9 @@ downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels)
   The smaller model saves the most. The graphics chip reads later pictures faster but starts so much slower that a first
   question loses, and it would be a second llama.cpp download. Asking Windows not to slow the process down on battery made no
   clear difference. llama.cpp's Vulkan build was not timed. In the test copy, with the same voice test as above and only the 2B
-  model there, the first answer came 2.8 s after the question (26 s with the 4B) and the second 1.9 s, both right; loading and reading took 9.4 s,
-  most of it while the box was drawn and the question spoken. One run.
+  model there, twice: the first answer came 11 s after the spoken command (30 s with the 4B), of which 9.4 to 9.9 s is loading and
+  reading. That runs while the box is drawn and the question spoken, so the wait after the question depends on how long those take: 2.8 s and
+  7.0 s here. The second question took 1.9 s both times. All answers were right.
 
 Decision: Qwen3.5-2B on every computer, as speed counts for more here than two more right answers of 34 (the
 4B model's); the box kept between 256 and 600 picture tokens; reading starts when the box is drawn, while the question is still being spoken.
