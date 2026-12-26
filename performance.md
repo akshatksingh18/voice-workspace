@@ -793,7 +793,16 @@ downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels)
   model should start loading when the shortcut is pressed, before the box is drawn. Six threads, eight or llama.cpp's own choice made no
   real difference, so the app leaves it to llama.cpp. The app's download button itself is not tried yet.
 
-Decision: Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box capped at 600 picture
+- **Small and blurred text:** with the windows at half size (about 380 × 130 pixels) the 2B model fell to 24 of 34 and the 4B
+  to 26. `--image-min-tokens 256` enlarges such a picture first: 32 of 34 with both, reading 5.0 s and 7.4 s instead
+  of 1.1 s and 2.1 s. Through the app (Iteration 134's ARM64 build): 4B 34 of 34 at normal size and 32 at half size, 2B 31 and 32. A light blur at full size cost the 2B model nothing (32 of 34).
+- **What a picture leaves behind:** by default llama.cpp keeps earlier requests in memory (`--cache-ram`, up to 8 GB), so a picture
+  "forgotten" by a new request was back in 0.6 s, and each one added 210 MB. With `--cache-ram 0` it had to be read again (4.8 s) and
+  memory stayed level; a second question about the same picture is still quick. The same setting on the other local models: Local Cleanup
+  grew by 2.0 GB over 120 made-up dictations (17 MB each) and the voice edit's Granite by 4.4 GB over 30 texts (147 MB
+  each); with 0 both stayed level, no slower.
+
+Decision: Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box kept between 256 and 600 picture
 tokens; reading starts when the box is drawn, while the question is still being spoken.
 
 ## Same-recording technical/punctuation comparison
