@@ -805,6 +805,21 @@ downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels)
 Decision: Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box kept between 256 and 600 picture
 tokens; reading starts when the box is drawn, while the question is still being spoken.
 
+## Microphone sound lost on a busy computer (ARM64 CPU, 2026-12-25)
+
+The installed app logged lost sound (2 gaps) in one real dictation. Tested on the laptop's own microphone with a small program
+that opens it through `handy-recorder` and counts sound and gaps only; 6-second recordings, old and new in turn. The load was a second
+program keeping the 8 cores busy.
+
+| Load       | 0.1.0: recordings with gaps | 0.1.2: recordings with gaps |
+| ---------- | --------------------------- | --------------------------- |
+| None       | 0 of 2                      | 0 of 2                      |
+| 16 threads | 0 of 2                      | 0 of 2                      |
+| 64 threads | 6 of 10                     | 0 of 10                     |
+
+With no load both versions gave their first sound after 105 to 108 ms. Under 64 threads sound sometimes reached the app late (up to
+0.7 s) but complete. Not measured: a dictation in the app, Remote Desktop, Bluetooth, the x64 laptop.
+
 ## Same-recording technical/punctuation comparison
 
 Measured 2026-10-02, offline, with Handy closed and no concurrent native compilation. Reused the
