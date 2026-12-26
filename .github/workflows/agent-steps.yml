@@ -1,0 +1,52 @@
+name: Step-by-step helper test
+
+# Made-up windows and tasks only: which local model can work a window (scripts/agent-steps).
+on:
+  workflow_dispatch:
+    inputs:
+      options:
+        description: More options, such as --unseen
+        default: ""
+
+permissions:
+  contents: read
+
+jobs:
+  steps:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        style: [step, think, screen]
+        model:
+          - name: 2B
+            url: https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/f6d5376be1edb4d416d56da11e5397a961aca8ae/Qwen3.5-2B-Q4_0.gguf
+            sha256: cd70221bebaee0503e0f6717e174250cd7825aa88438b3aabec9ad55731d9bb1
+          - name: 4B
+            url: https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
+            sha256: 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Get llama.cpp and the model
+        env:
+          URL: ${{ matrix.model.url }}
+          SHA: ${{ matrix.model.sha256 }}
+        run: |
+          mkdir llama
+          curl -fsSL https://github.com/ggml-org/llama.cpp/releases/download/b13341/llama-b13341-bin-ubuntu-arm64.tar.gz | tar -xz -C llama
+          curl -fsSL "$URL" -o "${URL##*/}"
+          echo "$SHA  ${URL##*/}" | sha256sum -c
+      - name: Work through the tasks
+        env:
+          URL: ${{ matrix.model.url }}
+          STYLE: ${{ matrix.style }}
+          OPTIONS: ${{ inputs.options }}
+        run: |
+          server=$(find "$PWD/llama" -name llama-server -type f)
+          export LD_LIBRARY_PATH="${server%/*}"
+          # shellcheck disable=SC2086
+          python3 -I scripts/agent-steps/run_steps.py "$server" "${URL##*/}" out.jsonl "--style=$STYLE" $OPTIONS
+          cat out.jsonl

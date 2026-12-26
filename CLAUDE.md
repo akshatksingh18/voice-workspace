@@ -25,6 +25,7 @@ pinned reference sources.
 - `references/` — read-only source checkouts; read `references/CLAUDE.md` before inspecting them.
   It is excluded from agent search; open its files by path when a task needs them.
 - `.ignore` and `.cursorignore` — keep `references/` out of ripgrep/Claude Code/Codex and Cursor search.
+- `.github/workflows/agent-steps.yml` — manual cloud run of `scripts/agent-steps/` (made-up windows only).
 - `scripts/` — project-owned setup, launcher, and verification tools; read `scripts/CLAUDE.md`.
 - `test-cases.md` — active English fixtures and deferred Hindi regression references; never put real meeting content here.
 

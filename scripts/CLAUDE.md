@@ -77,6 +77,9 @@ fresh-machine restoration remain open.
   spelling and grammar fix; `writes.txt` (W) holds spoken requests for new text with the facts to
   keep and the details a model likes to invent. Models and
   answers stay in ignored `runtime/edit-*/`.
+- `agent-steps/run_steps.py` — whether a local model can work a window step by step: made-up apps and tasks, scored for
+  what was done and what must not happen; `--unseen` runs the tasks kept apart from tuning. Runs in the cloud with the
+  workflow `agent-steps.yml`.
 - `screen-questions/` — questions about a picture of the screen: `screens.html` holds made-up windows, `shoot.cjs <node_modules>
 <pictures> [scale]` draws them with Edge, `ocr.ps1` reads them with Windows' text recognition, `questions.txt` holds the questions with
   what an answer must and must not say, and `run_screen.py <llama-server> <model> <projector> <pictures> <out.jsonl>` scores one local
