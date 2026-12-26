@@ -801,6 +801,11 @@ downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels)
   memory stayed level; a second question about the same picture is still quick. The same setting on the other local models: Local Cleanup
   grew by 2.0 GB over 120 made-up dictations (17 MB each) and the voice edit's Granite by 4.4 GB over 30 texts (147 MB
   each); with 0 both stayed level, no slower.
+- **From the voice command to the answer** (Iteration 138's ARM64 build in a test copy, a made-up invoice window, questions played
+  through the speaker; on battery, 3 GB of memory free): both answers right. The first came 25 s after the question, with the
+  model not loaded yet and the box drawn at once (reading 28 s, loading included). The second took 14 s because the request that loads the
+  model ran after the picture and pushed it out. Loading now sends no request: the same test again gave 26 s and 2.8 s. Loading alone is 11 to 14 s
+  on battery, with or without llama.cpp's warm-up run.
 
 Decision: Qwen3.5-4B where memory allows, else Qwen3.5-2B; the box kept between 256 and 600 picture
 tokens; reading starts when the box is drawn, while the question is still being spoken.
