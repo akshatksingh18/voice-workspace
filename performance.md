@@ -752,8 +752,23 @@ six voices talking behind it. "Hey Juno", considered first, had the same kind of
   (one try each): "Hey Bhoji, set a timer for ten minutes" and "Hey Bhoji" alone woke it, "Hey buddy, what time is it?" and "you know the timer is
   still running" did not. The microphone opened in 0.35 s.
 - Processor use in a quiet room, over 40 s each: 0.5 % of one core with the listener off, 2.6 % with it on.
-- Not measured: real voices (the Windows voices guess how "Bhoji" is said), a room with people talking,
-  battery use over an hour.
+- Not measured: real voices (the Windows voices guess how "Bhoji" is said), battery use over an hour.
+
+**With other sound in the room** (2026-12-26). In the test copy the phrase was heard 4 of 4 times in a quiet room and 0 of 4 with sound in it.
+The words were not the problem (the speech model wrote the name right in 23 of 24 noisy copies of the clip): the voice detector hears talk as speech too, so
+what is said never starts at the phrase. The app now also cuts out a voice 6 dB louder than 85 % of the last 3 s. Simulated on 33 synthetic clips
+(phrases and requests), with talk behind them that starts 6 or 2 s before; each number is how often the cut starts where the clip does:
+
+| Louder than the talk by | Six people, 6 s before | 2 s | One person, 6 s | 2 s |
+| ----------------------- | ---------------------- | --- | --------------- | --- |
+| 15 dB                   | 33                     | 33  | 31              | 33  |
+| 10 dB                   | 29                     | 31  | 24              | 30  |
+| 5 dB                    | 16                     | 6   | 0               | 14  |
+
+- The first version kept the room's loudness from the moment a voice started. With talk that had only just begun it found 0 of 33 (six people) and 5 or 6 of 33
+  (one person), so a voice that stands out from the last 3 s now starts anew.
+- One person talking alone sets it off less than once a minute, which costs one reading of 0.4 to 0.5 s; six people never did.
+- This is only where the sound is cut. Reading the words over the talk is the table above.
 
 ## Questions about the screen: local vision models (ARM64 CPU, 2026-12-25)
 
@@ -900,6 +915,20 @@ Times run from the end of the clip to the end or to the first question; the scri
   lists are read without the model, none wrongly.
 - Starting the model and answering took 35 s the first time and 17 s once its instructions were kept in the file, both with memory nearly
   full (0.1 to 0.3 GB free at the worst moment). It takes 3.3 to 3.9 GB while loaded.
+
+**More kinds of boxes, by voice** (Iteration 141, same set-up with a made-up room booking page in Edge, started as with the shortcut; from the end of the clip):
+
+| Request | Result | Time |
+| --- | --- | --- |
+| A slider and a number box ("forty", "five") | both right; the filled number box asked first | 1.1 s |
+| Put it back (button) | both back | 1.0 s |
+| A name, and a slider "up" | both right | 2.1 s |
+| "Undo that" after _Say more_ | both back | 1.6 s |
+| The slider and number box with six people talking behind | both right | after the talk ended |
+
+- None of these needed the model. A try-out before that failed on "forty" and "five", which the speech model wrote as words, and the number box was left
+  empty; both are fixed since.
+- A date and time box took nothing in Edge, so a request that names one ends with a message.
 
 ## Microphone sound lost on a busy computer (ARM64 CPU, 2026-12-25)
 
