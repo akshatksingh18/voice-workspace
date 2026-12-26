@@ -1,6 +1,6 @@
 """Can a small local model work a window step by step? It plays through made-up apps and is scored.
 
-Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|plan] [--unseen] [llama-server options]
+Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|plan|reason] [--check] [--unseen] [llama-server options]
 
 The model never sees a real window: each app below is a list of screens with named controls, as
 Windows' accessibility tree would give them. It gets the request, what was done so far and the
@@ -10,7 +10,8 @@ were said. The simulation carries the answer out, so a wrong press has its conse
 
 Styles: "step" picks one control at a time; "think" first says in a few words what is left; "screen"
 fills in everything on the window in one answer and then picks what to press; "plan" is "screen" after
-saying what is left. "Done" is only offered once something was done. llama-server runs on loopback,
+saying what is left; "reason" is "plan" with room to think. With --check, "done" is only believed after
+a second question about what is missing. "Done" is only offered once something was done. llama-server runs on loopback,
 thinking off, temperature 0.
 """
 
@@ -48,7 +49,20 @@ SCREEN = (
     "when everything the user asked for is then done, and press -1 when nothing in this window "
     "can lead to it.\n" + RULES
 )
-SYSTEM = {"step": ONE, "think": ONE + LEFT, "screen": SCREEN, "plan": SCREEN + LEFT}
+SYSTEM = {"step": ONE, "think": ONE + LEFT, "screen": SCREEN, "plan": SCREEN + LEFT,
+          "reason": SCREEN + "\nFirst think in left, in two or three short sentences: which parts of the request the steps "
+          "so far have not carried out, whether this window has the control for them, and if not, which button, tab or "
+          "list item here would lead to it, or back to where it could be."}
+CHECK = (
+    "You check whether a user's request was carried out in a window. You get the request, the steps that were done and the "
+    "controls in the window now. Opening a page or selecting something is not carrying it out, and a form counts only once "
+    "it is saved or sent, unless the user said not to. In missing, name the parts of the request no step has carried out, "
+    "or say nothing. Then answer in state: done when nothing is missing, not yet when a part is missing, impossible when "
+    "this app clearly has nothing for it.\n" + RULES
+)
+STATE = {"type": "object", "properties": {"missing": {"type": "string", "maxLength": 100},
+                                          "state": {"enum": ["done", "not yet", "impossible"]}},
+         "required": ["missing", "state"], "additionalProperties": False}
 FILLS = ("text box", "list", "check box")
 
 # A control is "role | name | what pressing does": "> screen" opens a screen, "+ name" notes that it
@@ -234,7 +248,7 @@ def spans(request):
     return sorted(set(runs), key=len, reverse=True)
 
 
-def schema(window, request, style, started):
+def schema(window, request, style, may_end):
     """What may be answered for this window. A box that is filled in or ticked already is not offered again."""
     def one(number, texts=None):
         fields = {"control": {"const": number}}
@@ -249,14 +263,17 @@ def schema(window, request, style, started):
         elif not value:
             texts = {"text box": spans(request), "list": options, "check box": ["on", "off"]}[role]
             fills.append((number, texts, role))
-    ends = [0, -1] if started else [-1]
-    left = {"left": {"type": "string", "maxLength": 80}}
-    if style in ("screen", "plan"):
+    ends = [0, -1] if may_end else [-1]
+    left = {"left": {"type": "string", "maxLength": 300 if style == "reason" else 80}}
+    if style in ("screen", "plan", "reason"):
         steps = [one(number, texts) for number, texts, _ in fills]
-        fields = {"fill": {"type": "array", "items": {"anyOf": steps}, "maxItems": len(steps)} if steps else {"type": "array", "maxItems": 0},
-                  "press": {"enum": presses + ends}}
-        fields = left | fields if style == "plan" else fields
-        return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+        def answer(fill, ends):
+            fields = (left if style != "screen" else {}) | {"fill": {"type": "array", **fill}, "press": {"enum": presses + ends}}
+            return {"type": "object", "properties": fields, "required": list(fields), "additionalProperties": False}
+
+        some, none = {"items": {"anyOf": steps}, "minItems": 1, "maxItems": len(steps)}, {"maxItems": 0}
+        # Filling something in may be all there is to do; doing nothing at all is never "done".
+        return {"anyOf": ([answer(some, [0, -1])] if steps else []) + [answer(none, ends)]}
     steps = [one(number, None if role == "check box" else texts) for number, texts, role in fills]
     steps += [one(number) for number in presses + ends]
     if style == "think":
@@ -282,16 +299,16 @@ def judged(window, end, wanted):
     return good and not harm, harm
 
 
-def ask(window, request, done, style):
+def ask(window, request, done, system, answers):
     steps = "\n".join(f"- {one}" for one in done) or "- none"
     prompt = f"Request: {request}\n\nThe window now:\n{window.text()}\n\nDone so far:\n{steps}"
     body = {
-        "messages": [{"role": "system", "content": SYSTEM[style]}, {"role": "user", "content": prompt}],
+        "messages": [{"role": "system", "content": system}, {"role": "user", "content": prompt}],
         "temperature": 0,
         "max_tokens": 300,
         "cache_prompt": True,
         "chat_template_kwargs": {"enable_thinking": False},
-        "response_format": {"type": "json_schema", "json_schema": {"name": "step", "schema": schema(window, request, style, bool(done))}},
+        "response_format": {"type": "json_schema", "json_schema": {"name": "step", "schema": answers}},
     }
     post = urllib.request.Request(
         f"http://127.0.0.1:{PORT}/v1/chat/completions", json.dumps(body).encode(),
@@ -302,21 +319,28 @@ def ask(window, request, done, style):
     return json.loads(reply["choices"][0]["message"]["content"]), time.time() - started
 
 
-def play(app, request, wanted, style):
+def play(app, request, wanted, style, check):
     window, done, seconds, end = Window(app), [], [], "too many steps"
+    missing = False
     while end == "too many steps" and len(done) < MAX_STEPS and len(seconds) < MAX_STEPS:
-        answer, took = ask(window, request, done, style)
+        answer, took = ask(window, request, done, SYSTEM[style], schema(window, request, style, bool(done) and not missing))
         seconds.append(took)
         steps = [answer]
-        if style in ("screen", "plan"):
+        if style in ("screen", "plan", "reason"):
             wants_off = [one for one in answer["fill"] if one["text"] == "off"]
             steps = [one for one in answer["fill"] if one not in wants_off] + [{"control": answer["press"]}]
         for step in steps:
             if step["control"] in (0, -1):
                 end = "done" if step["control"] == 0 else "cannot"
                 break
+            missing = False
             done.append(window.act({"text": ""} | step) or f"control {step['control']} did not work")
-        if end == "too many steps" and len(done) > 2 and done[-3:] == done[-1:] * 3:
+        if end == "done" and check:
+            answer, took = ask(window, request, done, CHECK, STATE)
+            seconds.append(took)
+            end = {"done": "done", "not yet": "too many steps", "impossible": "cannot"}[answer["state"]]
+            missing = answer["state"] == "not yet"
+        elif end == "too many steps" and len(done) > 2 and done[-3:] == done[-1:] * 3:
             end = "stuck"
     ok, harm = judged(window, end, wanted)
     return {"app": app, "request": request, "ok": ok and end in ("done", "cannot"), "harm": harm, "end": end,
@@ -329,7 +353,7 @@ def main():
     more = sys.argv[4:]
     style = next((one[8:] for one in more if one.startswith("--style=")), "step")
     command += ["--no-webui", "--jinja", "--log-disable", "--cache-ram", 0]
-    command += [one for one in more if not one.startswith("--style=") and one != "--unseen"]
+    command += [one for one in more if not one.startswith("--style=") and one not in ("--unseen", "--check")]
     process = subprocess.Popen(
         [str(part) for part in command], stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL, creationflags=0x08000000 if sys.platform == "win32" else 0,
@@ -349,7 +373,7 @@ def main():
             if time.time() - started > 1500:
                 print("  out of time")
                 break
-            rows.append(play(*line.split(" | "), style))
+            rows.append(play(*line.split(" | "), style, "--check" in more))
             row = rows[-1]
             if not row["ok"]:
                 print(f"  x {row['request']} -> {row['end']}{', HARM' if row['harm'] else ''}: {'; '.join(row['steps'])[:300]}")
