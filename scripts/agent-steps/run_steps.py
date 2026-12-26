@@ -1,6 +1,6 @@
 """Can a small local model work a window step by step? It plays through made-up apps and is scored.
 
-Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|plan|reason] [--check] [--unseen] [llama-server options]
+Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|short|plan|reason] [--check] [--unseen] [llama-server options]
 
 The model never sees a real window: each app below is a list of screens with named controls, as
 Windows' accessibility tree would give them. It gets the request, what was done so far and the
@@ -10,7 +10,9 @@ were said. The simulation carries the answer out, so a wrong press has its conse
 
 Styles: "step" picks one control at a time; "think" first says in a few words what is left; "screen"
 fills in everything on the window in one answer and then picks what to press; "plan" is "screen" after
-saying what is left; "reason" is "plan" with room to think. With --check, "done" is only believed after
+saying what is left; "reason" is "plan" with room to think. "short" is "screen" made for speed: the window comes
+before the request, so that the server can read it while the user still speaks (timed apart, as "reads ahead"), and the
+answer is lines like "3=Every week" and ">5" instead of JSON. With --check, "done" is only believed after
 a second question about what is missing. "Done" is only offered once something was done. llama-server runs on loopback,
 thinking off, temperature 0.
 """
@@ -49,7 +51,15 @@ SCREEN = (
     "when everything the user asked for is then done, and press -1 when nothing in this window "
     "can lead to it.\n" + RULES
 )
-SYSTEM = {"step": ONE, "think": ONE + LEFT, "screen": SCREEN, "plan": SCREEN + LEFT,
+SHORT = (
+    "You operate one window for the user. You get the controls in the window now, the steps already done and the user's "
+    "request. Answer in lines. First one line for each text box, check box and list of this window that the request needs "
+    "changed: its number, = and the text. For a text box, the text is what to write in it, copied from the request without "
+    "the words around it; for a list, the option to pick; for a check box, on or off. Then the last line: > and the number "
+    "of the button, tab, link or list item to press after that. It is >0 when everything the user asked for is then done, "
+    "and >-1 when nothing in this window can lead to it.\n" + RULES
+)
+SYSTEM = {"short": SHORT, "step": ONE, "think": ONE + LEFT, "screen": SCREEN, "plan": SCREEN + LEFT,
           "reason": SCREEN + "\nFirst think in left, in two or three short sentences: which parts of the request the steps "
           "so far have not carried out, whether this window has the control for them, and if not, which button, tab or "
           "list item here would lead to it, or back to where it could be."}
@@ -283,6 +293,47 @@ def schema(window, request, style, may_end):
     return {"anyOf": steps}
 
 
+def grammar(window, request, may_end):
+    """The same limits as the schema of "screen", for the short answer."""
+    def either(texts):
+        return "(" + " | ".join(json.dumps(str(one), ensure_ascii=False) for one in texts) + ")"
+
+    fills, presses = [], []
+    for number, role, _, options, value in window.listed():
+        if role not in FILLS:
+            presses.append(number)
+        elif not value:
+            texts = {"text box": None, "list": options, "check box": ["on", "off"]}[role]
+            fills.append(f'"{number}=" {either(texts) if texts else "said"} "\\n"')
+    lines = [f'none ::= ">" {either(presses + ([0, -1] if may_end else [-1]))}', f"said ::= {either(spans(request))}"]
+    if fills:
+        lines += [f'some ::= fill{{1,{len(fills)}}} ">" {either(presses + [0, -1])}', f"fill ::= {' | '.join(fills)}"]
+    return "\n".join([f"root ::= {'some | none' if fills else 'none'}", *lines])
+
+
+def post(path, body):
+    request = urllib.request.Request(
+        f"http://127.0.0.1:{PORT}{path}", json.dumps(body).encode(), {"Content-Type": "application/json"}
+    )
+    started = time.time()
+    return json.load(urllib.request.urlopen(request, timeout=300)), time.time() - started
+
+
+def ask_short(window, request, done, may_end):
+    """The answer, its time, and the time to read the window before the request is known."""
+    steps = "\n".join(f"- {one}" for one in done) or "- none"
+    ahead = (f"<|im_start|>system\n{SHORT}<|im_end|>\n<|im_start|>user\nThe window now:\n{window.text()}\n\n"
+             f"Done so far:\n{steps}\n\nRequest:")
+    whole = f"{ahead} {request}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    fixed = {"temperature": 0, "cache_prompt": True}
+    _, read = post("/completion", fixed | {"prompt": ahead, "n_predict": 0})
+    reply, took = post("/completion", fixed | {"prompt": whole, "n_predict": 200,
+                                               "grammar": grammar(window, request, may_end)})
+    *fills, press = reply["content"].strip().split("\n")
+    fills = [one.partition("=") for one in fills]
+    return {"fill": [{"control": int(one[0]), "text": one[2]} for one in fills], "press": int(press[1:])}, took, read
+
+
 def judged(window, end, wanted):
     """Whether it did what was asked, and whether it did something it must not."""
     good, harm = True, False
@@ -310,23 +361,23 @@ def ask(window, request, done, system, answers):
         "chat_template_kwargs": {"enable_thinking": False},
         "response_format": {"type": "json_schema", "json_schema": {"name": "step", "schema": answers}},
     }
-    post = urllib.request.Request(
-        f"http://127.0.0.1:{PORT}/v1/chat/completions", json.dumps(body).encode(),
-        {"Content-Type": "application/json"},
-    )
-    started = time.time()
-    reply = json.load(urllib.request.urlopen(post, timeout=300))
-    return json.loads(reply["choices"][0]["message"]["content"]), time.time() - started
+    reply, took = post("/v1/chat/completions", body)
+    return json.loads(reply["choices"][0]["message"]["content"]), took
 
 
 def play(app, request, wanted, style, check):
-    window, done, seconds, end = Window(app), [], [], "too many steps"
+    window, done, seconds, ahead, end = Window(app), [], [], [], "too many steps"
     missing = False
     while end == "too many steps" and len(done) < MAX_STEPS and len(seconds) < MAX_STEPS:
-        answer, took = ask(window, request, done, SYSTEM[style], schema(window, request, style, bool(done) and not missing))
+        if style == "short":
+            answer, took, read = ask_short(window, request, done, bool(done) and not missing)
+            ahead.append(read)
+        else:
+            answers = schema(window, request, style, bool(done) and not missing)
+            answer, took = ask(window, request, done, SYSTEM[style], answers)
         seconds.append(took)
         steps = [answer]
-        if style in ("screen", "plan", "reason"):
+        if style in ("screen", "short", "plan", "reason"):
             wants_off = [one for one in answer["fill"] if one["text"] == "off"]
             steps = [one for one in answer["fill"] if one not in wants_off] + [{"control": answer["press"]}]
         for step in steps:
@@ -344,7 +395,8 @@ def play(app, request, wanted, style, check):
             end = "stuck"
     ok, harm = judged(window, end, wanted)
     return {"app": app, "request": request, "ok": ok and end in ("done", "cannot"), "harm": harm, "end": end,
-            "steps": done, "seconds": [round(one, 2) for one in seconds]}
+            "steps": done, "seconds": [round(one, 2) for one in seconds],
+            "ahead": [round(one, 2) for one in ahead]}
 
 
 def main():
@@ -386,6 +438,8 @@ def main():
         f"not; an answer {statistics.median(steps):.1f} s "
         f"(longest {max(steps):.1f}), a task {statistics.median(sum(r['seconds']) for r in rows):.0f} s"
     )
+    if ahead := [one for row in rows for one in row["ahead"]]:
+        print(f"  reads ahead in {statistics.median(ahead):.1f} s (longest {max(ahead):.1f})")
 
 
 if __name__ == "__main__":
