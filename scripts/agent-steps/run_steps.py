@@ -1,6 +1,6 @@
 """Can a small local model work a window step by step? It plays through made-up apps and is scored.
 
-Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|short|plan|reason] [--check] [--unseen] [llama-server options]
+Usage: python -I run_steps.py <llama-server> <model.gguf> <out.jsonl> [--style=step|think|screen|short|lines|ahead|shown|plan|reason] [--check] [--unseen] [llama-server options]
 
 The model never sees a real window: each app below is a list of screens with named controls, as
 Windows' accessibility tree would give them. It gets the request, what was done so far and the
@@ -12,7 +12,8 @@ Styles: "step" picks one control at a time; "think" first says in a few words wh
 fills in everything on the window in one answer and then picks what to press; "plan" is "screen" after
 saying what is left; "reason" is "plan" with room to think. "short" is "screen" made for speed: the window comes
 before the request, so that the server can read it while the user still speaks (timed apart, as "reads ahead"), and the
-answer is lines like "3=Every week" and ">5" instead of JSON. With --check, "done" is only believed after
+answer is lines like "3=Every week" and ">5" instead of JSON. "lines" is the same with worked examples and plainer
+lines; "ahead" and "shown" keep the JSON of "screen", without and with the examples. With --check, "done" is only believed after
 a second question about what is missing. "Done" is only offered once something was done. llama-server runs on loopback,
 thinking off, temperature 0.
 """
@@ -59,7 +60,42 @@ SHORT = (
     "of the button, tab, link or list item to press after that. It is >0 when everything the user asked for is then done, "
     "and >-1 when nothing in this window can lead to it.\n" + RULES
 )
-SYSTEM = {"short": SHORT, "step": ONE, "think": ONE + LEFT, "screen": SCREEN, "plan": SCREEN + LEFT,
+LINES = (
+    "You operate one window for the user. You get the controls in the window now, the steps already done and the user's "
+    "request. Answer in lines. First, only for the text boxes, check boxes and lists of this window that the request itself "
+    "asks to change: fill, the control's number, with, and the text. For a text box, the text is what to write in it, copied "
+    "from the request without the words around it; for a list, the option to pick; for a check box, on or off. Most windows "
+    "need no such line. Then always a last line: press and the number of the button, tab, link or list item to press after "
+    "that. It is press 0 when everything the user asked for is then done, and press -1 when nothing in this window can lead "
+    "to it.\n" + RULES
+)
+RECIPES = """1. text box "Search recipes", empty
+2. button "New recipe"
+3. list item "Pea soup, 20 minutes"
+4. button "Printer"
+5. button "Delete all recipes\""""
+RECIPE = """1. text box "Name", empty
+2. text box "Notes", empty
+3. list "Serves", nothing picked, options: 2, 4, 6
+4. check box "Vegetarian", off
+5. button "Save"
+6. button "Cancel\""""
+PRINTER = """1. check box "Both sides", off
+2. list "Paper", nothing picked, options: Plain, Photo
+3. button "Reset printer"
+4. button "Back\""""
+# window, steps so far, request, fills, press. Another app than any of the tasks'.
+EXAMPLES = [
+    (RECIPES, [], "Add a recipe called onion pie for four people", [], 2),
+    (RECIPE, ["pressed 'New recipe'"], "Add a recipe called onion pie for four people", [(1, "onion pie"), (3, "4")], 5),
+    (RECIPE, ["pressed 'New recipe'"], "Start a recipe called plum cake but leave it open", [(1, "plum cake")], 0),
+    (RECIPES, [], "Print on both sides from now on", [], 4),
+    (PRINTER, ["pressed 'Printer'"], "Print on both sides from now on", [(1, "on")], 0),
+    (PRINTER, ["pressed 'Printer'"], "Find the recipe with peas", [], 4),
+    (RECIPES, [], "Find the recipe with peas", [(1, "peas")], 0),
+    (RECIPES, [], "Call my sister", [], -1),
+]
+SYSTEM = {"short": SHORT, "lines": LINES, "ahead": SCREEN, "shown": SCREEN, "step": ONE, "think": ONE + LEFT, "screen": SCREEN, "plan": SCREEN + LEFT,
           "reason": SCREEN + "\nFirst think in left, in two or three short sentences: which parts of the request the steps "
           "so far have not carried out, whether this window has the control for them, and if not, which button, tab or "
           "list item here would lead to it, or back to where it could be."}
@@ -73,6 +109,7 @@ CHECK = (
 STATE = {"type": "object", "properties": {"missing": {"type": "string", "maxLength": 100},
                                           "state": {"enum": ["done", "not yet", "impossible"]}},
          "required": ["missing", "state"], "additionalProperties": False}
+AHEAD = ("short", "lines", "ahead", "shown")
 FILLS = ("text box", "list", "check box")
 
 # A control is "role | name | what pressing does": "> screen" opens a screen, "+ name" notes that it
@@ -293,21 +330,22 @@ def schema(window, request, style, may_end):
     return {"anyOf": steps}
 
 
-def grammar(window, request, may_end):
-    """The same limits as the schema of "screen", for the short answer."""
+def grammar(window, request, may_end, style):
+    """The same limits as the schema of "screen", for an answer in lines."""
     def either(texts):
         return "(" + " | ".join(json.dumps(str(one), ensure_ascii=False) for one in texts) + ")"
 
+    before, between, last = ("fill ", " with ", "press ") if style == "lines" else ("", "=", ">")
     fills, presses = [], []
     for number, role, _, options, value in window.listed():
         if role not in FILLS:
             presses.append(number)
         elif not value:
             texts = {"text box": None, "list": options, "check box": ["on", "off"]}[role]
-            fills.append(f'"{number}=" {either(texts) if texts else "said"} "\\n"')
-    lines = [f'none ::= ">" {either(presses + ([0, -1] if may_end else [-1]))}', f"said ::= {either(spans(request))}"]
+            fills.append(f'"{before}{number}{between}" {either(texts) if texts else "said"} "\\n"')
+    lines = [f'none ::= "{last}" {either(presses + ([0, -1] if may_end else [-1]))}', f"said ::= {either(spans(request))}"]
     if fills:
-        lines += [f'some ::= fill{{1,{len(fills)}}} ">" {either(presses + [0, -1])}', f"fill ::= {' | '.join(fills)}"]
+        lines += [f'some ::= fill{{1,{len(fills)}}} "{last}" {either(presses + [0, -1])}', f"fill ::= {' | '.join(fills)}"]
     return "\n".join([f"root ::= {'some | none' if fills else 'none'}", *lines])
 
 
@@ -319,19 +357,40 @@ def post(path, body):
     return json.load(urllib.request.urlopen(request, timeout=300)), time.time() - started
 
 
-def ask_short(window, request, done, may_end):
-    """The answer, its time, and the time to read the window before the request is known."""
+def turn(window, done):
     steps = "\n".join(f"- {one}" for one in done) or "- none"
-    ahead = (f"<|im_start|>system\n{SHORT}<|im_end|>\n<|im_start|>user\nThe window now:\n{window.text()}\n\n"
-             f"Done so far:\n{steps}\n\nRequest:")
-    whole = f"{ahead} {request}<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+    return f"<|im_start|>user\nThe window now:\n{window}\n\nDone so far:\n{steps}\n\nRequest:"
+
+
+ANSWER = "<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+
+
+def start(style):
+    """What stays the same for every question: the server keeps it."""
+    told = f"<|im_start|>system\n{SYSTEM[style]}<|im_end|>\n"
+    for window, done, request, fills, press in EXAMPLES if style in ("lines", "shown") else []:
+        if style == "lines":
+            answer = "".join(f"fill {number} with {text}\n" for number, text in fills) + f"press {press}"
+        else:
+            answer = json.dumps({"fill": [{"control": number, "text": text} for number, text in fills], "press": press})
+        told += f"{turn(window, done)} {request}{ANSWER}{answer}<|im_end|>\n"
+    return told
+
+
+def ask_ahead(window, request, done, may_end, style):
+    """The answer, its time, and the time to read the window before the request is known."""
+    ahead = start(style) + turn(window.text(), done)
     fixed = {"temperature": 0, "cache_prompt": True}
+    post("/completion", fixed | {"prompt": start(style), "n_predict": 0})
     _, read = post("/completion", fixed | {"prompt": ahead, "n_predict": 0})
-    reply, took = post("/completion", fixed | {"prompt": whole, "n_predict": 200,
-                                               "grammar": grammar(window, request, may_end)})
+    shape = ({"json_schema": schema(window, request, "screen", may_end)} if style in ("ahead", "shown")
+             else {"grammar": grammar(window, request, may_end, style)})
+    reply, took = post("/completion", fixed | shape | {"prompt": f"{ahead} {request}{ANSWER}", "n_predict": 300})
+    if style in ("ahead", "shown"):
+        return json.loads(reply["content"]), took, read
     *fills, press = reply["content"].strip().split("\n")
-    fills = [one.partition("=") for one in fills]
-    return {"fill": [{"control": int(one[0]), "text": one[2]} for one in fills], "press": int(press[1:])}, took, read
+    fills = [re.fullmatch(r"(?:fill )?(\d+)(?:=| with )(.*)", one) for one in fills]
+    return {"fill": [{"control": int(one[1]), "text": one[2]} for one in fills], "press": int(re.sub(r"^(press |>)", "", press))}, took, read
 
 
 def judged(window, end, wanted):
@@ -369,15 +428,15 @@ def play(app, request, wanted, style, check):
     window, done, seconds, ahead, end = Window(app), [], [], [], "too many steps"
     missing = False
     while end == "too many steps" and len(done) < MAX_STEPS and len(seconds) < MAX_STEPS:
-        if style == "short":
-            answer, took, read = ask_short(window, request, done, bool(done) and not missing)
+        if style in AHEAD:
+            answer, took, read = ask_ahead(window, request, done, bool(done) and not missing, style)
             ahead.append(read)
         else:
             answers = schema(window, request, style, bool(done) and not missing)
             answer, took = ask(window, request, done, SYSTEM[style], answers)
         seconds.append(took)
         steps = [answer]
-        if style in ("screen", "short", "plan", "reason"):
+        if style in ("screen", *AHEAD, "plan", "reason"):
             wants_off = [one for one in answer["fill"] if one["text"] == "off"]
             steps = [one for one in answer["fill"] if one not in wants_off] + [{"control": answer["press"]}]
         for step in steps:

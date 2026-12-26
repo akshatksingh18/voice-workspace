@@ -18,15 +18,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        style: [screen, short]
+        style: [lines, ahead, shown]
         model:
           - name: 4B
             url: https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/resolve/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf
             sha256: 217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14
-          # Same model in the layout that Arm processors read fastest.
-          - name: 4B Q4_0
-            url: https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/e87f176479d0855a907a41277aca2f8ee7a09523/Qwen3.5-4B-Q4_0.gguf
-            sha256: 298fcb5fe7a77ccc79745ae24751560c5ac56874caff4bb39b1f2055bd72b8bb
     steps:
       - uses: actions/checkout@v4
         with:
