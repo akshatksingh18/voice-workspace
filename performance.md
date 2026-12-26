@@ -829,6 +829,29 @@ downloads for Local Cleanup, on 6 threads. The picture (about 800 × 350 pixels)
 Decision: Qwen3.5-2B on every computer, as speed counts for more here than two more right answers of 34 (the
 4B model's); the box kept between 256 and 600 picture tokens; reading starts when the box is drawn, while the question is still being spoken.
 
+## Working a window step by step: local models (cloud ARM64 CPU, 2026-12-26)
+
+`scripts/agent-steps/run_steps.py` through the workflow `agent-steps.yml`: made-up apps, 22 tasks the
+prompts were chosen on and 16 kept aside. Answers can only name controls that are there and words of
+the request. Not timed on a laptop, and never tried on a real window.
+
+| Qwen3.5 4B Q4_K_M | 22 tasks | 16 kept aside | An answer | A task |
+| --- | --- | --- | --- | --- |
+| One control at a time (`step`, earlier prompt check) | 3 | - | 2.8 s | 7 s |
+| Whole window (`screen`) | 15 | 11 | 5.3 s | 11 s |
+| ... after saying what is left (`plan`) | 14 | 9 | 6.0 s | 12 s |
+| ... with room to think (`reason`) | **16** | **11** | 8.4 s | 21 s |
+
+Times are medians from the kept-aside tasks, or from the 22 where there are none.
+
+- `reason` did 27 of the 32 tasks its window could do, and recognized none of the 6 that it could not:
+  it stopped and said "done". All its misses ended too early or, once, typed words into the wrong box.
+- `--check` (a second question before "done" is believed) made it worse: 11, 13 and 12 (of 19, out of
+  time), and about a minute a task. The model doubted right results and wandered off.
+- An unwanted press ("Reset calendar") happened twice with `screen` on the 22 tasks, never on the 16.
+  So the app has to decide what is risky, not the model.
+- Qwen3.5 2B Q4_0 did 0 to 3 of 22 whichever way it was asked.
+
 ## Microphone sound lost on a busy computer (ARM64 CPU, 2026-12-25)
 
 The installed app logged lost sound (2 gaps) in one real dictation. Tested on the laptop's own microphone with a small program
