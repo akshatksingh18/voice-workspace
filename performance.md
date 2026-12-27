@@ -727,6 +727,29 @@ watch one kept for good agreed with fresh ones except for 11 minutes in the midd
 check did not tell which), so the app keeps one for 30 s only. On a silent test track it then showed each
 start, pause and end within 1.5 s, at under 0.001 of a core.
 
+## Everyday sentences the text rules must leave alone (app Iteration 143, 2026-12-27)
+
+Text only: 2,013,238 English sentences of [Tatoeba](https://tatoeba.org) (CC BY 2.0 FR, kept in ignored `runtime/`, never committed) run
+through all the rules in the app's order. They are written, correct sentences, so nearly every change is a fault or a matter of taste.
+
+| Rule                                     | Changed before | Changed after |
+| ---------------------------------------- | -------------- | ------------- |
+| Punctuation (question marks, commas)     | 4,121          | 1,676         |
+| Technical words, shortcuts, lists        | 381            | 34            |
+| Repeats and corrections                  | 129            | 59            |
+| Spoken mark names ("a wonderful period") | 58             | 17            |
+
+- Read by hand, most of the changes left are right: commas before "but" and after "if" clauses, clock times, words really said twice.
+- Statements wrongly given a question mark: 1,629 before, 300 after, of 1,718,164. Questions whose "?" was replaced by a
+  period: 181,914 of 221,764 got it back before, 187,402 after.
+- The same sentences without commas, and 500,000 made-up pairs, turned up the wrong commas in "If there's anything, I can do"
+  and "the job would, you have accepted it", now fixed.
+- The phone-call scores above did not fall by more than half a point where they fell at all.
+- Through the app (`--transcribe-file`, Parakeet, two synthetic voices, twelve new sentences): 21 of 24 clips right, the 38 earlier
+  clips unchanged. "We should probably we should definitely", said without a pause, was fixed afterwards, by the rule tests only; in the
+  third miss Parakeet wrote "uh" as "a".
+- These sentences were used to find the faults, so this is a check, not a score. Not covered: live speech.
+
 ## First spoken pass of the acceptance sentences (ARM64 CPU, v0.32.0, 2026-12-24)
 
 E01–E12, T04, T06, T07, C01, C03, C06 and one restarted thought (19 lines), read once each into a
@@ -890,12 +913,12 @@ Decision: Qwen3.5-2B on every computer, as speed counts for more here than two m
 prompts were chosen on and 16 kept aside. Answers can only name controls that are there and words of
 the request. The first tables are cloud times; the laptop's are below.
 
-| Qwen3.5 4B Q4_K_M | 22 tasks | 16 kept aside | An answer | A task |
-| --- | --- | --- | --- | --- |
-| One control at a time (`step`, earlier prompt check) | 3 | - | 2.8 s | 7 s |
-| Whole window (`screen`) | 15 | 11 | 5.3 s | 11 s |
-| ... after saying what is left (`plan`) | 14 | 9 | 6.0 s | 12 s |
-| ... with room to think (`reason`) | **16** | **11** | 8.4 s | 21 s |
+| Qwen3.5 4B Q4_K_M                                    | 22 tasks | 16 kept aside | An answer | A task |
+| ---------------------------------------------------- | -------- | ------------- | --------- | ------ |
+| One control at a time (`step`, earlier prompt check) | 3        | -             | 2.8 s     | 7 s    |
+| Whole window (`screen`)                              | 15       | 11            | 5.3 s     | 11 s   |
+| ... after saying what is left (`plan`)               | 14       | 9             | 6.0 s     | 12 s   |
+| ... with room to think (`reason`)                    | **16**   | **11**        | 8.4 s     | 21 s   |
 
 Times are medians from the kept-aside tasks, or from the 22 where there are none.
 
@@ -910,10 +933,10 @@ Times are medians from the kept-aside tasks, or from the 22 where there are none
 **Faster** (over 30 s for a title and a tick was far too slow). The window comes before the request in the question, so it can be
 read while the user still speaks, and twelve worked examples replace most of the explanation:
 
-| Same model | 22 tasks | 16 kept aside | 292 everyday requests | An answer (longest) | A task |
-| --- | --- | --- | --- | --- | --- |
-| `shown`: answer in JSON | 15 | **14** | 198 | 1.4 to 2.2 s (9.2) | 3 to 5 s |
-| `lines`: answer in short lines | **18** | 12 | **224** | 0.8 to 1.2 s (5.4) | 2 to 3 s |
+| Same model                     | 22 tasks | 16 kept aside | 292 everyday requests | An answer (longest) | A task   |
+| ------------------------------ | -------- | ------------- | --------------------- | ------------------- | -------- |
+| `shown`: answer in JSON        | 15       | **14**        | 198                   | 1.4 to 2.2 s (9.2)  | 3 to 5 s |
+| `lines`: answer in short lines | **18**   | 12            | **224**               | 0.8 to 1.2 s (5.4)  | 2 to 3 s |
 
 Decision: `lines`, as it is right more often on the most requests and answers in about half the time.
 
@@ -923,10 +946,10 @@ Decision: `lines`, as it is right more often on the most requests and answers in
   questions ("is dark mode on") for tasks. The app now presses nothing for the first and does nothing for the second.
 - On the laptop (Snapdragon X, processor only), one window each of a calendar and a mail program:
 
-  | | An answer, window read ahead | The next step |
-  | --- | --- | --- |
-  | `shown` | 4.4 s | 3.9 s |
-  | `lines` | 2.2 to 3.0 s | 3.3 to 3.5 s |
+  |         | An answer, window read ahead | The next step |
+  | ------- | ---------------------------- | ------------- |
+  | `shown` | 4.4 s                        | 3.9 s         |
+  | `lines` | 2.2 to 3.0 s                 | 3.3 to 3.5 s  |
 
 - Reading the instructions took 20 s after every start of the server. Saved to a file (205 MB, `--slot-save-path`), they are back in 0.2 s
   with the same answers. Reading a window then takes 1.2 to 1.3 s.
@@ -940,15 +963,15 @@ wrongly; the rest go to the model. Counting both, about 255 of the 292 come out 
 **Spoken, on the laptop** (test copy, synthetic voice through the speaker, a made-up web page in Edge and a made-up WPF settings window).
 Times run from the end of the clip to the end or to the first question; the script said no to every question but one:
 
-| Request | First run | After closed lists are opened to read them |
-| --- | --- | --- |
-| Two names and a country (web page) | 37.5 s (model, its first start ever) | 4.1 s |
-| Search for something (web page) | 1.9 s | 1.6 s |
-| Submit the form (web page; asked, then yes) | 1.6 s | 2.2 s |
-| A free message and a newsletter tick (web page) | 6.8 s (model) | 19.0 s (model, had to start) |
-| Dark mode, mute, large text (settings) | 6.5 s (model) | 2.2 s |
-| No night light, go to privacy (settings) | the start was not heard | 1.5 s |
-| Make everything bigger (settings) | the start was not heard | 5.5 s (model) |
+| Request                                         | First run                            | After closed lists are opened to read them |
+| ----------------------------------------------- | ------------------------------------ | ------------------------------------------ |
+| Two names and a country (web page)              | 37.5 s (model, its first start ever) | 4.1 s                                      |
+| Search for something (web page)                 | 1.9 s                                | 1.6 s                                      |
+| Submit the form (web page; asked, then yes)     | 1.6 s                                | 2.2 s                                      |
+| A free message and a newsletter tick (web page) | 6.8 s (model)                        | 19.0 s (model, had to start)               |
+| Dark mode, mute, large text (settings)          | 6.5 s (model)                        | 2.2 s                                      |
+| No night light, go to privacy (settings)        | the start was not heard              | 1.5 s                                      |
+| Make everything bigger (settings)               | the start was not heard              | 5.5 s (model)                              |
 
 - No wrong step in either run. In the free message the model wrote only "price list", the bare thing asked for.
 - Opening a closed list, reading it and closing it takes 0.06 to 0.2 s. With every list closed, 153 of the 237 requests for windows with
@@ -958,15 +981,15 @@ Times run from the end of the clip to the end or to the first question; the scri
 
 **More kinds of boxes, by voice** (Iteration 141, same set-up with a made-up room booking page in Edge, started as with the shortcut; from the end of the clip):
 
-| Request | Result | Time |
-| --- | --- | --- |
-| A slider and a number box ("forty", "five") | both right; the filled number box asked first | 1.1 s |
-| Put it back (button) | both back | 1.0 s |
-| A name, and a slider "up" | both right | 2.1 s |
-| "Undo that" after _Say more_ | both back | 1.6 s |
+| Request                                                  | Result                                                                                                               | Time  |
+| -------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- | ----- |
+| A slider and a number box ("forty", "five")              | both right; the filled number box asked first                                                                        | 1.1 s |
+| Put it back (button)                                     | both back                                                                                                            | 1.0 s |
+| A name, and a slider "up"                                | both right                                                                                                           | 2.1 s |
+| "Undo that" after _Say more_                             | both back                                                                                                            | 1.6 s |
 | The slider and number box with six people talking behind | first both right, but only after the talk ended; then, with the voice cut out, **the slider set to 5 instead of 40** | 6.6 s |
-| Something the window does not have | said so, both times | 1.4 s |
-| A slider in a settings window (WPF) | right, asked first | 1.1 s |
+| Something the window does not have                       | said so, both times                                                                                                  | 1.4 s |
+| A slider in a settings window (WPF)                      | right, asked first                                                                                                   | 1.1 s |
 
 - None of these needed the model. A try-out before that failed on "forty" and "five", which the speech model wrote as words, and the number box was left
   empty; both are fixed since.
