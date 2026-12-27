@@ -768,7 +768,11 @@ what is said never starts at the phrase. The app now also cuts out a voice 6 dB 
 - The first version kept the room's loudness from the moment a voice started. With talk that had only just begun it found 0 of 33 (six people) and 5 or 6 of 33
   (one person), so a voice that stands out from the last 3 s now starts anew.
 - One person talking alone sets it off less than once a minute, which costs one reading of 0.4 to 0.5 s; six people never did.
-- This is only where the sound is cut. Reading the words over the talk is the table above.
+- This is only where the sound is cut. Read by the speech model afterwards (the phrase, cut the same way): with six people behind it the
+  name was right in 9 of 9 at 15 dB and 7 of 9 at 12 dB; with one person, 9 of 12 at 12 dB. One of these is spelt "Bochi", which counts since.
+- **At the microphone, with the clips played by the laptop's own speaker, it is harder.** The phrase, 12 dB above the talk in the clip, was about
+  8 dB above six people and 3 dB above one at the microphone (loudness only, nothing recorded), as Windows evens out how loud things are. Heard 0 of 2 in the test copy, against
+  2 of 2 in a quiet room. With one other person that close in loudness, no threshold can tell them apart.
 
 ## Questions about the screen: local vision models (ARM64 CPU, 2026-12-25)
 
@@ -924,10 +928,15 @@ Times run from the end of the clip to the end or to the first question; the scri
 | Put it back (button) | both back | 1.0 s |
 | A name, and a slider "up" | both right | 2.1 s |
 | "Undo that" after _Say more_ | both back | 1.6 s |
-| The slider and number box with six people talking behind | both right | after the talk ended |
+| The slider and number box with six people talking behind | first both right, but only after the talk ended; then, with the voice cut out, **the slider set to 5 instead of 40** | 6.6 s |
+| Something the window does not have | said so, both times | 1.4 s |
+| A slider in a settings window (WPF) | right, asked first | 1.1 s |
 
 - None of these needed the model. A try-out before that failed on "forty" and "five", which the speech model wrote as words, and the number box was left
   empty; both are fixed since.
+- The wrong value came from gluing the loud parts of the request together without the words between them. It is now read in one piece. But
+  with talk behind it the speech model also hears wrong words however it is cut ("undo that" as "stop that", or half of a request; 11 simulated requests), so after
+  hearing a request over other talk the helper asks before every step.
 - A date and time box took nothing in Edge, so a request that names one ends with a message.
 
 ## Microphone sound lost on a busy computer (ARM64 CPU, 2026-12-25)
