@@ -771,8 +771,8 @@ what is said never starts at the phrase. The app now also cuts out a voice 6 dB 
 - This is only where the sound is cut. Read by the speech model afterwards (the phrase, cut the same way): with six people behind it the
   name was right in 9 of 9 at 15 dB and 7 of 9 at 12 dB; with one person, 9 of 12 at 12 dB. One of these is spelt "Bochi", which counts since.
 - **At the microphone, with the clips played by the laptop's own speaker, it is harder.** The phrase, 12 dB above the talk in the clip, was about
-  8 dB above six people and 3 dB above one at the microphone (loudness only, nothing recorded), as Windows evens out how loud things are. Heard 0 of 2 in the test copy, against
-  2 of 2 in a quiet room. With one other person that close in loudness, no threshold can tell them apart.
+  8 dB above six people and 3 dB above one at the microphone (loudness only, nothing recorded), as Windows evens out how loud things are. Heard 0 of 2 in the test copy, and with
+  "Bochi" counted 1 of 2 over six people and 0 of 1 over one, against 2 of 2 in a quiet room both times. With one other person that close in loudness, no threshold can tell them apart.
 
 ## Questions about the screen: local vision models (ARM64 CPU, 2026-12-25)
 
@@ -936,7 +936,8 @@ Times run from the end of the clip to the end or to the first question; the scri
   empty; both are fixed since.
 - The wrong value came from gluing the loud parts of the request together without the words between them. It is now read in one piece. But
   with talk behind it the speech model also hears wrong words however it is cut ("undo that" as "stop that", or half of a request; 11 simulated requests), so after
-  hearing a request over other talk the helper asks before every step.
+  hearing a request over other talk the helper asks before every step. Tried twice more by voice: the slider right both times, after asking, but the
+  second half ("and guests to five") was too soft to count as the same voice and was left out. Listening ended about 8 s before the talk did.
 - A date and time box took nothing in Edge, so a request that names one ends with a message.
 
 ## Microphone sound lost on a busy computer (ARM64 CPU, 2026-12-25)
