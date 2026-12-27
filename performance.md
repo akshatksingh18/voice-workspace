@@ -745,9 +745,8 @@ through all the rules in the app's order. They are written, correct sentences, s
 - The same sentences without commas, and 500,000 made-up pairs, turned up the wrong commas in "If there's anything, I can do"
   and "the job would, you have accepted it", now fixed.
 - The phone-call scores above did not fall by more than half a point where they fell at all.
-- Through the app (`--transcribe-file`, Parakeet, two synthetic voices, twelve new sentences): 21 of 24 clips right, the 38 earlier
-  clips unchanged. "We should probably we should definitely", said without a pause, was fixed afterwards, by the rule tests only; in the
-  third miss Parakeet wrote "uh" as "a".
+- Through the released v0.40.0 (`--transcribe-file`, Parakeet, two synthetic voices, twelve new sentences): 23 of 24 clips right (Parakeet
+  wrote "uh" as "a" in the other), the 38 earlier clips unchanged.
 - These sentences were used to find the faults, so this is a check, not a score. Not covered: live speech.
 
 ## First spoken pass of the acceptance sentences (ARM64 CPU, v0.32.0, 2026-12-24)
