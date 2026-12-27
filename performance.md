@@ -691,6 +691,42 @@ clips), through `--transcribe-file` with Parakeet, before and after the rule:
 The rule changes nothing more than before in 119,156 sentences of 14 public-domain books and in
 4,052 saved lab output sentences. Messy clips M27–M30 cover it. Not covered: live speech.
 
+## Thoughts broken off anywhere, on real speech (app Iteration 142, 2026-12-27)
+
+Text only: 101,130 utterances of real phone calls (Switchboard Dialog Act Corpus, public, kept in ignored
+`runtime/`, never committed), in which people marked every broken-off try. "Exactly right" means every
+marked word went and nothing else; hesitation words were compared separately. 27,053 utterances hold one.
+
+| Longest broken-off try | Utterances | Right before | Right after |
+| ---------------------- | ---------- | ------------ | ----------- |
+| 1 word                 | 16,339     | 0.4%         | 42.7%       |
+| 2 words                | 6,619      | 3.0%         | 32.9%       |
+| 3 words                | 2,230      | 5.7%         | 19.5%       |
+| 4 or more              | 1,865      | 2.5%         | 10.0%       |
+| none (must stay)       | 74,077     | 100%         | 99.5%       |
+
+- Many of the 0.5% changed are stutters nobody had marked ("he doesn't, he doesn't watch it").
+- With every comma taken out the gain nearly goes (4 or more: 7.2% to 8.2%): the comma is the sign of the break, and
+  without it short repeats are nearly always meant.
+- In 56,829 sentences of 8 public-domain books 18 paragraphs change, a few of them wrongly ("Whatever tools they worked
+  with, they worked hard").
+- Second tries in other words are missed. The optional Local Cleanup model after the rule, with its gate and guard, on 70
+  utterances with two or more words broken off: 0 right as said, 9 by the rule, 21 with the model; of 300 clean ones 298 and
+  288 unchanged (it mostly drops "you know"; it was asked about 40 of the 95 the gate flags). Median 0.35 s, longest 0.90 s
+  on the Snapdragon laptop.
+- Through the app (`--transcribe-file`, Parakeet, two synthetic voices, ten sentences broken off with a 0.5 s pause): 1 of 20
+  clips right in v0.38.0, 20 of 20 after; five sentences with meant repeats stayed right (10 of 10). Three of the ten were
+  fixed after seeing what Parakeet wrote for them, so this is a check, not a score. "The rest of the …" with REST API in
+  Custom Words: 0 of 8 clips right before (REST API swallowed it), 8 of 8 after.
+- Not covered: live speech.
+
+### What plays, for the notch (2026-12-27)
+
+A new connection to Windows' list of players took about 1.4 s a look, a kept one 3 ms. In a 40-minute
+watch one kept for good agreed with fresh ones except for 11 minutes in the middle, when they differed or neither answered (the
+check did not tell which), so the app keeps one for 30 s only. On a silent test track it then showed each
+start, pause and end within 1.5 s, at under 0.001 of a core.
+
 ## First spoken pass of the acceptance sentences (ARM64 CPU, v0.32.0, 2026-12-24)
 
 E01–E12, T04, T06, T07, C01, C03, C06 and one restarted thought (19 lines), read once each into a
